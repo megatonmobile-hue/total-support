@@ -12,19 +12,20 @@
     set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* sin storage */ } }
   };
 
-  /* ---------- celulares en segundo plano: el bloque entero se mueve a otra velocidad que la página ---------- */
+  /* ---------- celulares en segundo plano: la imagen se mueve a otra velocidad que la página, sin mostrar sus bordes ---------- */
   (function () {
-    var band = $('.mom'), g = $('.mom-g'); if (!band || !g || reduce) return;
+    var band = $('.mom'), v = $('.mom-v'), g = $('.mom-img'); if (!band || !v || !g || reduce) return;
     var tick = false;
     function upd() {
       tick = false;
       var r = band.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < -200 || r.top > vh + 200) return;
       var p = (vh - r.top) / (vh + r.height) - .5;
-      g.style.setProperty('--py', (-p * 340).toFixed(1) + 'px');
+      var travel = Math.max(0, (g.offsetHeight - v.offsetHeight) / 2 - 4);
+      g.style.setProperty('--py', (-p * 2 * travel).toFixed(1) + 'px');
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; window.requestAnimationFrame(upd); } }, { passive: true });
-    window.addEventListener('resize', upd); upd();
+    window.addEventListener('resize', upd); g.addEventListener('load', upd); upd();
   })();
 
   /* ---------- enlaces configurables ---------- */
