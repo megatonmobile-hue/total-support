@@ -737,9 +737,9 @@ html:not([data-maqueta="si"]) .maq{display:none!important}
 /* Home · banda: un mensaje para cada momento (celulares en segundo plano, con parallax) */
 .mom{position:relative;overflow:hidden;height:560px;color:#fff;background:linear-gradient(105deg,#2CC7D8 0%,#1BA3C0 38%,#127F8B 62%,#0C4572 100%)}
 .mom-v{position:absolute;top:0;bottom:0;left:0;width:60%}
-.mom-g{position:absolute;left:44%;top:50%;display:flex;gap:30px;transform:translate(-50%,-50%) rotate(24deg) scale(var(--ms,.74));will-change:transform}
+.mom-g{position:absolute;left:46%;top:50%;display:flex;gap:30px;transform:translate(-50%,-50%) rotate(24deg) scale(var(--ms,.86));will-change:transform}
 .mom-c{display:grid;gap:30px;align-content:start;will-change:transform}
-.mom-c.c1{margin-top:120px}.mom-c.c2{margin-top:-40px}.mom-c.c3{margin-top:90px}.mom-c.c4{margin-top:-90px}
+.mom-c.c1{margin-top:150px}.mom-c.c2{margin-top:0}.mom-c.c3{margin-top:-110px}
 .mom-w{position:relative;height:100%;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
 .mom-t{width:38%;min-width:300px;pointer-events:auto}
 .mom-t .tag{color:#D9FBFF}
@@ -794,5 +794,5 @@ html:not([data-maqueta="si"]) .maq{display:none!important}
 .ph.dk small{font-size:10px;color:rgba(255,255,255,.6)}
 .ph-time{font-size:12px;font-weight:700;color:var(--primary);margin-top:2px}
 .ph-b.cap{margin-top:auto;max-width:100%;background:rgba(255,255,255,.1);text-align:left;color:rgba(255,255,255,.92)}
-@media (max-width:1040px){.mom-v{width:56%}.mom-g{--ms:.62}.mom-t{width:42%;min-width:260px}}
-@media (max-width:700px){.mom{height:auto;background:linear-gradient(180deg,#0C4572 0%,#127F8B 42%,#2CC7D8 100%)}.mom-w{height:auto;display:block;padding-top:44px;padding-bottom:8px}.mom-t{width:auto;min-width:0}.mom-v{position:relative;width:100%;height:440px;order:2;overflow:hidden;margin-top:20px}.mom{display:flex;flex-direction:column}.mom-w{order:1}.mom-g{left:50%;--ms:.6}}
+@media (max-width:1040px){.mom-v{width:56%}.mom-g{--ms:.7}.mom-t{width:42%;min-width:260px}}
+@media (max-width:700px){.mom{height:auto;background:linear-gradient(180deg,#0C4572 0%,#127F8B 42%,#2CC7D8 100%)}.mom-w{height:auto;display:block;padding-top:44px;padding-bottom:8px}.mom-t{width:auto;min-width:0}.mom-v{position:relative;width:100%;height:440px;order:2;overflow:hidden;margin-top:20px}.mom{display:flex;flex-direction:column}.mom-w{order:1}.mom-g{left:50%;--ms:.64}}
