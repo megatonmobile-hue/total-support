@@ -179,7 +179,6 @@
 .ia-boot .ia-huec{animation:ia-ignFill 1.3s both}
 .ia-boot .ia-tlw{animation:ia-ignPop .45s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.75s + var(--i)*70ms)}
 .ia-comet{display:none;position:absolute;right:50%;top:50%;width:4200px;height:90px;margin-top:-45px;transform-origin:100% 50%;transform:rotate(-17deg);border-radius:999px;pointer-events:none;background:linear-gradient(90deg,rgba(44,199,216,0),rgba(44,199,216,.25) 55%,rgba(191,247,252,.95));filter:blur(14px)}
-.ia-boot .ia-comet{display:block;animation:ia-comet 1.5s linear both}
 .ia-off{animation:ia-shut 1.2s cubic-bezier(.6,0,.4,1) both}
 .ia-orbs .ia-fastblur{filter:blur(3px)}
 
