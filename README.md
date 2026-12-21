@@ -13,3 +13,7 @@ Pendientes antes de producción: logo oficial de Vektor (isotipo provisorio), fo
 ## Despliegue (Easypanel)
 
 `Dockerfile` + `nginx.conf` sirven el sitio con nginx. En Easypanel: servicio de tipo App, origen GitHub (este repo, rama `main`), build con Dockerfile, puerto 80, y auto-deploy activado (webhook). Cada push a `main` redespliega.
+
+Cómo saber qué versión está sirviendo el hosting: abrir `/version.txt` en el dominio. Muestra la fecha y hora de la última actualización del sitio. Si la hora es vieja, el deploy no corrió (apretar **Deploy** en el servicio y revisar que el auto-deploy esté activado; **Restart** no trae los commits nuevos).
+
+Caché: en las páginas de la raíz, cada link a CSS, JS e imágenes lleva `?v=<huella>` y `nginx.conf` responde `no-cache`, así un cambio se ve apenas termina el deploy. Antes de producción conviene volver a una caché larga para `/assets/` (los `?v=` ya lo permiten).
