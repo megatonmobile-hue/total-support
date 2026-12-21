@@ -319,7 +319,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .kpi .r{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:var(--ink-2)}
 .kpi .r .ico{font-size:20px;color:var(--mint-text);flex:none}
 .kpi-bar{position:relative;height:12px;margin-top:8px;max-width:520px;border-radius:999px;background:var(--mist,#F2F5F7);box-shadow:inset 0 0 0 1px var(--line)}
-.kpi-bar i{position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--mint));transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.kpi-bar i{position:absolute;left:0;top:0;bottom:0;width:43%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--mint));transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .3s}
 .js .kpi-main[data-rv]:not(.in) .kpi-bar i{transform:scaleX(0)}
 .kpi .r strong{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--mint-text)}
 .kpi-sub{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:64px;padding-top:36px;border-top:2px solid var(--ink)}
