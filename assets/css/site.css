@@ -201,14 +201,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip-link{margin-top:2px}
 
 .hero-r{position:relative;justify-self:center;width:100%;max-width:380px}
+/* la foto va dentro de la forma del isotipo "Ts": dos esquinas cortadas en diagonal y dos redondeadas (máscara en la misma proporción 3/3.45) */
+.hero-phw{filter:drop-shadow(0 30px 46px rgba(0,0,0,.5))}
 .hero-ph{position:relative;aspect-ratio:3/3.45;border-radius:32px;overflow:hidden;background:#101e27;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(44,199,216,.3)}
+.hero-phw .hero-ph{border-radius:0;box-shadow:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 345%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M78.2 8.8A30 30 0 0 1 99.4 0L277.5 0A22.5 22.5 0 0 1 300 22.5L300 245.6A30 30 0 0 1 291.2 266.8L221.8 336.2A30 30 0 0 1 200.6 345L22.5 345A22.5 22.5 0 0 1 0 322.5L0 99.4A30 30 0 0 1 8.8 78.2Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 345%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M78.2 8.8A30 30 0 0 1 99.4 0L277.5 0A22.5 22.5 0 0 1 300 22.5L300 245.6A30 30 0 0 1 291.2 266.8L221.8 336.2A30 30 0 0 1 200.6 345L22.5 345A22.5 22.5 0 0 1 0 322.5L0 99.4A30 30 0 0 1 8.8 78.2Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .hero-ph img,.hero-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,19,26,.5))}
 .bub{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;max-width:290px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.3);font-size:14px;line-height:1.35;font-weight:600;animation:bubA 15s ease-in-out infinite both,bubF 6s ease-in-out infinite}
 .bub .ico{font-size:22px;color:var(--primary-text)}
 .bub b{display:block;font-size:13px;color:var(--primary-text);margin-bottom:2px}
 .bub img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
-.bub.b1{left:-34px;top:9%}
+.bub.b1{left:-46px;top:15%}
 .bub.b2{right:-26px;top:46%;animation-name:bubB,bubF;animation-delay:0s,-2s;background:var(--mint)}
 .bub.b2 b{color:var(--ink)}
 .bub.b2 .ico{color:var(--ink)}
