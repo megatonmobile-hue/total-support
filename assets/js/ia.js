@@ -355,7 +355,7 @@
     { max: 26, msg: 0, title: 'hoy podés ponerte al día.', scr: [['wa', 0], ['home', 6], ['spin', 15], ['ok', 18]], okSub: 'Pagaste todo con 50% OFF',
       fing: [[3, 5, 4, '.wa-btn'], [11, 14, 12, '.ta-door.dark']],
       logs: L_COMMON.concat([[14, 'Eligió pagar todo · 50% OFF', 'eligio'], [15, 'Abrió el pago seguro', 'pagar'], [18, 'Pago registrado', 'pago'], [21, 'Agradece y cierra el caso', 'agente']]) },
-    { max: 28, msg: 1, title: 'qué lindo es poder ponerte al día.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 20], ['ok', 22]], n: 36, amt: '69.028', ticks: [36, 24, 18, 12], okSub: 'Primera cuota de 36 pagada',
+    { max: 28, msg: 1, title: 'elegí la cuota que te quede cómoda.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 20], ['ok', 22]], n: 36, amt: '69.028', ticks: [36, 24, 18, 12], okSub: 'Primera cuota de 36 pagada',
       fing: [[3, 5, 4, '.wa-btn'], [11, 13, 12, '.ta-door.dark'], [16, 19, 17, '.ta-btn']],
       logs: L_COMMON.concat([[13, 'Vio las cuotas', 'vio_cuotas'], [19, 'Eligió 36 cuotas', 'eligio'], [20, 'Abrió el pago seguro', 'pagar'], [22, 'Pago registrado', 'pago'], [25, 'Agenda el aviso de la próxima cuota', 'agente']]) },
     { max: 28, msg: 2, title: 'queremos ayudarte. Empezá con lo que puedas.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 19], ['ok', 21]], n: 48, amt: '57.689', ticks: [48, 36, 24, 18, 12], okSub: 'Primera cuota de 48 pagada',
