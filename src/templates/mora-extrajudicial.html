@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-contact-center.webp" alt="" width="1552" height="359">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span>Soluciones</span>{{ m.ic('chev-right') }}<span aria-current="page">Mora Extrajudicial</span></nav>
+      <h1 class="hd">Mora <span class="acc">Extrajudicial</span></h1>
+      <p class="lead">Gestores, llamadas y canales digitales, de la mora temprana al último aviso.</p>
+      <div class="big2">
+        <div><b>+5 M</b><span>clientes gestionados por año</span></div>
+        <div><b>160</b><span>posiciones de contact center</span></div>
+      </div>
+      <div class="hero-cta"><a class="btn" href="contacto.html">Hablemos de tu cartera {{ m.ic('arrow-right') }}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Cada año</span><h2 class="h2">Escala para llegar a cada deudor.</h2></div>
+    <ul class="nums c3">
+      <li data-rv><b>+40 M</b><span>llamadas con voicebots</span></li>
+      <li data-rv style="--d:.08s"><b>+17 M</b><span>llamadas con agentes</span></li>
+      <li data-rv style="--d:.16s"><b>+14 M</b><span>interacciones digitales</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Canales</span><h2 class="h2">Cada deudor, por el canal que responde.</h2></div>
+    <ul class="feat c4">
+      <li data-rv><span class="i">{{ m.ic('phone-mobile') }}</span><b>SMS</b><p>Aviso directo al celular.</p></li>
+      <li data-rv style="--d:.06s"><span class="i">{{ m.ic('chat') }}</span><b>WhatsApp</b><p>Conversación y link de pago.</p></li>
+      <li data-rv style="--d:.12s"><span class="i">{{ m.ic('sparkles') }}</span><b>Agentes de IA</b><p>Deciden y contactan caso por caso.</p></li>
+      <li data-rv style="--d:.18s"><span class="i">{{ m.ic('headset') }}</span><b>Llamadas humanas</b><p>Gestores y contact center propio.</p></li>
+    </ul>
+    <p style="margin-top:28px" data-rv><a class="more" data-agentico href="{{ AG }}">Conocer {{ AGN }}, la gestión con IA {{ m.ic('arrow-right') }}</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Etapas</span><h2 class="h2">De la mora temprana a la última instancia.</h2><p class="lead">Segmentamos la cartera y diseñamos una estrategia y una política de cobranza distintas para cada tramo.</p></div>
+    <ol class="tl light" data-rv aria-label="Etapas de la mora extrajudicial">
+      <li><b>Al Día</b><span>Prevención</span></li>
+      <li><b>Temprana</b><span>1 a 90 días</span></li>
+      <li><b>Recupero</b><span>90 a 120 días</span></li>
+      <li><b>Rescate</b><span>+120 días</span></li>
+      <li><b>Prejudicial</b><span>Última instancia</span></li>
+      <li><b>Judicial</b><span>Juicio</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="tecnologia">
+  <div class="wrap split">
+    <div data-rv>
+      <span class="tag">Tecnología</span>
+      <h2 class="h2" style="margin:14px 0 18px">Inteligencia artificial e innovación para tu área de cobros.</h2>
+      <div class="words"><span>Innovación</span><span>Activación</span><span>Conversión</span></div>
+      <ul class="tech">
+        <li>{{ m.ic('list') }}CRM</li>
+        <li>{{ m.ic('users') }}Agentes humanos</li>
+        <li>{{ m.ic('sparkles') }}Agentes virtuales</li>
+        <li>{{ m.ic('mic') }}IA y voicebots</li>
+        <li>{{ m.ic('chat') }}Multicanalidad</li>
+        <li>{{ m.ic('globe') }}Omnicanalidad</li>
+        <li style="grid-column:1/-1">{{ m.ic('folder') }}Portal de servicios integrados</li>
+      </ul>
+    </div>
+    <div class="shot" data-rv style="--d:.1s"><img src="assets/img/fotos/plataforma-contact-center.webp" alt="Tableros de la plataforma de contact center: llamadas, agentes y canales" width="774" height="435" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec" id="beneficios">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Beneficios</span><h2 class="h2">Más resultados, con total transparencia.</h2></div>
+    <ul class="ben">
+      <li data-rv><b>+</b>Performance</li>
+      <li data-rv style="--d:.04s"><b>+</b>Experiencia</li>
+      <li data-rv style="--d:.08s"><b>+</b>Transparencia</li>
+      <li data-rv style="--d:.12s"><b>+</b>Fidelización</li>
+      <li data-rv style="--d:.16s"><b>+</b>Comunicación</li>
+      <li data-rv style="--d:.2s"><b>+</b>Eficiencia</li>
+      <li data-rv style="--d:.24s"><b>+</b>Localización</li>
+      <li data-rv style="--d:.28s"><b>+</b>Rentabilidad</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="prejudicial">
+  <div class="wrap split">
+    <div data-rv>
+      <span class="tag">Prejudicial</span>
+      <h2 class="h2" style="margin:14px 0 18px">Antes del juicio, una última oferta.</h2>
+      <p class="lead">Para el deudor que ya decidió no pagar: le avisamos formalmente que lo que sigue es un juicio.</p>
+      <ol class="steps4" style="margin-top:32px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <li><b>Intimación</b></li><li><b>Plazo para pagar</b></li><li><b>Última oferta</b></li><li><b>Judicial</b></li>
+      </ol>
+    </div>
+    <ul class="checks" data-rv style="--d:.1s">
+      <li>{{ m.ic('check') }}<div><b>Intimación formal</b><span>Carta documento al domicilio con plazo para pagar.</span></div></li>
+      <li>{{ m.ic('check') }}<div><b>Aviso de acciones legales</b><span>El mismo aviso por WhatsApp y llamada, en nombre del estudio jurídico.</span></div></li>
+      <li>{{ m.ic('check') }}<div><b>Investigación del deudor</b><span>Bienes, empleo y situación en el BCRA, para saber si el juicio vale la pena.</span></div></li>
+      <li>{{ m.ic('check') }}<div><b>Última oferta con vencimiento</b><span>Si no paga, pasa a Judicial con el expediente armado.</span></div></li>
+      <li>{{ m.ic('check') }}<div><b>Todo documentado</b><span>Cada intimación queda registrada como prueba para el juicio.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+{{ m.cta_ai('Sumá IA a tu gestión extrajudicial.', small=true) }}
+{% endblock %}

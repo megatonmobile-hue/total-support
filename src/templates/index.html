@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Total Support","description":"Gestión de cobranzas end-to-end: cobranza con IA, mora extrajudicial, mora judicial y audiencias.","email":"servicios@totalsupport.com.ar","address":{"@type":"PostalAddress","streetAddress":"Cayetano Santi 1045","addressLocality":"Rafaela","addressRegion":"Santa Fe","addressCountry":"AR"}}
+</script>
+{% endblock %}
+{% block main %}
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <video class="hero-bg" data-bg autoplay muted loop playsinline preload="metadata" poster="assets/img/fotos/hero-fondo-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/hero-fondo.webm" type="video/webm">
+    <source src="assets/video/hero-fondo.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero-grid">
+    <div class="hero-l">
+      <h1 class="hd">Soluciones de cobranza <span class="acc nb">end-to-end</span></h1>
+
+      <div class="h-ai">
+        <span class="k"><b>Nuevo</b> Cobranza con IA</span>
+        <p class="t">La IA que administra toda tu cartera.</p>
+        <div class="m">
+          <span><b>5,4×</b>pagos por mensaje</span>
+          <span><b>10×</b>saldo regularizado</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn" data-agentico href="{{ AG }}">Conocer Cobranza con IA {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost" href="#soluciones">Ver soluciones</a>
+      </div>
+
+      <div class="h-sol" aria-label="Otras soluciones">
+        <a href="mora-extrajudicial.html"><span class="n">{{ m.ic('headset') }}Mora Extrajudicial</span><b>+5 M</b><span class="l">clientes por año</span></a>
+        <a href="mora-judicial.html"><span class="n">{{ m.ic('gavel') }}Mora Judicial</span><b>97.000</b><span class="l">juicios activos</span></a>
+        <a href="audiencias.html"><span class="n">{{ m.ic('scale') }}Audiencias</span><b>98,75%</b><span class="l">de éxito</span></a>
+      </div>
+    </div>
+
+    <div class="hero-r">
+      <div class="hero-ph">
+        <video data-motion autoplay muted loop playsinline preload="metadata" poster="assets/img/fotos/hero-cliente-celular.jpg" aria-label="Un cliente mira su celular en la cocina de su casa">
+          <source src="assets/video/hero-cliente.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="bub b1">{{ m.ic('chat') }}<div><b>WhatsApp</b>Hola, Martín. Te armé un plan en 6 cuotas. ¿Lo vemos?</div></div>
+      <div class="bub b2">{{ m.ic('badge') }}<div><b>Acuerdo cerrado</b>Primera cuota paga</div></div>
+      <div class="bub b3"><img src="assets/img/personas/gestora.webp" alt="" width="38" height="38"><div><b>Personas cuando hace falta</b>Gestores y abogados propios</div></div>
+    </div>
+  </div>
+
+  <div class="wrap tl-wrap">
+    <ol class="tl" aria-label="Etapas de la mora">
+      <li><b>Al Día</b><span>Prevención</span></li>
+      <li><b>Temprana</b><span>1 a 90 días</span></li>
+      <li><b>Recupero</b><span>90 a 120 días</span></li>
+      <li><b>Rescate</b><span>+120 días</span></li>
+      <li><b>Prejudicial</b><span>Última instancia</span></li>
+      <li><b>Judicial</b><span>Juicio</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== CLIENTES (logos) ===== -->
+<section class="logos" id="clientes" aria-label="Clientes que confían en Total Support">
+  <div class="wrap"><span class="tag">Confían en nosotros</span></div>
+  <div class="marquee">
+    <div class="marquee-t">
+      <img src="assets/img/clientes/logos-clientes.webp" alt="Logos de empresas clientes de Total Support" width="2576" height="36" loading="lazy">
+      <img src="assets/img/clientes/logos-clientes.webp" alt="" aria-hidden="true" width="2576" height="36" loading="lazy">
+    </div>
+  </div>
+  <div class="wrap" style="text-align:center;margin-top:28px"><a class="more" href="clientes.html">Ver todos los clientes {{ m.ic('arrow-right') }}</a></div>
+</section>
+
+<!-- ===== SOLUCIONES ===== -->
+<section class="sec sec-mist" id="soluciones">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <span class="tag">Soluciones</span>
+      <h2 class="h2">Una mora, un solo equipo.</h2>
+    </div>
+
+    <div class="mora" aria-label="Qué área gestiona cada etapa de la mora">
+      <div class="st">Al Día</div><div class="st">Temprana</div><div class="st">Recupero</div><div class="st">Rescate</div><div class="st">Prejudicial</div><div class="st">Judicial</div>
+      <div class="bar a" data-rv>{{ m.ic('sparkles') }}<span>{{ AGN }} <small>· SMS · WhatsApp · Agentes de IA · Llamadas humanas</small></span></div>
+      <div class="bar e" data-rv style="--d:.12s">{{ m.ic('headset') }}<span>Mora Extrajudicial <small>· gestores</small></span></div>
+      <div class="bar j" data-rv style="--d:.24s">{{ m.ic('scale') }}<span>Judicial y Audiencias</span></div>
+    </div>
+
+    <div class="cards">
+      <a class="card card-ai" data-rv data-agentico href="{{ AG }}">
+        <span class="i">{{ m.ic('sparkles') }}</span>
+        <span class="k">Cobranza con IA · {{ AGN }}</span>
+        <span class="h3">Decide caso por caso y cobra por WhatsApp y llamadas</span>
+        <span class="m"><span><b>5,4×</b><span>pagos por mensaje</span></span><span><b>10×</b><span>saldo regularizado</span></span></span>
+        <span class="more">Conocer {{ AGN }} {{ m.ic('arrow-right') }}</span>
+      </a>
+      <a class="card" data-rv style="--d:.08s" href="mora-extrajudicial.html">
+        <span class="i">{{ m.ic('headset') }}</span>
+        <span class="h3">Mora Extrajudicial</span>
+        <span class="n">+5 M</span>
+        <p>clientes gestionados por año</p>
+        <span class="more">Ampliar info {{ m.ic('arrow-right') }}</span>
+      </a>
+      <a class="card" data-rv style="--d:.16s" href="mora-judicial.html">
+        <span class="i">{{ m.ic('gavel') }}</span>
+        <span class="h3">Mora Judicial</span>
+        <span class="n">97.000</span>
+        <p>juicios activos</p>
+        <span class="more">Ampliar info {{ m.ic('arrow-right') }}</span>
+      </a>
+    </div>
+    <div class="cards" style="margin-top:20px">
+      <a class="card" data-rv href="audiencias.html" style="grid-column:span 2;flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap">
+        <span class="i">{{ m.ic('scale') }}</span>
+        <span style="display:grid;gap:4px;flex:1;min-width:200px"><span class="h3">Audiencias</span><p>Representación en reclamos de Derecho de Consumo.</p></span>
+        <span class="n">98,75%<small style="display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-2)">de éxito en resolución</small></span>
+      </a>
+      <a class="card" data-rv style="--d:.08s;grid-column:span 2;background:var(--ink);color:#fff;border-color:var(--ink);flex-direction:row;align-items:center;gap:20px;flex-wrap:wrap" href="cobertura.html">
+        <span class="i" style="background:rgba(44,199,216,.16);color:var(--primary)">{{ m.ic('map') }}</span>
+        <span style="display:grid;gap:4px;flex:1;min-width:200px"><span class="h3">En todo el país</span><p style="color:var(--on-dark-2)">115 tribunales · +300 juzgados · 19 provincias</p></span>
+        <span class="more" style="color:var(--primary)">Ver cobertura {{ m.ic('arrow-right') }}</span>
+      </a>
+    </div>
+
+    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 32px" data-rv>
+      <a class="more" href="atencion-al-cliente.html">Atención al cliente: ventas y postventa {{ m.ic('arrow-right') }}</a>
+      <a class="more" href="servicios.html">Todas las soluciones {{ m.ic('arrow-right') }}</a>
+    </p>
+
+    <ul class="tiles">
+      <li class="tile dk" data-rv><b>+40 M</b><span>llamadas con voicebots al año</span></li>
+      <li class="tile" data-rv style="--d:.06s"><b>+17 M</b><span>llamadas con agentes al año</span></li>
+      <li class="tile" data-rv style="--d:.12s"><b>+14 M</b><span>interacciones digitales al año</span></li>
+      <li class="tile" data-rv style="--d:.18s">{{ m.ic('folder') }}<span style="margin-top:0;font-weight:700;color:var(--ink)">Sistema propio de seguimiento de expedientes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== BANDA AGENTICO ===== -->
+<section class="sec band-ai" id="agentico">
+  <div class="wrap band-grid">
+    <div class="mock" data-rv>
+      <div class="mock-h"><span class="dot"></span>Agente decidiendo un caso<em>EN VIVO</em></div>
+      <div class="mock-c">
+        <div class="mock-case"><span class="av"></span><div><b>Caso 48.213</b><span>Mora temprana · segmento alto</span></div><i>Scoring 0,14</i></div>
+        <div class="step" style="--i:0"><span class="ck">{{ m.ic('check') }}</span>Perfil y scoring<span class="sub">analizado</span></div>
+        <div class="step" style="--i:1"><span class="ck">{{ m.ic('check') }}</span>WhatsApp enviado<span class="sub">entregado</span></div>
+        <div class="step" style="--i:2"><span class="ck">{{ m.ic('check') }}</span>Acuerdo en la app<span class="sub">6 cuotas</span></div>
+        <div class="step" style="--i:3"><span class="ck">{{ m.ic('check') }}</span>Primera cuota paga<span class="sub">cobrado</span></div>
+      </div>
+    </div>
+    <div class="band-r" data-rv style="--d:.12s">
+      <span class="tag" style="color:var(--primary)">{{ AGN }} by Total Support</span>
+      <h2 class="hd">Cobranza con criterio, a escala.</h2>
+      <div class="band-m">
+        <div><b>5,4×</b><span>más pagos por mensaje enviado</span></div>
+        <div><b>10×</b><span>más saldo regularizado</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-lg" data-agentico href="{{ AG }}">Entrar a {{ AGN }} {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost btn-lg" href="cobranza-con-ia.html">Cómo funciona</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CIFRAS ===== -->
+<section class="sec kpi" id="cifras">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <span class="tag">En números</span>
+      <h2 class="h2">Lo que gestionamos, <span class="acc">se cobra.</span></h2>
+    </div>
+
+    <div class="kpi-main" data-rv>
+      <div class="kpi-a">
+        <span class="l">Cartera en manejo anual</span>
+        <b>+$<span data-n="34000">34.000</span><small> M</small></b>
+        <span class="r">{{ m.ic('users') }}+5 M de clientes gestionados por año</span>
+      </div>
+      <div class="kpi-a hi">
+        <span class="l">Recaudación anual</span>
+        <b>+$<span data-n="13000">13.000</span><small> M</small></b>
+        <div class="kpi-bar" role="img" aria-label="La recaudación anual equivale al 38% de la cartera en manejo"><i></i></div>
+        <span class="r"><strong>38%</strong> de la cartera en manejo, recuperado</span>
+      </div>
+    </div>
+
+    <div class="kpi-sub">
+      <a class="kpi-b" href="mora-judicial.html" data-rv>
+        <span class="l">{{ m.ic('gavel') }}Vía judicial</span>
+        <b><small>US$ </small><span data-n="91.2" data-dec="1">91,2</span><small> M</small></b>
+        <span class="d">recuperados a la fecha</span>
+        <span class="why"><span>97.000 juicios activos</span><span>30 estudios</span><span>+100 procuradores</span></span>
+      </a>
+      <a class="kpi-b" href="audiencias.html" data-rv style="--d:.1s">
+        <span class="l">{{ m.ic('scale') }}Audiencias</span>
+        <b>+<span data-n="3500">3.500</span></b>
+        <span class="d">audiencias celebradas</span>
+        <span class="why"><span>98,75% de éxito</span><span>Cobertura en todo el país</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPROMISO / ISO ===== -->
+<section class="sec band-photo" id="compromiso">
+  <img src="assets/img/fotos/banda-reunion.webp" alt="" width="1552" height="357" loading="lazy">
+  <div class="wrap comp-grid">
+    <div data-rv>
+      <h2 class="h2">Acompañamos cada pago y cuidamos el vínculo con tus clientes.</h2>
+      <p class="lead">En mora temprana, avanzada o judicial, con un sistema de gestión de calidad certificado ISO 9001.</p>
+    </div>
+    <div class="iso" data-rv style="--d:.12s">
+      <img class="dnv" src="assets/img/marca/dnv-iso-9001.webp" alt="Marca DNV: certificación del sistema de calidad ISO 9001" width="104" height="104">
+      <div>
+        <img class="l" src="assets/img/marca/logo-total-support.png" alt="Total Support" width="157" height="34">
+        <p>Sistema de gestión de calidad certificado por DNV · ISO 9001</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COBERTURA ===== -->
+<section class="sec" id="cobertura">
+  <div class="wrap cov-grid">
+    <div data-rv>
+      <span class="tag">Estamos en todo el país</span>
+      <h2 class="h2" style="margin-top:14px">Donde esté tu cliente, llegamos.</h2>
+      <div class="cov-n">
+        <div><b>115</b><span>tribunales</span></div>
+        <div><b>+300</b><span>juzgados</span></div>
+        <div><b>19</b><span>provincias</span></div>
+      </div>
+      <div class="pills" aria-label="Zonas">
+        <span class="pill on">Zona Centro</span><span class="pill">NOA</span><span class="pill">NEA</span><span class="pill">Norte Patagónico</span>
+      </div>
+      <a class="more" href="cobertura.html">Ver cobertura y tribunales {{ m.ic('arrow-right') }}</a>
+    </div>
+    <div class="map" data-rv style="--d:.12s">
+      <img src="assets/img/fotos/mapa-cobertura-simulado.png" alt="Mapa de Argentina con tribunales donde opera Total Support" width="598" height="576" loading="lazy">
+      <span class="maq-badge maq">Maqueta · ubicaciones simuladas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIOS ===== -->
+<section class="sec sec-mist" id="testimonios">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Qué dicen de nosotros</span></div>
+    {% include '_testimonios.html' %}
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section class="sec" id="contacto">
+  <div class="wrap">
+    {% include '_contacto.html' %}
+  </div>
+</section>
+
+{% endblock %}

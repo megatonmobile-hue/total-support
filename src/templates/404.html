@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="sec" style="min-height:60vh;display:grid;align-items:center">
+  <div class="wrap center" style="display:grid;gap:20px;justify-items:center">
+    <span class="tag">Error 404</span>
+    <h1 class="hd">No encontramos esa página.</h1>
+    <a class="btn btn-lg" href="index.html">Volver al inicio {{ m.ic('arrow-right') }}</a>
+  </div>
+</section>
+{% endblock %}

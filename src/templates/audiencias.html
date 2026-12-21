@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-operadora.webp" alt="" width="1552" height="358">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span>Soluciones</span>{{ m.ic('chev-right') }}<span aria-current="page">Audiencias</span></nav>
+      <h1 class="hd"><span class="acc">Audiencias</span></h1>
+      <p class="lead">Cuando un cliente reclama ante Defensa del Consumidor o la Justicia, tu empresa tiene que presentarse. Vamos nosotros: abogados especialistas en cada audiencia, en todo el país.</p>
+      <div class="big2">
+        <div><b>+3.500</b><span>audiencias celebradas</span></div>
+        <div><b>98,75%</b><span>de éxito en resolución de conflictos</span></div>
+      </div>
+      <div class="hero-cta"><a class="btn" href="contacto.html">Hablemos {{ m.ic('arrow-right') }}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <span class="tag">Por qué importa</span>
+      <h2 class="h2">Cada reclamo trae una citación. Faltar sale caro.</h2>
+      <p class="lead">Un reclamo de consumo obliga a tu empresa a presentarse a una audiencia de conciliación, muchas veces lejos de tu sede y con poco aviso. Si nadie va, hay multa por incomparecencia y el reclamo sigue su curso sin tu versión.</p>
+    </div>
+    <ul class="feat">
+      <li data-rv><span class="i">{{ m.ic('building') }}</span><b>Audiencias administrativas</b><p>Te representamos ante los organismos de Defensa del Consumidor, donde empieza la mayoría de los reclamos y donde conviene resolverlos.</p></li>
+      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('gavel') }}</span><b>Audiencias judiciales</b><p>Si el reclamo llega a la Justicia, seguimos el caso en la sede judicial, con el mismo equipo y la historia completa.</p></li>
+      <li data-rv style="--d:.16s"><span class="i">{{ m.ic('shield') }}</span><b>Derecho de Consumo</b><p>Es nuestra especialidad: conocemos los plazos, los criterios de cada organismo y qué acuerdos conviene cerrar.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <span class="tag">Cómo funciona</span>
+      <h2 class="h2">Vos nos pasás la citación. Del resto nos ocupamos.</h2>
+    </div>
+    <ol class="steps4" data-rv>
+      <li><b>Nos derivás la citación</b><span class="st-p">Apenas te notifican, nos la enviás con los datos del caso.</span></li>
+      <li><b>Analizamos el reclamo</b><span class="st-p">Revisamos los antecedentes y definimos con vos la postura y el margen para acordar.</span></li>
+      <li><b>Nos presentamos</b><span class="st-p">Un abogado asiste en tu nombre, en la sede que corresponda.</span></li>
+      <li><b>Te informamos el resultado</b><span class="st-p">Acuerdo, cierre o próximos pasos, con la documentación de respaldo.</span></li>
+    </ol>
+    <ul class="feat dk" style="margin-top:48px">
+      <li data-rv><span class="i">{{ m.ic('scale') }}</span><b>Asistencia legal</b><p>Un equipo de abogados especialistas en Derecho de Consumo, no un gestor que solo firma la presencia.</p></li>
+      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('globe') }}</span><b>Cobertura nacional</b><p>Estamos donde te citen: no necesitás contratar un estudio distinto en cada provincia.</p></li>
+      <li data-rv style="--d:.16s"><span class="i">{{ m.ic('zap') }}</span><b>Respuesta inmediata</b><p>Las citaciones llegan con poco margen. Tomamos el caso en el momento y llegamos a tiempo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Un cliente lo cuenta</span></div>
+    <figure class="tc" style="max-width:820px;margin:0" data-rv>
+      {{ m.ic('quote','q') }}
+      <h3>Solución integral al problema de la mora</h3>
+      <p>Gracias a su asesoramiento y amplia estructura, solucionamos el problema de asistir a audiencias tanto prejudiciales como judiciales e iniciar anualmente miles de procesos en distintos tribunales de diferentes provincias. Excelente grupo humano, altamente confiable y especializado.</p>
+      <div class="who"><img src="assets/img/personas/eduardo-cravero.webp" alt="" width="54" height="54" loading="lazy"><div><b>Eduardo Cravero</b><span>Jefe de Riesgo Crediticio · BZA Group</span></div></div>
+    </figure>
+  </div>
+</section>
+
+{{ m.cta_ai('Resolvé antes de llegar a la audiencia.', small=true) }}
+{% endblock %}

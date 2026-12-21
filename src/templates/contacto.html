@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="sec" style="padding-top:72px">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Contacto</span><h1 class="hd" style="font-size:clamp(36px,4.6vw,60px)">Hablemos.</h1></div>
+    {% include '_contacto.html' %}
+    <div class="offices" style="margin-top:28px" data-rv>
+      <div class="office">{{ m.ic('pin') }}<div><b>Rafaela</b><span>Cayetano Santi 1045</span></div></div>
+    </div>
+    <div class="contact-list" data-rv>
+      <a href="tel:03492439086">{{ m.ic('phone') }}<span>03492-439086<small>Oficina Rafaela</small></span></a>
+      <a href="mailto:servicios@totalsupport.com.ar">{{ m.ic('mail') }}<span>servicios@totalsupport.com.ar<small>Consultas comerciales</small></span></a>
+      <a href="mailto:mideuda@totalsupport.com.ar">{{ m.ic('mail') }}<span>mideuda@totalsupport.com.ar<small>Consultas sobre tu deuda</small></span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

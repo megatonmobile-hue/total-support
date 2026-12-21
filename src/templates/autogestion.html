@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="auto-hero">
+  <div class="wrap auto-grid">
+    <div class="auto-l" data-rv>
+      <span class="tag">Autogestión · personas</span>
+      <h1 class="hd">Mirá tu saldo y <span class="acc-t">pagalo en cuotas.</span></h1>
+      <form class="dni" data-dni autocomplete="off">
+        <input type="text" inputmode="numeric" name="doc" placeholder="Tu DNI o CUIT" aria-label="Tu DNI o CUIT" maxlength="14" required>
+        <button class="btn" type="submit">Consultar {{ m.ic('arrow-right') }}</button>
+      </form>
+      <div class="acts-g" style="width:100%">
+        <button class="act" type="button" data-salva="Ver mi saldo"><span class="i">{{ m.ic('search') }}</span><span>Ver mi saldo</span></button>
+        <button class="act pay" type="button" data-salva="Pagar en cuotas"><span class="i">{{ m.ic('card') }}</span><span>Pagar en cuotas</span></button>
+        <button class="act" type="button" data-salva="Ya pagué"><span class="i">{{ m.ic('badge') }}</span><span>Ya pagué</span></button>
+        <button class="act" type="button" data-salva="Hablar con una persona"><span class="i">{{ m.ic('user') }}</span><span>Hablar con una persona</span></button>
+      </div>
+      <div class="help-row">
+        <a href="tel:08104440116">{{ m.ic('phone') }} 0810-444-0116</a>
+        <a data-wa href="#" hidden>{{ m.ic('chat') }} WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-r" data-rv style="--d:.12s;justify-self:center">
+      <div class="hero-ph" style="box-shadow:var(--shadow)">
+        <img src="assets/img/fotos/hero-cliente-celular.jpg" alt="Una persona mira su celular en la cocina de su casa" width="640" height="834" loading="lazy">
+      </div>
+      <div class="bub b2" style="right:-14px;top:12%;background:#fff;animation-delay:-1s"><span class="ico" style="display:none"></span><div><b>Salva</b>Te armé un plan en cuotas. ¿Lo vemos?</div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

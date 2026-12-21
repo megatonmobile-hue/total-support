@@ -1,0 +1,147 @@
+{%- import 'macros.html' as m -%}
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#09131A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Total Support">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/marca/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js"></script>
+{% block head %}{% endblock %}
+</head>
+<body{% if body_attrs %} {{ body_attrs|safe }}{% endif %}>
+{{ SPRITE|safe }}
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="topbar">
+  <a data-agentico href="{{ AG }}">
+    <b>Nuevo</b>
+    <span class="lbl">{{ AGN }}: agentes de IA que cobran por WhatsApp y llamadas</span>
+    <span class="go">Conocer {{ m.ic('arrow-right') }}</span>
+  </a>
+</div>
+
+<header class="site-h">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Total Support, gestión de cobranzas. Ir al inicio">
+      <img src="assets/img/marca/logo-total-support.png" alt="Total Support · Gestión de cobranzas" width="194" height="42">
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav id="nav" class="nav" aria-label="Principal">
+      <div class="dd">
+        <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-sol"{% if active in ['ia','extra','judicial','audiencias','atencion','servicios'] %} aria-current="true"{% endif %}>Soluciones {{ m.ic('chev-down') }}</button>
+        <div class="dd-p" id="dd-sol">
+          <a class="ai" href="cobranza-con-ia.html">{{ m.ic('sparkles') }}<div><b>Cobranza con IA</b><span>{{ AGN }}: la IA que administra tu cartera</span></div></a>
+          <a href="mora-extrajudicial.html">{{ m.ic('headset') }}<div><b>Mora Extrajudicial</b><span>Gestores, llamadas y canales digitales</span></div></a>
+          <a href="mora-judicial.html">{{ m.ic('gavel') }}<div><b>Mora Judicial</b><span>Juicios en todo el país</span></div></a>
+          <a href="audiencias.html">{{ m.ic('scale') }}<div><b>Audiencias</b><span>Representación en Derecho de Consumo</span></div></a>
+          <a href="atencion-al-cliente.html">{{ m.ic('users') }}<div><b>Atención al cliente</b><span>Ventas y postventa</span></div></a>
+          <a class="dd-all" href="servicios.html">Ver todas las soluciones {{ m.ic('arrow-right') }}</a>
+        </div>
+      </div>
+      <a class="navl" href="cobertura.html"{% if active == 'cobertura' %} aria-current="page"{% endif %}>Cobertura</a>
+      <a class="navl" href="clientes.html"{% if active == 'clientes' %} aria-current="page"{% endif %}>Clientes</a>
+      <a class="navl" href="nosotros.html"{% if active == 'nosotros' %} aria-current="page"{% endif %}>Nosotros</a>
+      <a class="navl nav-ai" href="cobranza-con-ia.html"{% if active == 'ia' %} aria-current="page"{% endif %}>{{ m.ic('sparkles') }} {{ AGN }} IA</a>
+      <a class="navl nav-contact" href="contacto.html"{% if active == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
+      <a class="navl nav-auto" href="autogestion.html"{% if active == 'autogestion' %} aria-current="page"{% endif %}>Autogestión</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand"><img src="assets/img/marca/isotipo-total-support-blanco.png" alt="" width="45" height="44"><span><b>Total</b> Support</span></div>
+        <p>Gestión de cobranzas, de punta a punta, en todo el país.</p>
+        <div class="f-dnv">
+          <img src="assets/img/marca/dnv-iso-9001.webp" alt="Marca DNV: certificación del sistema de calidad ISO 9001" width="60" height="60">
+          <span>Sistema de gestión de calidad certificado por DNV · ISO 9001</span>
+        </div>
+      </div>
+      <div>
+        <h4>Soluciones</h4>
+        <ul>
+          <li><a class="ai" href="cobranza-con-ia.html">{{ m.ic('sparkles') }} Cobranza con IA</a></li>
+          <li><a href="mora-extrajudicial.html">Mora Extrajudicial</a></li>
+          <li><a href="mora-judicial.html">Mora Judicial</a></li>
+          <li><a href="audiencias.html">Audiencias</a></li>
+          <li><a href="atencion-al-cliente.html">Atención al cliente</a></li>
+          <li><a href="servicios.html">Todas las soluciones</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="cobertura.html">Cobertura</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="sumate.html">Sumate al equipo</a></li>
+          <li><a class="f-ext" href="https://heyzine.com/flip-book/62707d173a.html" target="_blank" rel="noopener">Brochure {{ m.ic('external') }}</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="autogestion.html">Autogestión</a></li>
+        </ul>
+      </div>
+      <div class="f-addr">
+        <h4>Oficinas</h4>
+        <div><b>Rafaela</b>Cayetano Santi 1045</div>
+        <div><a href="mailto:servicios@totalsupport.com.ar">servicios@totalsupport.com.ar</a></div>
+        <p class="f-warn">{{ m.ic('shield') }} Evitemos las estafas telefónicas</p>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© <span data-year>2026</span> Total Support. Todos los derechos reservados.</span>
+      <a href="#main">Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<div class="salva" aria-live="polite">
+  <div class="salva-tz">
+    <button class="salva-x" type="button" aria-label="Cerrar aviso">{{ m.ic('x') }}</button>
+    <button class="salva-tz-b" type="button" aria-label="Abrir el chat de atención a personas">
+      <small>Si tenés un saldo pendiente</small>
+      <b>¿Te llamamos o te escribimos?</b>
+      <span>Mirá tu saldo y pagalo en cuotas.</span>
+      <u>Consultar con mi DNI</u>
+    </button>
+  </div>
+  <section class="salva-p" role="dialog" aria-label="Atención a personas con saldo pendiente">
+    <div class="salva-h">
+      <img src="assets/img/personas/salva.webp" alt="" width="44" height="44">
+      <div><b>Salva</b><span>Atención a personas · saldo pendiente</span></div>
+      <div class="hb"><button class="salva-close" type="button" aria-label="Cerrar el chat">{{ m.ic('x') }}</button></div>
+    </div>
+    <div class="salva-b"></div>
+    <form class="salva-f" autocomplete="off">
+      <input type="text" inputmode="numeric" name="doc" placeholder="Tu DNI o CUIT" aria-label="Tu DNI o CUIT" maxlength="14">
+      <button type="submit" aria-label="Enviar">{{ m.ic('send') }}</button>
+    </form>
+  </section>
+  <button class="salva-btn" type="button" aria-label="Abrir chat de atención a personas con saldo pendiente">
+    <img src="assets/img/personas/salva.webp" alt="" width="64" height="64">
+    <span class="salva-dot"></span>
+  </button>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,145 @@
+TOTAL SUPPORT · SITIO NUEVO (totalsupport.com.ar)
+=================================================
+
+QUÉ ES
+Sitio estático: páginas HTML separadas + carpeta assets/ (css, js, fuentes,
+imágenes y videos). No necesita servidor de aplicaciones, base de datos ni
+compilación. Se sube la carpeta completa a la raíz del sitio y listo.
+
+  index.html                 Home
+  cobranza-con-ia.html       Cobranza con IA (Vektor): landing completa con
+                             animaciones, planes por etapa y formulario de demo
+  mora-extrajudicial.html    Mora Extrajudicial (incluye etapa prejudicial)
+  mora-judicial.html         Mora Judicial
+  audiencias.html            Audiencias
+  atencion-al-cliente.html   Atención al cliente (contact center: ventas y postventa)
+  servicios.html             Soluciones (portada de todos los servicios)
+  cobertura.html             Cobertura nacional
+  nosotros.html              Nosotros (historia, valores, política de calidad, equipo)
+  clientes.html              Clientes (46 logos del sitio anterior + testimonios)
+  sumate.html                Sumate al equipo (requisitos y envío de CV)
+  contacto.html              Contacto (empresas y personas)
+  autogestion.html           Autogestión para personas con saldo pendiente
+  404.html                   Página de error (configurarla en el servidor)
+  favicon.ico
+  assets/css/site.css        Hoja de estilos general
+  assets/css/ia.css          Estilos de la landing de Vektor (solo cobranza-con-ia.html)
+  assets/js/config.js        CONFIGURACIÓN: lo único que IT necesita tocar
+  assets/js/site.js          Comportamiento (menú, carrusel, formulario, chat)
+  assets/js/ia.js            Animaciones de la landing de Vektor (solo cobranza-con-ia.html)
+  assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
+  assets/img/ y assets/video/
+
+Todas las rutas son relativas: funciona en la raíz del dominio o en una
+subcarpeta. No carga nada de terceros (sin CDN, sin tipografías externas).
+
+
+QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
+--------------------------------------------------
+1. agenticoUrl   OPCIONAL. La landing de Vektor ya está integrada en este
+                 sitio (cobranza-con-ia.html) y todos los links a Vektor
+                 apuntan ahí. Solo completarlo si la landing va a vivir en
+                 otra URL (ej. https://agentico.totalsupport.com.ar/): se
+                 reescriben todos los links a Vektor del sitio (barra
+                 superior, header, hero, banda y CTAs; "Agendar demo" agrega
+                 #demo).
+2. contactEndpoint  URL que recibe los formularios de contacto de empresas
+                 (contacto y "Agendar demo" de Vektor; el de demo suma los
+                 campos asunto y clientes_en_mora).
+                 Envía un POST en JSON con: nombre, empresa, email. Debe
+                 responder 2xx. Vacío = modo demostración (no envía nada).
+3. whatsappUrl   Link de WhatsApp para personas con saldo pendiente
+                 (ej. https://wa.me/549XXXXXXXXXX). Vacío = los botones de
+                 WhatsApp quedan ocultos.
+4. chatUrl       Chat de autogestión real. Vacío = el chat Salva es una
+                 maqueta (valida el formato de DNI/CUIT pero no consulta
+                 nada ni guarda el número). Con valor, el botón de Salva
+                 abre esa URL en otra pestaña. El sitio nunca manda el DNI
+                 por la URL.
+5. maqueta       Dejar en false al publicar. Oculta: testimonios de ejemplo,
+                 etiqueta "mapa simulado", aviso del formulario, respuesta de
+                 maqueta del chat y la nota del listado de tribunales.
+6. cvEmail       Casilla de "Sumate al equipo" (hoy servicios@totalsupport.com.ar).
+
+
+PENDIENTES DE CONTENIDO (no los resuelve IT)
+--------------------------------------------
+- Fotos: son provisorias (generadas). Reemplazar por las finales sin marca
+  de Cobro Express, con el MISMO nombre de archivo, en assets/img/fotos/,
+  assets/img/personas/ y assets/video/.
+- Mapa de cobertura: assets/img/fotos/mapa-cobertura-simulado.png es una
+  maqueta con ubicaciones simuladas. Falta el mapa real y el listado de
+  tribunales por provincia (cobertura.html).
+- Testimonios: hay 3 reales y 2 de ejemplo (se ocultan con maqueta:false).
+  Cargar los reales en la sección de testimonios o dejar solo los 3.
+- Nombre del producto de Cobranza con IA: "Vektor" (definido el 21/12/2026). En la
+  carrera de pagos de la landing figura como "Vektor Agéntico". El isotipo de
+  flecha del sello "Vektor by Total Support" es provisorio: reemplazar por el
+  logo oficial cuando esté.
+- Brochure: el sitio anterior lo mostraba en un visor externo (Heyzine).
+  Se mantiene ese mismo link (footer y Nosotros, abre en otra pestaña):
+  https://heyzine.com/flip-book/62707d173a.html. Confirmar que sigue vigente.
+- WhatsApp: el sitio anterior mostraba DOS números distintos. El texto de
+  "consultá tu deuda" indica "PAGO + DNI" al +54 9 3492 65-9287, pero el botón
+  flotante abría wa.me/5493492607463. Definir cuál es el vigente antes de
+  cargar whatsappUrl.
+- Sumate al equipo: en el sitio anterior el botón de enviar el CV llevaba a
+  una página "Próximamente" (no funcionaba). Hoy el CV se envía por email a
+  cvEmail. Si se quiere un formulario con adjunto, hay que definir el destino.
+- Etapas de la mora: la home usa Al Día / Temprana (1-90) / Recupero (90-120)
+  / Rescate (+120) / Prejudicial / Judicial; la landing de Vektor usa otros
+  tramos (0-30, 30-60, 60-90, 90-120). El sitio anterior hablaba de tres
+  etapas (preventiva, temprana, tardía). Conviene unificar los nombres.
+- Política de calidad: el texto de nosotros.html resume los 5 compromisos de
+  la política vigente (firmada en Rafaela, 1° de julio de 2026). Si cambia la
+  política, actualizar esa sección.
+- Imágenes del sitio anterior: las infografías (cifras de contact center,
+  juicios, audiencias, beneficios) se rehicieron como HTML. Las capturas de
+  la plataforma y del sistema de expedientes (assets/img/fotos/
+  plataforma-contact-center.webp y sistema-expedientes.webp) y los 46 logos
+  (assets/img/clientes/logos/) se tomaron del sitio anterior en resolución
+  reducida. Para máxima calidad, reemplazarlos con los originales del
+  servidor viejo (misma ruta de origen: img/internas/datos-gestion-mora-2.jpg,
+  img/internas/mora-judicial-2.jpg e img/home/clientes/cliente-N.png|jpg),
+  conservando el nombre y el formato de los archivos nuevos.
+
+
+REGLAS QUE NO HAY QUE ALTERAR
+-----------------------------
+- ISO 9001 se escribe siempre "sistema de gestión de calidad certificado"
+  (nunca "empresa certificada").
+- El logo de DNV (assets/img/marca/dnv-iso-9001.webp) va tal cual, sin
+  recolorear ni deformar.
+- El 0810-444-0116 es la línea de atención a deudores: va solo en los
+  bloques para personas, no como contacto comercial de la empresa.
+
+
+PUESTA EN PRODUCCIÓN: RECOMENDADO
+---------------------------------
+- Redirecciones 301 desde las URLs del sitio anterior a las nuevas
+  (cada URL vieja a su página equivalente) para no perder posicionamiento:
+
+      /SobreNosotros      ->  /nosotros.html
+      /GestionDeMora      ->  /mora-extrajudicial.html
+      /CreditosEnMora     ->  /mora-judicial.html
+      /Audiencias         ->  /audiencias.html
+      /Servicios          ->  /servicios.html
+      /atcliente          ->  /atencion-al-cliente.html
+      /Cobertura          ->  /cobertura.html
+      /clientes           ->  /clientes.html
+      /curriculum         ->  /sumate.html
+      /Proximamente       ->  /sumate.html
+      /chat               ->  /autogestion.html
+      /brochure           ->  https://heyzine.com/flip-book/62707d173a.html
+      /index (y /)        ->  /index.html
+      /index#formContacto ->  /contacto.html
+- Configurar 404.html como página de error. Usa rutas relativas: si el
+  servidor la muestra en URLs con subcarpetas y se ve sin estilos, cambiar
+  sus rutas a absolutas (/assets/...).
+- Una vez confirmado el dominio: agregar sitemap.xml, robots.txt y
+  <link rel="canonical"> (no se incluyeron para no inventar el dominio).
+- Tipos MIME: .woff2, .webp, .webm y .mp4 deben servirse con su tipo
+  correcto. Activar gzip/brotli y cache largo para /assets/.
+- Aviso legal / política de privacidad: el sitio no incluye textos legales
+  (no existían en el material de partida). Agregarlos si corresponde,
+  sobre todo si el formulario o el chat pasan a recibir datos reales.

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-reunion.webp" alt="" width="1552" height="357">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span aria-current="page">Clientes</span></nav>
+      <h1 class="hd">Empresas que <span class="acc">confían en nosotros.</span></h1>
+      <p class="lead">Bancos, financieras, mutuales y aseguradoras de todo el país.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <ul class="logo-grid" aria-label="Clientes de Total Support">
+      {%- for n, nombre in CLIENTES %}
+      <li data-rv><img src="assets/img/clientes/logos/cliente-{{ '%02d' % n }}.webp" alt="Logo de {{ nombre }}" width="120" height="120" loading="lazy"></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="testimonios">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Qué dicen de nosotros</span></div>
+    {% include '_testimonios.html' %}
+  </div>
+</section>
+
+{{ m.cta_ai('Sumá IA a la gestión de tu cartera.', small=true) }}
+{% endblock %}

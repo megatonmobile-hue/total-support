@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-telefono.webp" alt="" width="1552" height="357">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span aria-current="page">Cobertura</span></nav>
+      <h1 class="hd">Estamos en <span class="acc">todo el país</span></h1>
+      <div class="big2 big3">
+        <div><b>115</b><span>tribunales</span></div>
+        <div><b>+300</b><span>juzgados</span></div>
+        <div><b>19</b><span>provincias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Dos unidades</span><h2 class="h2">Contact center y estudios, en un solo servicio.</h2></div>
+    <ul class="feat c2">
+      <li data-rv><span class="i">{{ m.ic('headset') }}</span><b>Contact center · Rafaela</b><p>Atendemos a todo el mercado de habla hispana.</p></li>
+      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('gavel') }}</span><b>Unidad judicial</b><p>Estudios en las principales circunscripciones judiciales y procuración de causas en 115 tribunales, con más de 300 juzgados, en 19 provincias.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cov-grid">
+    <div data-rv>
+      <span class="tag">Zonas</span>
+      <h2 class="h2" style="margin:14px 0 24px">Donde esté tu cliente, llegamos.</h2>
+      <div class="pills"><span class="pill on">Zona Centro</span><span class="pill">NOA</span><span class="pill">NEA</span><span class="pill">Norte Patagónico</span></div>
+      <p class="lead maq" style="font-size:15px;background:#FFF1E2;color:#8A4A10;padding:12px 16px;border-radius:12px;margin-bottom:24px">Maqueta: acá va el listado de tribunales por provincia, cuando esté el dato.</p>
+      <div class="offices" style="grid-template-columns:minmax(0,1fr)">
+        <div class="office">{{ m.ic('pin') }}<div><b>Rafaela</b><span>Cayetano Santi 1045</span></div></div>
+      </div>
+    </div>
+    <div class="map" data-rv style="--d:.12s">
+      <img src="assets/img/fotos/mapa-cobertura-simulado.png" alt="Mapa de Argentina con tribunales donde opera Total Support" width="598" height="576" loading="lazy">
+      <span class="maq-badge maq">Maqueta · ubicaciones simuladas</span>
+    </div>
+  </div>
+</section>
+
+{{ m.cta_ai('Cobertura nacional, ahora con IA.', small=true) }}
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-contact-center.webp" alt="" width="1552" height="359">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span aria-current="page">Soluciones</span></nav>
+      <h1 class="hd">Todo el ciclo de la mora, <span class="acc">con un solo equipo.</span></h1>
+      <p class="lead">De la mora temprana al juicio, y la atención de tus clientes antes y después de la venta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="cards">
+      <a class="card card-ai" data-rv data-agentico href="{{ AG }}">
+        <span class="i">{{ m.ic('sparkles') }}</span>
+        <span class="k">Cobranza con IA · {{ AGN }}</span>
+        <span class="h3">Decide caso por caso y cobra por WhatsApp y llamadas</span>
+        <span class="m"><span><b>5,4×</b><span>pagos por mensaje</span></span><span><b>10×</b><span>saldo regularizado</span></span></span>
+        <span class="more">Conocer {{ AGN }} {{ m.ic('arrow-right') }}</span>
+      </a>
+      <a class="card" data-rv style="--d:.08s" href="mora-extrajudicial.html">
+        <span class="i">{{ m.ic('headset') }}</span>
+        <span class="h3">Mora Extrajudicial</span>
+        <span class="n">+5 M</span>
+        <p>clientes gestionados por año</p>
+        <span class="more">Ampliar info {{ m.ic('arrow-right') }}</span>
+      </a>
+      <a class="card" data-rv style="--d:.16s" href="mora-judicial.html">
+        <span class="i">{{ m.ic('gavel') }}</span>
+        <span class="h3">Mora Judicial</span>
+        <span class="n">97.000</span>
+        <p>juicios activos</p>
+        <span class="more">Ampliar info {{ m.ic('arrow-right') }}</span>
+      </a>
+    </div>
+    <div class="cards" style="margin-top:20px">
+      <a class="card" data-rv href="audiencias.html" style="grid-column:span 2;flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap">
+        <span class="i">{{ m.ic('scale') }}</span>
+        <span style="display:grid;gap:4px;flex:1;min-width:200px"><span class="h3">Audiencias</span><p>Representación en reclamos de Derecho de Consumo.</p></span>
+        <span class="n">98,75%<small style="display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-2)">de éxito en resolución</small></span>
+      </a>
+      <a class="card" data-rv style="--d:.08s;grid-column:span 2;flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap" href="atencion-al-cliente.html">
+        <span class="i">{{ m.ic('users') }}</span>
+        <span style="display:grid;gap:4px;flex:1;min-width:200px"><span class="h3">Atención al cliente</span><p>Ventas y postventa, con respuesta inmediata.</p></span>
+        <span class="n">160<small style="display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-2)">posiciones de contact center</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ m.cta_ai('Sumá IA a tu cobranza.', small=true) }}
+{% endblock %}

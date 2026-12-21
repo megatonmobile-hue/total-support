@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-operadora.webp" alt="" width="1552" height="358">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<a href="nosotros.html">Nosotros</a>{{ m.ic('chev-right') }}<span aria-current="page">Sumate al equipo</span></nav>
+      <h1 class="hd">Sumate a <span class="acc">nuestro equipo.</span></h1>
+      <p class="lead">Mandanos tu CV y te escribimos cuando haya una búsqueda para tu perfil.</p>
+      <div class="hero-cta"><a class="btn btn-lg" data-cv href="mailto:servicios@totalsupport.com.ar?subject=Quiero%20sumarme%20al%20equipo">{{ m.ic('briefcase') }} Enviar mi CV</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Requisitos</span><h2 class="h2">Lo que necesitás para postularte.</h2></div>
+    <ul class="feat c2 req">
+      <li data-rv><span class="i">{{ m.ic('user') }}</span><b>Ser mayor de 18 años</b></li>
+      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('badge') }}</span><b>Documento en regla</b><p>DNI argentino, pasaporte o certificado de residencia precaria.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="offices" data-rv>
+      <div class="office">{{ m.ic('pin') }}<div><b>Rafaela</b><span>Cayetano Santi 1045</span></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-telefono.webp" alt="" width="1552" height="357">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span>Soluciones</span>{{ m.ic('chev-right') }}<span aria-current="page">Atención al cliente</span></nav>
+      <h1 class="hd">Atención <span class="acc">al cliente</span></h1>
+      <p class="lead">Contact center para ventas, marketing y postventa.</p>
+      <div class="big2">
+        <div><b>160</b><span>posiciones de contact center</span></div>
+        <div><b>+14 M</b><span>interacciones digitales por año</span></div>
+      </div>
+      <div class="hero-cta"><a class="btn" href="contacto.html">Hablemos {{ m.ic('arrow-right') }}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Ventas · Marketing</span><h2 class="h2">Que tu cliente valore haberte elegido.</h2></div>
+    <ul class="feat">
+      <li data-rv><span class="i">{{ m.ic('target') }}</span><b>Ventas</b><p>Te acompañamos en todas las etapas del proceso de venta.</p></li>
+      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('chat') }}</span><b>Comunicación</b><p>Clara y empática, en cada contacto.</p></li>
+      <li data-rv style="--d:.16s"><span class="i">{{ m.ic('zap') }}</span><b>Postventa</b><p>La gestionamos de forma rápida y efectiva, con respuesta inmediata.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Contact center en Rafaela</span><h2 class="h2">Atendemos a todo el mercado de habla hispana.</h2></div>
+    <ul class="nums on-dark c3">
+      <li data-rv><b>160</b><span>posiciones de contact center</span></li>
+      <li data-rv style="--d:.08s"><b>+17 M</b><span>comunicaciones de voz al año con agentes</span></li>
+      <li data-rv style="--d:.16s"><b>+14 M</b><span>interacciones digitales al año: WhatsApp, chat, SMS, email y redes</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="cta-ai small" style="background:linear-gradient(135deg,var(--ink),#16303f);border-color:transparent" data-rv>
+      <div>
+        <span class="tag" style="color:var(--primary)">Atención al cliente</span>
+        <h2 class="h2" style="margin-top:12px">Contanos qué necesita tu cliente.</h2>
+      </div>
+      <div class="acts"><a class="btn btn-lg" href="contacto.html">Hablemos {{ m.ic('arrow-right') }}</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

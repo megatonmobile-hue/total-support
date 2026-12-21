@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block main %}
+<section class="p-hero solo">
+  <img class="bgp" src="assets/img/fotos/banda-reunion.webp" alt="" width="1552" height="357">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span>Soluciones</span>{{ m.ic('chev-right') }}<span aria-current="page">Mora Judicial</span></nav>
+      <h1 class="hd">Mora <span class="acc">Judicial</span></h1>
+      <p class="lead">Cuando se agotan las instancias extrajudiciales, el caso pasa a juicio.</p>
+      <div class="big2">
+        <div><b>97.000</b><span>juicios activos</span></div>
+        <div><b>US$ 91,2 M</b><span>recuperados a la fecha</span></div>
+      </div>
+      <div class="hero-cta"><a class="btn" href="contacto.html">Pedir cotización {{ m.ic('arrow-right') }}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <div data-rv>
+      <span class="tag">Cómo llevamos cada juicio</span>
+      <h2 class="h2" style="margin:14px 0 32px">Del análisis a la sentencia, con un solo equipo.</h2>
+      <ul class="checks">
+        <li>{{ m.ic('check') }}<div><b>Análisis de viabilidad</b><span>Nuestro departamento de inicio de juicios analiza cada crédito y si conviene ir a juicio.</span></div></li>
+        <li>{{ m.ic('check') }}<div><b>Demandas y procuración</b><span>Confeccionamos las demandas y las siguen procuradores en los principales departamentos judiciales del país.</span></div></li>
+        <li>{{ m.ic('check') }}<div><b>Doble estrategia</b><span>Mientras avanza el expediente, seguimos gestionando el cobro extrajudicial: se acortan los plazos de recupero.</span></div></li>
+        <li>{{ m.ic('check') }}<div><b>Estado de tu cartera cuando lo pidas</b><span>Seguimos cada causa con un sistema de gestión de expedientes propio.</span></div></li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:20px" data-rv>
+      <div class="tile dk" style="padding:36px"><b style="font-size:clamp(52px,6vw,84px)">6 meses</b><span style="font-size:17px">de vida de la cartera: en promedio, ahí recuperás los gastos de inicio.</span></div>
+      <a class="tile" href="audiencias.html" style="text-decoration:none;display:flex;align-items:center;gap:20px;padding:24px 28px">{{ m.ic('scale','') }}<span style="margin:0;color:var(--ink);font-weight:700;flex:1">Además, te representamos en audiencias.</span><span class="more">Ver {{ m.ic('arrow-right') }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="expedientes">
+  <div class="wrap split">
+    <div class="shot" data-rv><img src="assets/img/fotos/sistema-expedientes.webp" alt="Sistema propio de gestión de expedientes: productividad diaria, órdenes de pago y liquidaciones" width="818" height="880" loading="lazy"></div>
+    <div data-rv style="--d:.1s">
+      <span class="tag">Sistema propio</span>
+      <h2 class="h2" style="margin:14px 0 24px">Seguimiento y control de cada causa, con software de desarrollo propio.</h2>
+      <ul class="checks">
+        <li>{{ m.ic('check') }}<div><b>Productividad diaria</b><span>Tareas, decretos y gestiones de cada expediente.</span></div></li>
+        <li>{{ m.ic('check') }}<div><b>Órdenes de pago y liquidaciones</b><span>Capital, intereses, gastos y honorarios, causa por causa.</span></div></li>
+        <li>{{ m.ic('check') }}<div><b>Reportes a demanda</b><span>El estado de tu cartera, cuando lo necesites.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Presencia nacional</span><h2 class="h2">Tribunales de todo el país.</h2></div>
+    <ul class="nums on-dark c3">
+      <li data-rv><b>115</b><span>tribunales</span></li>
+      <li data-rv style="--d:.08s"><b>+300</b><span>juzgados</span></li>
+      <li data-rv style="--d:.16s"><b>19</b><span>provincias</span></li>
+    </ul>
+    <p style="margin-top:36px" data-rv><a class="more" href="cobertura.html">Ver cobertura {{ m.ic('arrow-right') }}</a></p>
+  </div>
+</section>
+
+{{ m.cta_ai('Antes del juicio, la IA gestiona la cartera.', small=true) }}
+{% endblock %}
