@@ -83,12 +83,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .dark .more:hover,.sec-dark .more:hover{color:#fff}
 
 /* ---------- barra Agentico ---------- */
-.topbar{background:var(--primary);color:var(--ink);font-size:14px;font-weight:600}
-.topbar a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:6px 16px;color:inherit;text-decoration:none;text-align:center}
-.topbar b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-.topbar .go{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.topbar a:hover{background:rgba(255,255,255,.22)}
-.topbar .ico{font-size:16px}
 
 /* ---------- header ---------- */
 .site-h{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
@@ -139,7 +133,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 @media (max-width:1060px){
   .burger{display:inline-flex}
-  .nav{position:fixed;inset:calc(var(--hdr) + var(--topbar-h,40px)) 0 0 0;flex-direction:column;align-items:stretch;gap:2px;padding:16px 20px 28px;background:#fff;overflow-y:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .nav{position:fixed;inset:calc(var(--hdr) + var(--topbar-h,0px)) 0 0 0;flex-direction:column;align-items:stretch;gap:2px;padding:16px 20px 28px;background:#fff;overflow-y:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
   .menu-open .nav{opacity:1;transform:none;visibility:visible}
   .menu-open{overflow:hidden}
   .navl{padding:16px 14px;font-size:18px;border-radius:12px;justify-content:space-between}
@@ -676,9 +670,7 @@ html:not([data-maqueta="si"]) .maq{display:none!important}
   .chip-panel .more{grid-column:1/-1!important;padding-left:0}
   .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .f-bot{flex-direction:column}
-  .topbar a{font-size:13px;gap:8px}
-  .topbar .lbl{display:none}
-  .logo img{height:36px}
+      .logo img{height:36px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

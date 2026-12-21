@@ -44,9 +44,8 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
                  sitio (cobranza-con-ia.html) y todos los links a Vektor
                  apuntan ahí. Solo completarlo si la landing va a vivir en
                  otra URL (ej. https://agentico.totalsupport.com.ar/): se
-                 reescriben todos los links a Vektor del sitio (barra
-                 superior, header, hero, banda y CTAs; "Agendar demo" agrega
-                 #demo).
+                 reescriben todos los links a Vektor del sitio (header,
+                 hero, banda y CTAs; "Agendar demo" agrega #demo).
 2. contactEndpoint  URL que recibe los formularios de contacto de empresas
                  (contacto y "Agendar demo" de Vektor; el de demo suma los
                  campos asunto y clientes_en_mora).
