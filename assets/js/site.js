@@ -12,16 +12,16 @@
     set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* sin storage */ } }
   };
 
-  /* ---------- celulares en segundo plano: cada columna se desliza a otra velocidad ---------- */
+  /* ---------- celulares en segundo plano: el bloque entero se mueve a otra velocidad que la página ---------- */
   (function () {
-    var band = $('.mom'); if (!band || reduce) return;
-    var cols = $$('.mom-c', band), tick = false;
+    var band = $('.mom'), g = $('.mom-g'); if (!band || !g || reduce) return;
+    var tick = false;
     function upd() {
       tick = false;
       var r = band.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < -200 || r.top > vh + 200) return;
       var p = (vh - r.top) / (vh + r.height) - .5;
-      cols.forEach(function (c) { c.style.transform = 'translate3d(0,' + (p * (+c.getAttribute('data-sp') || 0)).toFixed(1) + 'px,0)'; });
+      g.style.setProperty('--py', (-p * 340).toFixed(1) + 'px');
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; window.requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener('resize', upd); upd();
