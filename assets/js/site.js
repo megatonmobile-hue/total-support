@@ -12,6 +12,21 @@
     set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* sin storage */ } }
   };
 
+  /* ---------- celulares en segundo plano: cada columna se desliza a otra velocidad ---------- */
+  (function () {
+    var band = $('.mom'); if (!band || reduce) return;
+    var cols = $$('.mom-c', band), tick = false;
+    function upd() {
+      tick = false;
+      var r = band.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var p = (vh - r.top) / (vh + r.height) - .5;
+      cols.forEach(function (c) { c.style.transform = 'translate3d(0,' + (p * (+c.getAttribute('data-sp') || 0)).toFixed(1) + 'px,0)'; });
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; window.requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd); upd();
+  })();
+
   /* ---------- enlaces configurables ---------- */
   $$('[data-agentico]').forEach(function (a) {
     if (CFG.agenticoUrl) a.setAttribute('href', CFG.agenticoUrl.replace(/#.*$/, '') + (a.getAttribute('data-hash') || ''));
