@@ -101,17 +101,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .navl[aria-current="page"]{color:var(--primary-text)}
 .dd-b[aria-current="true"]{color:var(--primary-text)}
 .navl .ico{font-size:16px;transition:transform .2s}
-.nav-ai{background:var(--ink);color:#fff;margin:0 6px;gap:8px}
+.nav-ai{background:var(--ink);color:#fff;margin:0 4px;gap:8px}
 .nav-ai:hover{background:#1c2f3b;color:#fff}
 .nav-ai .ico{font-size:16px;color:var(--primary)}
-.nav-ai[aria-current="page"]{color:#fff}
-/* Vektor IA y Planes van unidos en una misma pieza oscura */
-.nav-vk{display:inline-flex;align-items:stretch;margin:0 4px;border-radius:10px;background:var(--ink)}
-.nav-vk .nav-ai{margin:0;border-radius:10px 0 0 10px}
-.nav-pl{position:relative;color:#fff;border-radius:0 10px 10px 0}
-.nav-pl::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:rgba(255,255,255,.24)}
-.nav-pl:hover{background:#1c2f3b;color:#fff}
-.nav-vk:has([aria-current="page"]){box-shadow:0 0 0 2px var(--primary)}
+.nav-ai[aria-current="page"]{color:#fff;box-shadow:0 0 0 2px var(--primary)}
+/* escritorio: Vektor IA y Planes son botones independientes (Planes, sin fondo como el resto); en celular van unidos */
+.nav-vk{display:contents}
 .dd-p.dd-sm{min-width:270px}
 .nav-contact{background:none}
 .nav-portal{gap:8px;background:var(--mist)}
@@ -137,7 +132,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (min-width:1061px) and (max-width:1279px){
   .site-h .logo img{width:160px;height:auto}
   .navl{padding:10px 9px;font-size:14px}
-  .nav-vk{margin:0 2px}
+  .nav-ai{margin:0 2px}
   .nav-portal{padding:10px 11px}
   .nav-portal .ico{display:none}
   .nav-auto{padding:10px 13px;margin-left:2px}
@@ -149,10 +144,11 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu-open{overflow:hidden}
   .navl{padding:16px 14px;font-size:18px;border-radius:12px;justify-content:space-between}
   .nav-ai{margin:6px 0;justify-content:center}
-  .nav-vk{display:flex;margin:6px 0}
-  .nav-vk .nav-ai{flex:1;margin:0}
-  .nav-pl{flex:none;justify-content:center;padding:16px 26px}
-  .nav-pl::before{top:14px;bottom:14px}
+  .nav-vk{display:flex;margin:6px 0;border-radius:12px;background:var(--ink)}
+  .nav-vk .nav-ai{flex:1;margin:0;border-radius:12px 0 0 12px;box-shadow:none}
+  .nav-pl{position:relative;flex:none;justify-content:center;padding:16px 26px;color:#fff;border-radius:0 12px 12px 0}
+  .nav-pl::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgba(255,255,255,.24)}
+  .nav-pl:hover{background:#1c2f3b;color:#fff}
   .nav-portal{margin:6px 0 0;justify-content:center;min-height:56px}
   .nav-auto{margin:10px 0 0;justify-content:center;min-height:56px}
   .dd-p{position:static;display:none;box-shadow:none;border:0;padding:0 0 8px 8px;min-width:0}
