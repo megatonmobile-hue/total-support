@@ -10,7 +10,7 @@ window.TS_CONFIG = {
      false = las oculta. Dejar en false al publicar. */
   maqueta: true,
 
-  /* OPCIONAL. La landing de Vektor ya está en este sitio (cobranza-con-ia.html).
+  /* OPCIONAL. La landing de Agentico ya está en este sitio (cobranza-con-ia.html).
      Completar solo si vive en otra URL (ej. 'https://agentico.totalsupport.com.ar/').
      Vacío = se usan los vínculos que ya trae el HTML. */
   agenticoUrl: '',
@@ -20,9 +20,9 @@ window.TS_CONFIG = {
      (no envía nada). */
   contactEndpoint: '',
 
-  /* Link de WhatsApp para personas con saldo pendiente
-     (ej. 'https://wa.me/549XXXXXXXXXX'). Vacío = se oculta el botón. */
-  whatsappUrl: '',
+  /* Link de WhatsApp de contacto (011-5907-9552).
+     Vacío = se ocultan los botones de WhatsApp. */
+  whatsappUrl: 'https://wa.me/5491159079552',
 
   /* Chat de autogestión real (ej. 'https://totalsupport.com.ar/chat').
      Vacío = el chat Salva funciona como maqueta. Con valor, abre ese

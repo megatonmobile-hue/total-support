@@ -48,9 +48,8 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
                  campos asunto y clientes_en_mora).
                  Envía un POST en JSON con: nombre, empresa, email. Debe
                  responder 2xx. Vacío = modo demostración (no envía nada).
-3. whatsappUrl   Link de WhatsApp para personas con saldo pendiente
-                 (ej. https://wa.me/549XXXXXXXXXX). Vacío = los botones de
-                 WhatsApp quedan ocultos.
+3. whatsappUrl   Link de WhatsApp de contacto. Hoy: https://wa.me/5491159079552
+                 (011-5907-9552). Vacío = los botones de WhatsApp quedan ocultos.
 4. chatUrl       Chat de autogestión real. Vacío = el chat Salva es una
                  maqueta (valida el formato de DNI/CUIT pero no consulta
                  nada ni guarda el número). Con valor, el botón de Salva
@@ -79,10 +78,8 @@ PENDIENTES DE CONTENIDO (no los resuelve IT)
 - Brochure: el sitio anterior lo mostraba en un visor externo (Heyzine).
   Se mantiene ese mismo link (footer y Nosotros, abre en otra pestaña):
   https://heyzine.com/flip-book/62707d173a.html. Confirmar que sigue vigente.
-- WhatsApp: el sitio anterior mostraba DOS números distintos. El texto de
-  "consultá tu deuda" indica "PAGO + DNI" al +54 9 3492 65-9287, pero el botón
-  flotante abría wa.me/5493492607463. Definir cuál es el vigente antes de
-  cargar whatsappUrl.
+- WhatsApp: el contacto vigente es 011-5907-9552 (cargado en config.js y en
+  Contacto y footer). Los dos números del sitio anterior ya no se usan.
 - Sumate al equipo: en el sitio anterior el botón de enviar el CV llevaba a
   una página "Próximamente" (no funcionaba). Hoy el CV se envía por email a
   cvEmail. Si se quiere un formulario con adjunto, hay que definir el destino.
