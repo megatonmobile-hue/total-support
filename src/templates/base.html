@@ -52,9 +52,18 @@
         </div>
       </div>
       <a class="navl" href="cobertura.html"{% if active == 'cobertura' %} aria-current="page"{% endif %}>Cobertura</a>
-      <a class="navl" href="clientes.html"{% if active == 'clientes' %} aria-current="page"{% endif %}>Clientes</a>
-      <a class="navl" href="nosotros.html"{% if active == 'nosotros' %} aria-current="page"{% endif %}>Nosotros</a>
-      <a class="navl nav-ai" href="cobranza-con-ia.html"{% if active == 'ia' %} aria-current="page"{% endif %}>{{ m.ic('sparkles') }} {{ AGN }} IA</a>
+      <div class="dd">
+        <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-nos"{% if active in ['nosotros','clientes','sumate'] %} aria-current="true"{% endif %}>Nosotros {{ m.ic('chev-down') }}</button>
+        <div class="dd-p dd-sm" id="dd-nos">
+          <a href="nosotros.html">{{ m.ic('users') }}<div><b>Quiénes somos</b><span>Historia, valores y equipo</span></div></a>
+          <a href="clientes.html">{{ m.ic('badge') }}<div><b>Clientes</b><span>Quiénes confían en nosotros</span></div></a>
+          <a href="sumate.html">{{ m.ic('briefcase') }}<div><b>Sumate al equipo</b><span>Trabajá con nosotros</span></div></a>
+        </div>
+      </div>
+      <span class="nav-vk">
+        <a class="navl nav-ai" href="cobranza-con-ia.html"{% if active == 'ia' %} aria-current="page"{% endif %}>{{ m.ic('sparkles') }} {{ AGN }} IA</a>
+        <a class="navl nav-pl" href="cobranza-con-ia.html#precios">Planes</a>
+      </span>
       <a class="navl nav-contact" href="contacto.html"{% if active == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
       <a class="navl nav-portal" data-portal href="empezar.html#ingresar"{% if active == 'portal' %} aria-current="page"{% endif %}>{{ m.ic('building') }} Portal empresas</a>
       <a class="navl nav-auto" href="autogestion.html"{% if active == 'autogestion' %} aria-current="page"{% endif %}>Autogestión</a>
