@@ -410,7 +410,7 @@
     var cf = '', cols = ['#2CC7D8', '#2CD8A3', '#F7B37A', '#0C4572', '#BFF7FC'], i;
     for (i = 0; i < 22; i++) cf += '<i style="left:' + ((i * 37) % 100) + '%;background:' + cols[i % 5] + ';animation-delay:' + ((i % 7) * 0.12).toFixed(2) + 's"></i>';
     return '<div class="ta-view" style="align-items:center;text-align:center"><div class="ta-conf">' + cf + '</div><span class="ta-g"></span><div class="ta-check">' + S_CHECK + '</div>' +
-      '<h2 class="ta-hi" style="margin-top:10px">Qué lindo es poder estar al día.</h2><p class="ta-ph">' + P.okSub + '</p><span class="ta-g"></span></div>';
+      '<h2 class="ta-hi" style="margin-top:10px">Gracias, Martín.<br>Te acompañamos cuota\u00a0a\u00a0cuota.</h2><p class="ta-ph">' + P.okSub + '</p><span class="ta-g"></span></div>';
   }
 
   function experience() {
