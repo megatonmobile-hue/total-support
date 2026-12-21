@@ -28,6 +28,10 @@
     window.addEventListener('resize', upd); g.addEventListener('load', upd); upd();
   })();
 
+  /* ---------- portal de empresas (alta e ingreso) ---------- */
+  $$('[data-portal]').forEach(function (a) { if (CFG.portalLoginUrl) a.setAttribute('href', CFG.portalLoginUrl); });
+  $$('[data-portal-alta]').forEach(function (a) { if (CFG.portalAltaUrl) a.setAttribute('href', CFG.portalAltaUrl); });
+
   /* ---------- enlaces configurables ---------- */
   $$('[data-agentico]').forEach(function (a) {
     if (CFG.agenticoUrl) a.setAttribute('href', CFG.agenticoUrl.replace(/#.*$/, '') + (a.getAttribute('data-hash') || ''));

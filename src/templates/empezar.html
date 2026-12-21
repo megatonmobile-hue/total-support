@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}<link rel="stylesheet" href="assets/css/alta.css">{% endblock %}
+{% block scripts %}<script src="assets/js/alta.js" defer></script>{% endblock %}
+
+{% macro fld(id, label, type='text', ph='', extra='') -%}
+<div class="fld"><label for="al-{{ id }}">{{ label }}</label><input id="al-{{ id }}" name="{{ id }}" type="{{ type }}" placeholder="{{ ph }}" {{ extra }}></div>
+{%- endmacro %}
+
+{% macro tramo(nombre, dias, pct) -%}
+<label class="al-t"><input type="checkbox" name="tramo" value="{{ nombre }}" data-pct="{{ pct }}" checked><span class="bx"><b>{{ nombre }}</b><small>{{ dias }}</small><em>{{ pct }}</em>{{ m.ic('check') }}</span></label>
+{%- endmacro %}
+
+{% block main %}
+<!-- ============ PORTADA ============ -->
+<section class="p-hero al-hero">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<a href="cobranza-con-ia.html">{{ AGN }}</a>{{ m.ic('chev-right') }}<span aria-current="page">Empezar</span></nav>
+      {% if VK %}<img class="al-logo" src="assets/img/marca/vektor-total-support-blanco.png" alt="Vektor, de Total Support" width="839" height="176">{% endif %}
+      <h1 class="hd">Tu cartera en gestión, <span class="acc">en 4 pasos.</span></h1>
+      <p class="lead">Creás tu cuenta, firmás online y subís tu base. Sin reuniones ni cargo fijo.</p>
+      <div class="big2 big3 mint">
+        <div><b>4</b><span>pasos para empezar</span></div>
+        <div><b>0</b><span>cargo fijo: pagás un % de lo que cobrás</span></div>
+        <div><b>24 hs</b><span>lo cobrado, en tu cuenta, con el agregador de pagos</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-lg" data-portal-alta href="#alta">Crear mi cuenta {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost btn-lg" data-portal href="#ingresar">Ya tengo cuenta</a>
+      </div>
+    </div>
+    <figure class="al-fig">
+      <img src="assets/img/ia/vektor-panel.webp" alt="Panel de {{ AGN }} en una notebook: clientes cargados, contactados, con acuerdo y cobrado del mes, embudo de gestión, últimos pagos y los botones Cargar cartera y Descargar reporte" width="1600" height="1031">
+      <figcaption>Pantalla de ejemplo, con datos ilustrativos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ALTA EN 4 PASOS ============ -->
+<section class="sec sec-mist al-sec" id="alta">
+  <span id="ingresar" class="al-anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <span class="tag">Alta en 4 pasos</span>
+      <h2 class="h2">Empezá acá. <span class="acc-t">Sin esperar a nadie.</span></h2>
+      <p class="form-msg demo al-demo">Demostración: este recorrido todavía no crea cuentas ni envía datos.</p>
+    </div>
+
+    <div class="al" id="alta-w">
+      <div class="al-card">
+        <ol class="al-steps" aria-label="Pasos del alta">
+          <li><button type="button" data-go="1"><i>1</i><span>Tu cuenta</span></button></li>
+          <li><button type="button" data-go="2"><i>2</i><span>Cómo operás</span></button></li>
+          <li><button type="button" data-go="3"><i>3</i><span>Contrato</span></button></li>
+          <li><button type="button" data-go="4"><i>4</i><span>Tu base</span></button></li>
+        </ol>
+
+        <!-- 1 · cuenta -->
+        <div class="al-p" data-step="1" data-tabs>
+          <div class="al-tabs" role="tablist" aria-label="Cuenta">
+            <button type="button" role="tab" data-tab="alta" aria-selected="true">Crear cuenta</button>
+            <button type="button" role="tab" data-tab="login" aria-selected="false">Ingresar</button>
+          </div>
+          <div data-pane="alta">
+            <h3 class="al-h" tabindex="-1">Creá tu cuenta</h3>
+            <div class="al-grid">
+              {{ fld('empresa', 'Empresa', 'text', 'Razón social', 'autocomplete="organization"') }}
+              {{ fld('cuit', 'CUIT', 'text', '30-00000000-0', 'inputmode="numeric"') }}
+              {{ fld('nombre', 'Nombre y apellido', 'text', '', 'autocomplete="name"') }}
+              {{ fld('email', 'Email de trabajo', 'email', 'vos@tuempresa.com', 'autocomplete="email"') }}
+              {{ fld('celular', 'Celular', 'tel', '', 'autocomplete="tel"') }}
+            </div>
+            <p class="al-note">{{ m.ic('lock') }}Entrás con un código que te llega por email. Sin contraseñas.</p>
+          </div>
+          <div data-pane="login" hidden>
+            <h3 class="al-h" tabindex="-1">Ingresá a tu portal</h3>
+            <div class="al-grid one">
+              {{ fld('login-email', 'Email de trabajo', 'email', 'vos@tuempresa.com', 'autocomplete="email"') }}
+            </div>
+            <div class="al-row"><button class="btn" type="button" data-login>Enviarme el código {{ m.ic('arrow-right') }}</button></div>
+            <p class="al-note">{{ m.ic('file') }}Desde el portal cargás tu base, seguís la gestión y bajás reportes.</p>
+            <p class="form-msg" data-login-msg aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- 2 · operación -->
+        <div class="al-p" data-step="2" hidden>
+          <h3 class="al-h" tabindex="-1">¿Qué mora vas a trabajar?</h3>
+          <div class="al-tr" role="group" aria-label="Tramos de mora">
+            {{ tramo('Preventiva', '0 a 10 días', '2,5%') }}
+            {{ tramo('Temprana', '11 a 30 días', '3,5%') }}
+            {{ tramo('Seguimiento', '31 a 60 días', '6,5%') }}
+            {{ tramo('Recupero', '61 a 90 días', '10%') }}
+          </div>
+          <p class="al-note">{{ m.ic('badge') }}Pagás ese % solo sobre lo que se cobra en cada tramo. Valores más IVA.</p>
+          <p class="al-note">{{ m.ic('gavel') }}<span>¿Más de 90 días o cartera judicial? <a href="cobranza-con-ia.html#demo">Lo armamos con vos</a></span></p>
+
+          <h3 class="al-h sep">¿Dónde recibís lo cobrado?</h3>
+          <div class="al-op" role="radiogroup" aria-label="Forma de cobro">
+            <label class="al-o"><input type="radio" name="cobro" value="agregador" checked><span class="bx">{{ m.ic('card') }}<span><b>Agregador de pagos {{ AGN }}</b><small>Transferencia, débito, crédito o QR. Depositado en tu cuenta en 24 hs.</small></span><i>Recomendado</i></span></label>
+            <label class="al-o"><input type="radio" name="cobro" value="propio"><span class="bx">{{ m.ic('briefcase') }}<span><b>Mis medios de cobro actuales</b><small>Tus clientes pagan como hoy. Informás los pagos al actualizar tu base.</small></span></span></label>
+          </div>
+          <div data-cuenta>
+            <div class="al-grid" data-cuentas>
+              {{ fld('cbu', 'CBU, CVU o alias', 'text', 'tu.empresa.cobros', 'autocomplete="off"') }}
+              {{ fld('titular', 'Titular de la cuenta', 'text', 'Razón social', '') }}
+            </div>
+            <button type="button" class="al-add" data-add-cuenta>{{ m.ic('card') }}Agregar otra cuenta</button>
+          </div>
+        </div>
+
+        <!-- 3 · contrato -->
+        <div class="al-p" data-step="3" hidden>
+          <h3 class="al-h" tabindex="-1">Firmá el contrato</h3>
+          <div class="al-doc">
+            <div class="al-doc-h">{{ m.ic('file') }}<div><b>Contrato de servicio {{ AGN }}</b><small>Resumen de tu alta · <a href="#" data-demo>Ver contrato completo</a></small></div></div>
+            <dl>
+              <div><dt>Empresa</dt><dd data-s="empresa">Tu empresa</dd></div>
+              <div><dt>Mora y comisión</dt><dd data-s="tramos">Preventiva 2,5% · Temprana 3,5% · Seguimiento 6,5% · Recupero 10%</dd></div>
+              <div><dt>Cobro</dt><dd data-s="cobro">Agregador de pagos, depósito en 24 hs</dd></div>
+              <div><dt>Cargo fijo</dt><dd>No tiene</dd></div>
+            </dl>
+          </div>
+          <div class="al-grid three">
+            {{ fld('firmante', 'Quién firma', 'text', 'Nombre y apellido', 'autocomplete="name"') }}
+            {{ fld('dni', 'DNI', 'text', '', 'inputmode="numeric"') }}
+            {{ fld('cargo', 'Cargo', 'text', 'Apoderado, gerente', '') }}
+          </div>
+          <label class="al-ck"><input type="checkbox" name="acepto"><span>Tengo facultades para firmar por la empresa y acepto el contrato.</span></label>
+          <p class="al-note">{{ m.ic('shield') }}Firmás con un código que te llega por email. La copia firmada queda en tu portal.</p>
+          <p class="form-msg" data-sign-msg aria-live="polite"></p>
+        </div>
+
+        <!-- 4 · base -->
+        <div class="al-p" data-step="4" data-tabs hidden>
+          <h3 class="al-h" tabindex="-1">Subí tu base</h3>
+          <div class="al-tabs" role="tablist" aria-label="Forma de carga">
+            <button type="button" role="tab" data-tab="excel" aria-selected="true">Excel o CSV</button>
+            <button type="button" role="tab" data-tab="api" aria-selected="false">API</button>
+          </div>
+          <div data-pane="excel">
+            <label class="al-drop" data-drop>
+              <input type="file" accept=".xlsx,.xls,.csv" data-file>
+              {{ m.ic('file') }}
+              <b data-file-name>Arrastrá tu Excel o CSV</b>
+              <span data-file-sub>o elegí el archivo</span>
+            </label>
+            <div class="al-cols"><small>Columnas mínimas</small><span>Documento</span><span>Nombre</span><span>Celular</span><span>Email</span><span>Deuda</span><span>Fecha del primer impago</span><span>Oferta de pago</span></div>
+            <a class="more" href="#" data-demo>Descargar plantilla {{ m.ic('arrow-right') }}</a>
+          </div>
+          <div data-pane="api" hidden>
+            <div class="al-api">{{ m.ic('refresh') }}<div><b>Tu sistema, conectado</b><small>La cartera se actualiza sola. Te damos la clave y la documentación al firmar.</small></div></div>
+            <a class="more" href="#" data-demo>Ver documentación {{ m.ic('arrow-right') }}</a>
+          </div>
+        </div>
+
+        <!-- listo -->
+        <div class="al-p al-done" data-step="5" hidden>
+          <span class="al-ok">{{ m.ic('check') }}</span>
+          <h3 class="al-h" tabindex="-1">Listo. {{ AGN }} ya tiene tu cartera.</h3>
+          <ol class="al-next">
+            <li><b>Ordena tu base</b><span>La normaliza y la enriquece con Agildata.</span></li>
+            <li><b>Analiza cada caso</b><span>Perfil, scoring y situación en BCRA.</span></li>
+            <li><b>Contacta y cobra</b><span>WhatsApp, SMS, email o llamada.</span></li>
+          </ol>
+          <div class="al-row center">
+            <a class="btn" data-portal href="#" data-demo>Ir a mi panel {{ m.ic('arrow-right') }}</a>
+            <button type="button" class="btn btn-line" data-restart>Volver a empezar</button>
+          </div>
+        </div>
+
+        <p class="form-msg" data-toast aria-live="polite"></p>
+        <div class="al-nav">
+          <button type="button" class="btn btn-line" data-back>{{ m.ic('arrow-left') }} Atrás</button>
+          <button type="button" class="btn" data-next><span>Continuar</span> {{ m.ic('arrow-right') }}</button>
+        </div>
+      </div>
+
+      <aside class="al-sum" aria-label="Resumen de tu alta">
+        <b class="al-sum-t">Tu alta</b>
+        <ul>
+          <li data-sum="1"><i>{{ m.ic('check') }}</i><div><small>Cuenta</small><span data-s="cuenta">Pendiente</span></div></li>
+          <li data-sum="2"><i>{{ m.ic('check') }}</i><div><small>Mora y cobro</small><span data-s="operacion">Pendiente</span></div></li>
+          <li data-sum="3"><i>{{ m.ic('check') }}</i><div><small>Contrato</small><span data-s="contrato">Pendiente</span></div></li>
+          <li data-sum="4"><i>{{ m.ic('check') }}</i><div><small>Base</small><span data-s="base">Pendiente</span></div></li>
+        </ul>
+        <a class="al-help" href="https://wa.me/5491159079552" target="_blank" rel="noopener">{{ m.ic('chat') }}<span>¿Dudas? <b>WhatsApp 011-5907-9552</b></span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ INCLUYE ============ -->
+<section class="sec al-inc">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <span class="tag">Todos los planes incluyen</span>
+      <h2 class="h2">La IA, los canales y la app. <span class="acc-t">Todo adentro.</span></h2>
+    </div>
+    <ul class="al-incl" data-rv>
+      <li>{{ m.ic('sparkles') }}<b>Agente de IA</b></li>
+      <li>{{ m.ic('chat') }}<b>WhatsApp, SMS y email</b></li>
+      <li>{{ m.ic('phone') }}<b>Llamadas</b></li>
+      <li>{{ m.ic('phone-mobile') }}<b>App de pago</b></li>
+      <li>{{ m.ic('trend') }}<b>Dashboard y reportes</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PREFERÍS HABLAR ============ -->
+<section class="sec sec-dark al-cta">
+  <div class="wrap">
+    <div data-rv>
+      <span class="tag">¿Cartera grande o mora de más de 90 días?</span>
+      <h2 class="h2">Traé tu cartera. <span class="acc">Te mostramos el plan.</span></h2>
+    </div>
+    <div class="hero-cta" data-rv style="--d:.1s">
+      <a class="btn btn-lg" href="cobranza-con-ia.html#demo">Agendar demo {{ m.ic('arrow-right') }}</a>
+      <a class="btn btn-ghost btn-lg" href="https://wa.me/5491159079552" target="_blank" rel="noopener">{{ m.ic('chat') }} WhatsApp 011-5907-9552</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

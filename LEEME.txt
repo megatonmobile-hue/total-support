@@ -20,6 +20,8 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   sumate.html                Sumate al equipo (requisitos y envío de CV)
   contacto.html              Contacto (empresas y personas)
   autogestion.html           Autogestión para personas con saldo pendiente
+  empezar.html               Portal de empresas (Vektor): alta en 4 pasos e ingreso.
+                             Hoy es una DEMOSTRACIÓN navegable (ver punto 7)
   404.html                   Página de error (configurarla en el servidor)
   favicon.ico
   assets/css/site.css        Hoja de estilos general
@@ -27,6 +29,8 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   assets/js/config.js        CONFIGURACIÓN: lo único que IT necesita tocar
   assets/js/site.js          Comportamiento (menú, carrusel, formulario, chat)
   assets/js/ia.js            Animaciones de la landing de Vektor (solo cobranza-con-ia.html)
+  assets/css/alta.css        Estilos del alta de empresas (solo empezar.html)
+  assets/js/alta.js          Recorrido del alta de empresas (solo empezar.html)
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
   assets/img/ y assets/video/
 
@@ -61,6 +65,17 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
 6. cvEmail       Casilla de "Sumate al equipo" (hoy servicios@totalsupport.com.ar).
 
 
+7. portalLoginUrl / portalAltaUrl
+                 Portal de empresas de Vektor (autogestión de clientes: alta,
+                 ingreso y carga de bases por Excel o API).
+                 Vacío = "Portal empresas" (header y footer), "Empezar ahora" y
+                 "Ya tengo cuenta" abren empezar.html, donde el alta en 4 pasos
+                 (cuenta, mora y cuentas de cobro, firma del contrato, carga de
+                 la base) es una demostración: no crea cuentas, no envía ni
+                 guarda datos (todo queda en la memoria del navegador).
+                 Con valor = esos botones abren el portal real:
+                 portalLoginUrl para ingresar y portalAltaUrl para darse de alta.
+
 PENDIENTES DE CONTENIDO (no los resuelve IT)
 --------------------------------------------
 - Fotos: son provisorias (generadas). Reemplazar por las finales sin marca
@@ -72,14 +87,24 @@ PENDIENTES DE CONTENIDO (no los resuelve IT)
 - Testimonios: hay 3 reales y 2 de ejemplo (se ocultan con maqueta:false).
   Cargar los reales en la sección de testimonios o dejar solo los 3.
 - Nombre del producto de Cobranza con IA: "Vektor" (definido el 21/12/2026). En la
-  carrera de pagos de la landing figura como "Vektor Agéntico". El isotipo de
-  flecha del sello "Vektor by Total Support" es provisorio: reemplazar por el
-  logo oficial cuando esté.
+  carrera de pagos de la landing figura como "Vektor Agéntico".
 - Brochure: el sitio anterior lo mostraba en un visor externo (Heyzine).
   Se mantiene ese mismo link (footer y Nosotros, abre en otra pestaña):
   https://heyzine.com/flip-book/62707d173a.html. Confirmar que sigue vigente.
 - WhatsApp: el contacto vigente es 011-5907-9552 (cargado en config.js y en
   Contacto y footer). Los dos números del sitio anterior ya no se usan.
+- Portal de empresas (empezar.html): el recorrido es una propuesta de alta
+  en autogestión. Falta validar con el negocio y con legales: el texto del
+  contrato y el método de firma (código por email), qué datos de la cuenta
+  bancaria se piden, el precio del agregador de pagos (no figura en el sitio),
+  la opción "mis medios de cobro actuales", las columnas de la plantilla de
+  carga y la documentación de la API. "Descargar plantilla", "Ver contrato
+  completo" y "Ver documentación" hoy no descargan nada.
+- Logo de Vektor: se usa el de la presentación comercial ("Vektor | Ts",
+  assets/img/marca/vektor-total-support*.png). Reemplazar si hay versión final.
+- Imagen de los celulares de la home (assets/img/ia/momentos-celulares.webp) e
+  imagen del panel (assets/img/ia/vektor-panel.webp): salen de la presentación
+  comercial. Son pantallas de ejemplo con datos ilustrativos.
 - Sumate al equipo: en el sitio anterior el botón de enviar el CV llevaba a
   una página "Próximamente" (no funcionaba). Hoy el CV se envía por email a
   cvEmail. Si se quiere un formulario con adjunto, hay que definir el destino.

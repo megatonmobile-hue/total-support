@@ -50,6 +50,8 @@ PAGES = {
    desc='Bancos, financieras, mutuales y aseguradoras que confían en Total Support para gestionar su cartera.'),
  'sumate.html': dict(active='sumate', title='Sumate a nuestro equipo · Total Support',
    desc='Trabajá en Total Support. Requisitos y cómo enviar tu CV.'),
+ 'empezar.html': dict(active='portal', title='Empezar · ' + AGN + ' · Portal de empresas · Total Support',
+   desc='Creá tu cuenta, firmá el contrato online y subí tu base por Excel o API: tu cartera en gestión en 4 pasos, sin cargo fijo.', body_attrs='data-no-teaser'),
  '404.html': dict(active='', title='Página no encontrada · Total Support', desc='La página que buscás no existe.'),
 }
 

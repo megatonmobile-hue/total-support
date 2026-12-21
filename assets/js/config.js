@@ -10,10 +10,19 @@ window.TS_CONFIG = {
      false = las oculta. Dejar en false al publicar. */
   maqueta: true,
 
-  /* OPCIONAL. La landing de Agentico ya está en este sitio (cobranza-con-ia.html).
+  /* OPCIONAL. La landing de Vektor ya está en este sitio (cobranza-con-ia.html).
      Completar solo si vive en otra URL (ej. 'https://agentico.totalsupport.com.ar/').
      Vacío = se usan los vínculos que ya trae el HTML. */
   agenticoUrl: '',
+
+  /* Portal de empresas (autogestión de clientes: alta, ingreso y carga
+     de bases). Completar cuando el portal real esté publicado:
+     portalLoginUrl = pantalla de ingreso (ej. 'https://portal.totalsupport.com.ar/')
+     portalAltaUrl  = pantalla de alta de una empresa nueva
+     Vacío = "Portal empresas" y "Crear mi cuenta" abren empezar.html, donde
+     el alta funciona como demostración (no crea cuentas ni envía datos). */
+  portalLoginUrl: '',
+  portalAltaUrl: '',
 
   /* Formulario de contacto de empresas: URL que recibe un POST en JSON
      con los campos nombre, empresa y email. Vacío = modo demostración

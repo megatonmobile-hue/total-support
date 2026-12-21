@@ -56,6 +56,7 @@
       <a class="navl" href="nosotros.html"{% if active == 'nosotros' %} aria-current="page"{% endif %}>Nosotros</a>
       <a class="navl nav-ai" href="cobranza-con-ia.html"{% if active == 'ia' %} aria-current="page"{% endif %}>{{ m.ic('sparkles') }} {{ AGN }} IA</a>
       <a class="navl nav-contact" href="contacto.html"{% if active == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
+      <a class="navl nav-portal" data-portal href="empezar.html#ingresar"{% if active == 'portal' %} aria-current="page"{% endif %}>{{ m.ic('building') }} Portal empresas</a>
       <a class="navl nav-auto" href="autogestion.html"{% if active == 'autogestion' %} aria-current="page"{% endif %}>Autogestión</a>
     </nav>
   </div>
@@ -96,6 +97,7 @@
           <li><a href="sumate.html">Sumate al equipo</a></li>
           <li><a class="f-ext" href="https://heyzine.com/flip-book/62707d173a.html" target="_blank" rel="noopener">Brochure {{ m.ic('external') }}</a></li>
           <li><a href="contacto.html">Contacto</a></li>
+          <li><a data-portal href="empezar.html#ingresar">Portal empresas</a></li>
           <li><a href="autogestion.html">Autogestión</a></li>
         </ul>
       </div>
