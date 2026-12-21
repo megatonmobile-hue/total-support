@@ -8,3 +8,7 @@ Sitio estático (HTML + CSS + JS, sin dependencias en runtime). Para hostear, se
 - `LEEME.txt`: notas de entrega para IT (pendientes y simulaciones).
 
 Pendientes antes de producción: logo oficial de Vektor (isotipo provisorio), formulario de contacto (modo demo), chat Salva y mapa de cobertura (maquetas).
+
+## Despliegue (Easypanel)
+
+`Dockerfile` + `nginx.conf` sirven el sitio con nginx. En Easypanel: servicio de tipo App, origen GitHub (este repo, rama `main`), build con Dockerfile, puerto 80, y auto-deploy activado (webhook). Cada push a `main` redespliega.
