@@ -270,7 +270,7 @@
    ========================================================== */
 .ia-mon{background:radial-gradient(ellipse 55% 50% at 25% 55%,rgba(44,199,216,.15) 0%,rgba(44,199,216,0) 70%),var(--ia-bg)}
 .ia-cnk{margin-top:40px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-3)}
-.ia-cnl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.ia-cnl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
 .ia-cn{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
 .ia-cn i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(44,199,216,.12);color:var(--primary);font-size:20px}
 .ia-cn b{display:block;font-size:15px;color:#fff}
@@ -302,7 +302,8 @@
 .ia-mon.go .ia-scan{animation:ia-scanX 9s linear both}
 .ia-mon.go .ia-ev{animation:ia-evIn .45s var(--t) cubic-bezier(.3,1.6,.5,1) both}
 .ia-mon.go .ia-evr{animation:ia-evR 1.2s var(--t) ease-out 2}
-@media (max-width:900px){.ia-cnl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.ia-cn{padding:12px}.ia-cn i{width:36px;height:36px;font-size:17px}.ia-cn b{font-size:14px}.ia-cn span{font-size:12px}}
+@media (max-width:900px){.ia-cnl{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-cn:last-child{grid-column:1/-1}}
 @media (max-width:760px){
   .ia-monbox{aspect-ratio:1000/620;margin-top:56px}
   .ia-evc span{display:none}

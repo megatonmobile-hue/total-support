@@ -27,7 +27,7 @@ PAGES = {
  'index.html': dict(active='home', title='Total Support · Cobranza end-to-end y Cobranza con IA',
    desc='Gestión de cobranzas de punta a punta: Cobranza con IA, mora extrajudicial, mora judicial y audiencias, en todo el país.'),
  'cobranza-con-ia.html': dict(active='ia', title='Cobranza con IA · ' + AGN + ' · Total Support',
-   desc='Agentes de IA que deciden cada caso, contactan por WhatsApp y llamadas, y cobran sin intervención: 5,4× más pagos por mensaje y 10× más saldo regularizado.'),
+   desc='Agentes de IA que deciden cada caso, contactan por email, WhatsApp y llamadas, y cobran sin intervención: 5,4× más pagos por mensaje y 10× más saldo regularizado.'),
  'mora-extrajudicial.html': dict(active='extra', title='Mora Extrajudicial · Total Support',
    desc='Más de 5,5 millones de clientes gestionados por año, 160 posiciones de contact center, voicebots, agentes y canales digitales.'),
  'mora-judicial.html': dict(active='judicial', title='Mora Judicial · Total Support',
