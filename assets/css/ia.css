@@ -542,19 +542,20 @@
 .ia-demo-l{flex:1 1 420px;min-width:0}
 .ia-demo-l .lead{margin-top:20px;font-size:19px;max-width:520px}
 .ia-demo-ph{position:relative;margin-top:32px;max-width:520px}
-.ia-demo-ph>div{border-radius:24px;overflow:hidden;aspect-ratio:5/4}
+/* la foto va dentro de la forma del isotipo "Ts" (mismo criterio que la portada de la home), sin filete */
+.ia-demo-ph>div{overflow:hidden;aspect-ratio:5/4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 400%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M104.3 11.7A40 40 0 0 1 132.6 0L470 0A30 30 0 0 1 500 30L500 267.4A40 40 0 0 1 488.3 295.7L395.7 388.3A40 40 0 0 1 367.4 400L30 400A30 30 0 0 1 0 370L0 132.6A40 40 0 0 1 11.7 104.3Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 400%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M104.3 11.7A40 40 0 0 1 132.6 0L470 0A30 30 0 0 1 500 30L500 267.4A40 40 0 0 1 488.3 295.7L395.7 388.3A40 40 0 0 1 367.4 400L30 400A30 30 0 0 1 0 370L0 132.6A40 40 0 0 1 11.7 104.3Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .ia-demo-ph>div img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .ia-demo-ph .gl{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.3;color:var(--ink);animation:ia-float 5s ease-in-out infinite}
 .ia-demo-ph .gl i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--ink);font-size:17px;flex:none}
 .ia-demo-ph .gl span{color:var(--ink-2)}
-.ia-demo-ph .gl.a{left:-14px;top:22px}
-.ia-demo-ph .gl.b{right:-14px;top:42%;animation-delay:-2s}
+.ia-demo-ph .gl.a{left:-14px;top:30%}
+.ia-demo-ph .gl.b{right:-14px;top:53%;animation-delay:-2s}
 .ia-demo-ph .gl.c{left:24px;bottom:-16px;font-weight:700;gap:8px;background:var(--mint);border-color:var(--mint);animation:none}
 .ia-demo-ph .gl.c .ico{font-size:18px}
 .ia-demo-f{flex:1 1 380px;min-width:0;max-width:520px;background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:36px 32px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .ia-demo-f h3{font-size:26px;letter-spacing:-.03em;margin-bottom:6px}
 .ia-demo-f .form{margin-top:18px}
-@media (max-width:720px){.ia-demo-ph .gl.a{left:-4px}.ia-demo-ph .gl.b{right:-4px}.ia-demo-f{padding:28px 22px}}
+@media (max-width:720px){.ia-demo-ph .gl{font-size:12px;padding:8px 11px;gap:8px}.ia-demo-ph .gl i{width:28px;height:28px;font-size:15px}.ia-demo-ph .gl.a{left:-4px;top:39%}.ia-demo-ph .gl.b{right:-4px;top:59%}.ia-demo-f{padding:28px 22px}}
 
 /* ==========================================================
    Movimiento reducido: estado final estático, sin animaciones
