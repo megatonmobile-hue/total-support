@@ -352,13 +352,13 @@
   ];
   var L_COMMON = [[1, 'Envió la plantilla por WhatsApp', 'envio'], [3, 'Leyó el mensaje', 'leido'], [5, 'Tocó «Simular planes»', 'click']];
   var PF = [
-    { max: 26, msg: 0, title: 'hoy podés ponerte al día.', scr: [['wa', 0], ['home', 6], ['spin', 15], ['ok', 18]], okSub: 'Pagaste todo con 50% OFF',
+    { max: 26, msg: 0, title: 'hoy podés ponerte al día.', scr: [['wa', 0], ['home', 6], ['spin', 15], ['ok', 18]], okT: 'Listo, Martín.<br>Ya estás al día.', okSub: 'Pagaste todo con 50% OFF',
       fing: [[3, 5, 4, '.wa-btn'], [11, 14, 12, '.ta-door.dark']],
       logs: L_COMMON.concat([[14, 'Eligió pagar todo · 50% OFF', 'eligio'], [15, 'Abrió el pago seguro', 'pagar'], [18, 'Pago registrado', 'pago'], [21, 'Agradece y cierra el caso', 'agente']]) },
-    { max: 28, msg: 1, title: 'elegí la cuota que te quede cómoda.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 20], ['ok', 22]], n: 36, amt: '69.028', ticks: [36, 24, 18, 12], okSub: 'Primera cuota de 36 pagada',
+    { max: 28, msg: 1, title: 'elegí la cuota que te quede cómoda.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 20], ['ok', 22]], n: 36, amt: '69.028', ticks: [36, 24, 18, 12], okT: 'Tu plan ya está en\u00a0marcha.', okSub: 'Primera cuota de 36 pagada',
       fing: [[3, 5, 4, '.wa-btn'], [11, 13, 12, '.ta-door.dark'], [16, 19, 17, '.ta-btn']],
       logs: L_COMMON.concat([[13, 'Vio las cuotas', 'vio_cuotas'], [19, 'Eligió 36 cuotas', 'eligio'], [20, 'Abrió el pago seguro', 'pagar'], [22, 'Pago registrado', 'pago'], [25, 'Agenda el aviso de la próxima cuota', 'agente']]) },
-    { max: 28, msg: 2, title: 'queremos ayudarte. Empezá con lo que puedas.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 19], ['ok', 21]], n: 48, amt: '57.689', ticks: [48, 36, 24, 18, 12], okSub: 'Primera cuota de 48 pagada',
+    { max: 28, msg: 2, title: 'queremos ayudarte. Empezá con lo que puedas.', scr: [['wa', 0], ['home', 6], ['slider', 14], ['spin', 19], ['ok', 21]], n: 48, amt: '57.689', ticks: [48, 36, 24, 18, 12], okT: 'Gracias, Martín.<br>Te acompañamos cuota\u00a0a\u00a0cuota.', okSub: 'Primera cuota de 48 pagada',
       fing: [[3, 5, 4, '.wa-btn'], [11, 13, 12, '.ta-door.dark'], [15, 18, 16, '.ta-btn']],
       logs: L_COMMON.concat([[13, 'Vio las cuotas', 'vio_cuotas'], [18, 'Eligió 48 cuotas', 'eligio'], [19, 'Abrió el pago seguro', 'pagar'], [21, 'Pago registrado', 'pago'], [24, 'Lo acompaña cuota a cuota', 'agente']]) }
   ];
@@ -410,7 +410,7 @@
     var cf = '', cols = ['#2CC7D8', '#2CD8A3', '#F7B37A', '#0C4572', '#BFF7FC'], i;
     for (i = 0; i < 22; i++) cf += '<i style="left:' + ((i * 37) % 100) + '%;background:' + cols[i % 5] + ';animation-delay:' + ((i % 7) * 0.12).toFixed(2) + 's"></i>';
     return '<div class="ta-view" style="align-items:center;text-align:center"><div class="ta-conf">' + cf + '</div><span class="ta-g"></span><div class="ta-check">' + S_CHECK + '</div>' +
-      '<h2 class="ta-hi" style="margin-top:10px">Gracias, Martín.<br>Te acompañamos cuota\u00a0a\u00a0cuota.</h2><p class="ta-ph">' + P.okSub + '</p><span class="ta-g"></span></div>';
+      '<h2 class="ta-hi" style="margin-top:10px">' + P.okT + '</h2><p class="ta-ph">' + P.okSub + '</p><span class="ta-g"></span></div>';
   }
 
   function experience() {
