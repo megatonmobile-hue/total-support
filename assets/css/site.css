@@ -814,8 +814,8 @@ html:not([data-maqueta="si"]) .maq{display:none!important}
 /* ---------- por tipo de empresa ---------- */
 .rub-s{padding:32px 0;background:var(--paper);border-bottom:1px solid var(--line)}
 .rub-t{margin-bottom:16px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.rub{display:flex;flex-wrap:wrap;gap:8px}
-.rub a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 13px;border-radius:12px;background:var(--mist);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.rub{display:flex;flex-wrap:wrap;gap:8px 7px}
+.rub a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border-radius:12px;background:var(--mist);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
 .rub a:hover{background:#DDF5F8;color:var(--ink)}
 .rub .ico{font-size:19px;color:var(--primary-text)}
 .rub a.cal{background:var(--ink);color:#fff}
