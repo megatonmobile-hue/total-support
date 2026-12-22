@@ -30,15 +30,20 @@
 
   /* ---------- portal de empresas (alta e ingreso) ---------- */
   $$('[data-portal]').forEach(function (a) { if (CFG.portalLoginUrl) a.setAttribute('href', CFG.portalLoginUrl); });
-  $$('[data-portal-alta]').forEach(function (a) { if (CFG.portalAltaUrl) a.setAttribute('href', CFG.portalAltaUrl); });
+  $$('[data-portal-alta]').forEach(function (a) {
+    if (!CFG.portalAltaUrl) return;
+    var q = (a.getAttribute('href').match(/\?[^#]*/) || [''])[0];              // conserva ?tramo=…
+    a.setAttribute('href', CFG.portalAltaUrl + q);
+  });
 
   /* ---------- enlaces configurables ---------- */
   $$('[data-agentico]').forEach(function (a) {
     if (CFG.agenticoUrl) a.setAttribute('href', CFG.agenticoUrl.replace(/#.*$/, '') + (a.getAttribute('data-hash') || ''));
   });
   $$('[data-wa]').forEach(function (a) {
-    if (CFG.whatsappUrl) { a.setAttribute('href', CFG.whatsappUrl); a.hidden = false; }
-    else a.hidden = true;
+    if (!CFG.whatsappUrl) { a.hidden = true; return; }
+    var q = (a.getAttribute('href').match(/\?.*$/) || [''])[0];                 // conserva el mensaje ya escrito
+    a.setAttribute('href', CFG.whatsappUrl + q); a.hidden = false;
   });
   $$('[data-cv]').forEach(function (a) {
     if (CFG.cvEmail) a.setAttribute('href', 'mailto:' + CFG.cvEmail + '?subject=' + encodeURIComponent('Quiero sumarme al equipo'));
@@ -49,15 +54,16 @@
   var body = document.body;
   var burger = $('.burger');
   var nav = $('#nav');
-  var topbar = $('.topbar');
+  var head = $('.site-h');
+  /* el menú móvil se abre pegado al header, aunque arriba esté la franja de la home */
   function setTopbarH() {
-    var h = topbar ? topbar.offsetHeight : 0;
+    var h = head ? Math.max(0, head.getBoundingClientRect().top) : 0;
     document.documentElement.style.setProperty('--topbar-h', h + 'px');
   }
-  setTopbarH();
   window.addEventListener('resize', setTopbarH);
 
   function menu(open) {
+    if (open) setTopbarH();
     body.classList.toggle('menu-open', open);
     if (burger) {
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');

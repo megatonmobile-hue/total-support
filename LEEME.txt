@@ -19,11 +19,21 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   clientes.html              Clientes (46 logos del sitio anterior + testimonios)
   sumate.html                Sumate al equipo (requisitos y envío de CV)
   contacto.html              Contacto (empresas y personas)
-  autogestion.html           Autogestión para personas con saldo pendiente
+  autogestion.html           "Pagar mi deuda": personas con saldo pendiente
+  calculadora-de-cobranza.html   Calculadora de cobranza por tramo de mora
+  cobranza-para-mutuales.html            \
+  cobranza-para-cooperativas.html         |
+  cobranza-para-tarjetas-regionales.html  |  Vektor por tipo de empresa: contenido
+  cobranza-para-financieras.html          |  propio, calculadora con valores del
+  cobranza-para-fideicomisos.html         |  rubro y preguntas frecuentes
+  cobranza-para-pymes.html                |
+  cobranza-para-retailers.html           /
   empezar.html               Portal de empresas (Vektor): alta en 4 pasos e ingreso.
                              Hoy es una DEMOSTRACIÓN navegable (ver punto 7)
   404.html                   Página de error (configurarla en el servidor)
   favicon.ico
+  sitemap.xml, robots.txt    Para buscadores (ver BUSCADORES)
+  llms.txt                   Resumen del sitio para asistentes de IA
   assets/css/site.css        Hoja de estilos general
   assets/css/ia.css          Estilos de la landing de Vektor (solo cobranza-con-ia.html)
   assets/js/config.js        CONFIGURACIÓN: lo único que IT necesita tocar
@@ -31,6 +41,9 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   assets/js/ia.js            Animaciones de la landing de Vektor (solo cobranza-con-ia.html)
   assets/css/alta.css        Estilos del alta de empresas (solo empezar.html)
   assets/js/alta.js          Recorrido del alta de empresas (solo empezar.html)
+  assets/css/rubros.css      Estilos de las páginas por tipo de empresa y calculadora
+  assets/js/calc.js          Calculadora (mismas páginas). Calcula en el navegador:
+                             no envía ni guarda los datos que carga la persona
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
   assets/img/ y assets/video/
 
@@ -67,13 +80,29 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
 7. portalLoginUrl / portalAltaUrl
                  Portal de empresas de Vektor (autogestión de clientes: alta,
                  ingreso y carga de bases por Excel o API).
-                 Vacío = "Portal empresas" (header y footer), "Empezar ahora" y
+                 Vacío = "Ingresar" (header y footer), "Crear mi cuenta" y
                  "Ya tengo cuenta" abren empezar.html, donde el alta en 4 pasos
                  (cuenta, mora y cuentas de cobro, firma del contrato, carga de
                  la base) es una demostración: no crea cuentas, no envía ni
                  guarda datos (todo queda en la memoria del navegador).
                  Con valor = esos botones abren el portal real:
                  portalLoginUrl para ingresar y portalAltaUrl para darse de alta.
+                 Los botones de planes y de la calculadora agregan ?tramo=
+                 (preventiva, temprana, seguimiento o recupero) para que el
+                 portal arranque con ese tramo elegido.
+
+
+BUSCADORES (SEO Y ASISTENTES DE IA)
+-----------------------------------
+Ya incluido en todas las páginas: título y descripción propios, canonical,
+imagen y textos para compartir, y datos estructurados (organización, servicio,
+planes, ruta de navegación y preguntas frecuentes). Además, sitemap.xml,
+robots.txt y llms.txt.
+- Todo apunta a https://www.totalsupport.com.ar/. Si el dominio final es otro
+  (o sin www), avisar para regenerarlo: es un solo valor (SITE en build.py).
+- Al publicar: hacer las redirecciones 301 de abajo y enviar sitemap.xml en
+  Google Search Console y Bing Webmaster Tools.
+- 404.html es la única página que pide no ser indexada.
 
 PENDIENTES DE CONTENIDO (no los resuelve IT)
 --------------------------------------------
@@ -107,10 +136,13 @@ PENDIENTES DE CONTENIDO (no los resuelve IT)
 - Sumate al equipo: en el sitio anterior el botón de enviar el CV llevaba a
   una página "Próximamente" (no funcionaba). Hoy el CV se envía por email a
   cvEmail. Si se quiere un formulario con adjunto, hay que definir el destino.
-- Etapas de la mora: la home usa Al Día / Temprana (1-90) / Recupero (90-120)
-  / Rescate (+120) / Prejudicial / Judicial; la landing de Vektor usa otros
-  tramos (0-30, 30-60, 60-90, 90-120). El sitio anterior hablaba de tres
-  etapas (preventiva, temprana, tardía). Conviene unificar los nombres.
+- Calculadora: "De cada 100 casos, pagan" arranca con valores de EJEMPLO por
+  tramo (88 / 65 / 40 / 22), no con resultados medidos. Cada visitante los puede
+  cambiar. Reemplazarlos por datos propios cuando los haya (TRAMOS en rubros.py).
+- "Pagar mi deuda" (autogestion.html): validar con Operaciones el aviso de
+  seguridad (qué pide y qué nunca pide Total Support) y las preguntas frecuentes.
+- Páginas por tipo de empresa: validar con el área comercial los textos y las
+  preguntas frecuentes de cada rubro.
 - Política de calidad: el texto de nosotros.html resume los 5 compromisos de
   la política vigente (firmada en Rafaela, 1° de julio de 2026). Si cambia la
   política, actualizar esa sección.
@@ -157,8 +189,6 @@ PUESTA EN PRODUCCIÓN: RECOMENDADO
 - Configurar 404.html como página de error. Usa rutas relativas: si el
   servidor la muestra en URLs con subcarpetas y se ve sin estilos, cambiar
   sus rutas a absolutas (/assets/...).
-- Una vez confirmado el dominio: agregar sitemap.xml, robots.txt y
-  <link rel="canonical"> (no se incluyeron para no inventar el dominio).
 - Tipos MIME: .woff2, .webp, .webm y .mp4 deben servirse con su tipo
   correcto. Activar gzip/brotli y cache largo para /assets/.
 - Aviso legal / política de privacidad: el sitio no incluye textos legales

@@ -7,11 +7,19 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ desc }}">
 <meta name="theme-color" content="#09131A">
-<meta property="og:type" content="website">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+{% else %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Total Support">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ desc }}">
-<meta property="og:locale" content="es_AR">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">
+{% endif %}<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="{{ SITE }}assets/img/marca/og-total-support.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cobrá tus cuotas impagas con IA. Vektor, de Total Support">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/marca/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png">
@@ -19,13 +27,15 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/config.js"></script>
-{% block head %}{% endblock %}
+{% if ld %}<script type="application/ld+json">{{ ld }}</script>
+{% endif %}{% block head %}{% endblock %}
 </head>
 <body{% if body_attrs %} {{ body_attrs|safe }}{% endif %}>
 {{ SPRITE|safe }}
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<header class="site-h">
+{% if active == 'home' %}<a class="deu" href="autogestion.html"><span>¿Te contactamos por una deuda?</span> <b>Consultala acá {{ m.ic('arrow-right') }}</b></a>
+{% endif %}<header class="site-h">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Total Support, gestión de cobranzas. Ir al inicio">
       <img src="assets/img/marca/logo-total-support.png" alt="Total Support · Gestión de cobranzas" width="194" height="42">
@@ -33,14 +43,21 @@
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav id="nav" class="nav" aria-label="Principal">
       <div class="dd">
-        <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-sol"{% if active in ['ia','extra','judicial','audiencias','atencion','servicios'] %} aria-current="true"{% endif %}>Soluciones {{ m.ic('chev-down') }}</button>
-        <div class="dd-p" id="dd-sol">
+        <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-sol"{% if active in ['extra','judicial','audiencias','atencion','servicios'] %} aria-current="true"{% endif %}>Soluciones {{ m.ic('chev-down') }}</button>
+        <div class="dd-p dd-2" id="dd-sol">
+          <div class="dd-c">
           <a class="ai" href="cobranza-con-ia.html">{{ m.ic('sparkles') }}<div><b>Cobranza con IA</b><span>{{ AGN }}: la IA que administra tu cartera</span></div></a>
           <a href="mora-extrajudicial.html">{{ m.ic('headset') }}<div><b>Mora Extrajudicial</b><span>Gestores, llamadas y canales digitales</span></div></a>
           <a href="mora-judicial.html">{{ m.ic('gavel') }}<div><b>Mora Judicial</b><span>Juicios en todo el país</span></div></a>
           <a href="audiencias.html">{{ m.ic('scale') }}<div><b>Audiencias</b><span>Representación en Derecho de Consumo</span></div></a>
           <a href="atencion-al-cliente.html">{{ m.ic('users') }}<div><b>Atención al cliente</b><span>Ventas y postventa</span></div></a>
           <a class="dd-all" href="servicios.html">Ver todas las soluciones {{ m.ic('arrow-right') }}</a>
+          </div>
+          <div class="dd-c dd-r">
+            <p class="dd-t">Por tipo de empresa</p>
+            {% for r in RUBROS %}<a href="{{ r.slug }}"{% if active == r.slug %} aria-current="page"{% endif %}>{{ m.ic(r.ic) }}<div><b>{{ r.n }}</b></div></a>
+            {% endfor %}
+          </div>
         </div>
       </div>
       <a class="navl" href="cobertura.html"{% if active == 'cobertura' %} aria-current="page"{% endif %}>Cobertura</a>
@@ -53,12 +70,23 @@
         </div>
       </div>
       <span class="nav-vk">
-        <a class="navl nav-ai" href="cobranza-con-ia.html"{% if active == 'ia' %} aria-current="page"{% endif %}>{{ m.ic('sparkles') }} {{ AGN }} IA</a>
+        <span class="dd dd-vk{{ ' on' if active == 'ia' or active in RUB_ACT else '' }}">
+          <a class="navl nav-ai" href="cobranza-con-ia.html"{% if active == 'ia' %} aria-current="page"{% endif %}>{{ m.ic('sparkles') }} {{ AGN }} IA</a>
+          <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-vk" aria-label="{{ AGN }} para tu empresa: ver opciones">{{ m.ic('chev-down') }}</button>
+          <div class="dd-p" id="dd-vk">
+            <a class="ai" href="cobranza-con-ia.html">{{ m.ic('sparkles') }}<div><b>Conocé {{ AGN }}</b><span>Cobranza con IA, de 0 a 90 días de mora</span></div></a>
+            <a class="ai" href="calculadora-de-cobranza.html"{% if active == 'calculadora' %} aria-current="page"{% endif %}>{{ m.ic('trend') }}<div><b>Calculadora</b><span>Cuánto cobrás y cuánto cuesta</span></div></a>
+            <p class="dd-t">{{ AGN }} para tu empresa</p>
+            <div class="dd-r two">
+            {% for r in RUBROS %}<a href="{{ r.slug }}"{% if active == r.slug %} aria-current="page"{% endif %}>{{ m.ic(r.ic) }}<div><b>{{ r.n }}</b></div></a>
+            {% endfor %}</div>
+          </div>
+        </span>
         <a class="navl nav-pl" href="cobranza-con-ia.html#precios">Planes</a>
       </span>
       <a class="navl nav-contact" href="contacto.html"{% if active == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
-      <a class="navl nav-portal" data-portal href="empezar.html#ingresar"{% if active == 'portal' %} aria-current="page"{% endif %}>{{ m.ic('building') }} Portal empresas</a>
-      <a class="navl nav-auto" href="autogestion.html"{% if active == 'autogestion' %} aria-current="page"{% endif %}>Autogestión</a>
+      <a class="navl nav-portal" data-portal href="empezar.html#ingresar"{% if active == 'portal' %} aria-current="page"{% endif %}>{{ m.ic('building') }} Ingresar</a>
+      <a class="navl nav-auto" href="autogestion.html"{% if active == 'autogestion' %} aria-current="page"{% endif %}>Pagar mi deuda</a>
     </nav>
   </div>
 </header>
@@ -90,6 +118,13 @@
         </ul>
       </div>
       <div>
+        <h4>{{ AGN }} para tu empresa</h4>
+        <ul>
+          {% for r in RUBROS %}<li><a href="{{ r.slug }}">{{ r.n }}</a></li>
+          {% endfor %}<li><a href="calculadora-de-cobranza.html">Calculadora</a></li>
+        </ul>
+      </div>
+      <div>
         <h4>Empresa</h4>
         <ul>
           <li><a href="nosotros.html">Nosotros</a></li>
@@ -98,16 +133,16 @@
           <li><a href="sumate.html">Sumate al equipo</a></li>
           <li><a class="f-ext" href="https://heyzine.com/flip-book/62707d173a.html" target="_blank" rel="noopener">Brochure {{ m.ic('external') }}</a></li>
           <li><a href="contacto.html">Contacto</a></li>
-          <li><a data-portal href="empezar.html#ingresar">Portal empresas</a></li>
-          <li><a href="autogestion.html">Autogestión</a></li>
+          <li><a data-portal href="empezar.html#ingresar">Ingresar (empresas)</a></li>
+          <li><a href="autogestion.html">Pagar mi deuda</a></li>
         </ul>
       </div>
       <div class="f-addr">
         <h4>Oficinas</h4>
         <div><b>Rafaela</b>Cayetano Santi 1045</div>
         <div><a href="mailto:servicios@totalsupport.com.ar">servicios@totalsupport.com.ar</a></div>
-        <div><a href="https://wa.me/5491159079552" target="_blank" rel="noopener">WhatsApp 011-5907-9552</a></div>
-        <p class="f-warn">{{ m.ic('shield') }} Evitemos las estafas telefónicas</p>
+        <div><a data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener">WhatsApp 011-5907-9552</a></div>
+        <p class="f-warn"><a href="autogestion.html#seguridad">{{ m.ic('shield') }} Evitemos las estafas telefónicas</a></p>
       </div>
     </div>
     <div class="f-bot">
@@ -117,7 +152,8 @@
   </div>
 </footer>
 
-<div class="salva" aria-live="polite">
+{% if b2b %}<a class="wa-f" data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp: atención a empresas">{{ m.ic('chat') }}<span>WhatsApp</span></a>
+{% else %}<div class="salva" aria-live="polite">
   <div class="salva-tz">
     <button class="salva-x" type="button" aria-label="Cerrar aviso">{{ m.ic('x') }}</button>
     <button class="salva-tz-b" type="button" aria-label="Abrir el chat de atención a personas">
@@ -144,7 +180,7 @@
     <span class="salva-dot"></span>
   </button>
 </div>
-
+{% endif %}
 <script src="assets/js/site.js" defer></script>
 {% block scripts %}{% endblock %}
 </body>

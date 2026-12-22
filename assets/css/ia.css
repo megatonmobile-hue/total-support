@@ -504,7 +504,7 @@
 .ia-prp{margin-top:22px;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--mint)}
 .ia-pru{font-size:13px;color:var(--on-dark-3);margin-top:6px}
 .ia-prc .ia-ck{margin-top:20px}
-.ia-prc .btn{width:100%}
+.ia-prc .btn{width:100%;padding:0 10px;font-size:15px;white-space:nowrap}
 .ia-prc .ft{margin-top:auto;padding-top:24px}
 .ia-prp2{margin-top:40px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px 48px;padding:32px;border-radius:var(--r-lg);background:rgba(44,199,216,.08);border:1px solid rgba(44,199,216,.55);box-shadow:0 0 50px rgba(44,199,216,.14)}
 .ia-prp2 .l{flex:1 1 300px;min-width:0}
@@ -621,3 +621,24 @@
 .ia-saas-s span{font-size:14px;line-height:1.4;color:var(--on-dark-2)}
 @media (max-width:1060px){.ia-saas-g{grid-template-columns:1fr;gap:32px}.ia-saas-f img{width:100%}.ia-saas-s{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}.vk-logo{margin-left:auto;margin-right:auto}}
 @media (max-width:600px){.ia-saas-s{grid-template-columns:1fr}.vk-logo{height:38px}}
+
+/* ---------- autogestión o demo (portada), por tipo de empresa, preguntas ---------- */
+.ia-dos{display:grid;gap:10px;margin-top:22px;font-size:15px;line-height:1.4;color:var(--on-dark-2)}
+.ia-dos li{display:flex;gap:10px;align-items:flex-start;text-align:left}
+.ia-dos b{color:#fff}
+.ia-dos .ico{margin-top:1px;font-size:19px;color:var(--mint)}
+.ia-rub{position:relative;padding:28px 0;background:#0A151C;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.ia-rub .rub-t{color:#fff}
+.ia-dosb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.ia-dosb a{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--on-dark-2);font-size:15px;line-height:1.35;text-decoration:none;transition:border-color .2s,background .2s}
+.ia-dosb a:hover{border-color:var(--primary);background:rgba(44,199,216,.1)}
+.ia-dosb span{flex:1}
+.ia-dosb b{display:block;font-size:18px;font-weight:800;letter-spacing:-.015em;color:#fff}
+.ia-dosb .ico:first-child{font-size:28px;color:var(--mint)}
+.ia-dosb .ico:last-child{font-size:20px;color:var(--primary)}
+.ia-faq .h2{color:#fff}
+.ia-faq .faq details{border-color:rgba(255,255,255,.14)}
+.ia-faq .faq summary{color:#fff}
+.ia-faq .faq summary .ico{color:var(--primary)}
+.ia-faq .faq p{color:var(--on-dark-2)}
+@media (max-width:760px){.ia-dosb{grid-template-columns:minmax(0,1fr)}}

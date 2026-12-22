@@ -11,7 +11,7 @@
 {%- endfor -%}
 {%- endmacro %}
 
-{% macro plan(nombre, rango, pct, items, cta, hot=false) -%}
+{% macro plan(nombre, rango, pct, items, slug, hot=false) -%}
 <div class="ia-prc{{ ' hot' if hot else '' }}">
   {% if hot %}<span class="ia-prb">Más elegido</span>{% endif %}
   <h3 class="h3">{{ nombre }}</h3>
@@ -19,7 +19,7 @@
   <div class="ia-prp">{{ pct }}</div>
   <div class="ia-pru">de lo que cobramos</div>
   <ul class="ia-ck">{% for i in items %}<li>{{ m.ic('check') }}{{ i }}</li>{% endfor %}</ul>
-  <div class="ft"><a class="btn{{ '' if hot else ' btn-ghost' }}" href="#demo">{{ cta }}</a></div>
+  <div class="ft"><a class="btn{{ '' if hot else ' btn-ghost' }}" data-portal-alta href="empezar.html?tramo={{ slug }}#alta">Empezar con {{ nombre }}</a></div>
 </div>
 {%- endmacro %}
 
@@ -44,10 +44,13 @@
         <div><b>10×</b><span>más saldo regularizado</span></div>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-lg" href="#demo">Agendar demo {{ m.ic('arrow-right') }}</a>
-        <a class="btn btn-ghost btn-lg" href="#como">Ver cómo trabaja</a>
+        <a class="btn btn-lg" data-portal-alta href="empezar.html">Crear mi cuenta {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost btn-lg" href="#demo">Agendar demo</a>
       </div>
-      <a class="ia-self" data-portal-alta href="empezar.html">{{ m.ic('zap') }}<span>¿Querés arrancar solo? <b>Creá tu cuenta en 4 pasos</b></span>{{ m.ic('arrow-right') }}</a>
+      <ul class="ia-dos">
+        <li>{{ m.ic('zap') }}<span><b>Hasta 90 días de mora, arrancás solo.</b> Sin cargo fijo. Si no cobramos, no pagás.</span></li>
+        <li>{{ m.ic('calendar') }}<span><b>Grandes carteras o más de 90 días, con demo.</b> Armamos una propuesta a medida.</span></li>
+      </ul>
     </div>
 
     <div class="ia-orbbox" id="ia-orb" role="img" aria-label="El agente trabaja dentro de una esfera de IA: abre un caso, calcula el scoring, lee WhatsApp, consulta el BCRA, llama, elige una línea sana y envía; después acelera sobre toda la cartera">
@@ -91,6 +94,14 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ POR TIPO DE EMPRESA ============ -->
+<section class="ia-rub" aria-labelledby="ia-rub-t">
+  <div class="wrap">
+    <h2 class="rub-t" id="ia-rub-t">{{ AGN }} para tu empresa</h2>
+    {% with rub_dk = true %}{% include '_rubros.html' %}{% endwith %}
   </div>
 </section>
 
@@ -335,10 +346,10 @@
     <div data-p="ia">
       <div class="ia-prcar">
         <div class="ia-prg" id="ia-prg">
-          {{ plan('Preventiva', '0 a 10 días', '2,5%', ['Recordatorio de pago', 'Link de pago', 'App: pago de la cuota'], 'Empezar') }}
-          {{ plan('Temprana', '11 a 30 días', '3,5%', ['Agente IA', 'App de autogestión de pagos', 'App: pago o promesa de pago'], 'Empezar', true) }}
-          {{ plan('Seguimiento', '31 a 60 días', '6,5%', ['Agente IA', 'Planes de pago en cuotas', 'App: plan de cuotas a medida'], 'Empezar') }}
-          {{ plan('Recupero', '61 a 90 días', '10%', ['Agente IA', 'Planes de pago en cuotas', 'Derivación a agente humano', 'App: cancelación o plan'], 'Hablar con ventas') }}
+          {{ plan('Preventiva', '0 a 10 días', '2,5%', ['Recordatorio de pago', 'Link de pago', 'App: pago de la cuota'], 'preventiva') }}
+          {{ plan('Temprana', '11 a 30 días', '3,5%', ['Agente IA', 'App de autogestión de pagos', 'App: pago o promesa de pago'], 'temprana', true) }}
+          {{ plan('Seguimiento', '31 a 60 días', '6,5%', ['Agente IA', 'Planes de pago en cuotas', 'App: plan de cuotas a medida'], 'seguimiento') }}
+          {{ plan('Recupero', '61 a 90 días', '10%', ['Agente IA', 'Planes de pago en cuotas', 'Derivación a agente humano', 'App: cancelación o plan'], 'recupero') }}
         </div>
       </div>
       <div class="ia-inc" data-rv>
@@ -352,6 +363,10 @@
         </ul>
       </div>
       <div class="ia-prf"><span>{{ m.ic('check') }}Líneas y comunicación incluidas</span><span>{{ m.ic('check') }}Si no cobramos, no pagás</span><span>{{ m.ic('check') }}Valores sin IVA</span></div>
+      <div class="ia-dosb">
+        <a href="calculadora-de-cobranza.html">{{ m.ic('trend') }}<span><b>¿Cuánto cobrarías?</b>Simulá tu cartera por tramo</span>{{ m.ic('arrow-right') }}</a>
+        <a href="#demo">{{ m.ic('calendar') }}<span><b>¿Más de 90 días o cartera grande?</b>Agendá una demo y armamos la propuesta</span>{{ m.ic('arrow-right') }}</a>
+      </div>
     </div>
 
     <div data-p="pre" hidden>
@@ -400,14 +415,17 @@
   </div>
 </section>
 
+<!-- ============ PREGUNTAS FRECUENTES ============ -->
+<section class="ia-sec ia-faq sec" id="preguntas"><div class="wrap">{% include '_faq.html' %}</div></section>
+
 <!-- ============ 8 · DEMO ============ -->
 <section class="ia-sec ia-demo sec" id="demo">
   <img class="bg" src="assets/img/ia/fondo-onda.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="ia-demo-l" data-rv>
-      <span class="tag">Demo</span>
-      <h2 class="h2" style="margin-top:14px">Mirá al agente trabajar sobre tu cartera.</h2>
-      <p class="lead">Del otro lado, alguien que se pone al día sin presión.</p>
+      <span class="tag">Propuesta a medida</span>
+      <h2 class="h2" style="margin-top:14px">¿Cartera grande o mora de más de 90 días?</h2>
+      <p class="lead">Mirá al agente trabajar sobre tu cartera y armamos la propuesta con vos.</p>
       <div class="ia-demo-ph">
         <div><img src="assets/img/ia/cliente.webp" alt="Cliente poniéndose al día desde su casa" width="720" height="899" loading="lazy"></div>
         <span class="gl ia-gl a"><i>{{ m.ic('target') }}</i><span><b style="color:var(--ink)">Scoring 0,14</b><br>segmento alto</span></span>

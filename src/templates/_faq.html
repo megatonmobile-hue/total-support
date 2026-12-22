@@ -1,0 +1,8 @@
+{% import 'macros.html' as m %}
+<div class="faq-g">
+  <div class="sec-head" data-rv><span class="tag">Preguntas frecuentes</span><h2 class="h2">{{ faq_t|default('Lo que más nos preguntan.') }}</h2></div>
+  <div class="faq" data-rv style="--d:.06s">
+    {% for q, a in faq %}<details{% if loop.first %} open{% endif %}><summary>{{ q }}{{ m.ic('chev-down') }}</summary><p>{{ a }}</p></details>
+    {% endfor %}
+  </div>
+</div>

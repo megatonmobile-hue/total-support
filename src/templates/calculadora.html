@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}<link rel="stylesheet" href="assets/css/rubros.css">{% endblock %}
+{% block scripts %}<script src="assets/js/calc.js" defer></script>{% endblock %}
+{% block main %}
+<section class="p-hero vid solo rb-hero rb-calc">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<a href="cobranza-con-ia.html">Cobranza con IA</a>{{ m.ic('chev-right') }}<span aria-current="page">Calculadora</span></nav>
+      <h1 class="hd">Calculadora <span class="acc">de cobranza</span></h1>
+      <p class="lead">Cuánto podrías cobrar de tu cartera vencida y cuánto te costaría, según los días de mora.</p>
+    </div>
+  </div>
+</section>
+<section class="sec sec-mist rb-calcs" id="calculadora">
+  <div class="wrap">{% with c = {'casos': 1000, 'saldo': 50000, 'tramo': 'temprana'} %}{% include '_calc.html' %}{% endwith %}</div>
+</section>
+<section class="sec"><div class="wrap">{% with faq_t = 'Cómo se calcula.' %}{% include '_faq.html' %}{% endwith %}</div></section>
+<section class="sec sec-mist rb-more">
+  <div class="wrap">
+    <h2 class="h3" data-rv>Con los valores de tu rubro</h2>
+    {% with yo = 'calculadora-de-cobranza.html' %}{% include '_rubros.html' %}{% endwith %}
+  </div>
+</section>
+{% include '_medida.html' %}
+{% endblock %}

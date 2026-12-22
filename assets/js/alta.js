@@ -161,5 +161,12 @@
   }
   window.addEventListener('hashchange', function () { fromHash(true); });
 
+  /* ---------- viene de un plan o de la calculadora: empezar.html?tramo=temprana ---------- */
+  (function () {
+    var t = (window.location.search.match(/[?&]tramo=([a-z]+)/) || [])[1]; if (!t) return;
+    var l = $$('[name="tramo"]'), m = l.filter(function (i) { return i.value.toLowerCase() === t; })[0];
+    if (m) l.forEach(function (i) { i.checked = i === m; });
+  })();
+
   paint(); fromHash(false);
 })();

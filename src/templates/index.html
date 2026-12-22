@@ -1,10 +1,5 @@
 {% extends 'base.html' %}
 {% import 'macros.html' as m %}
-{% block head %}
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Total Support","description":"Gestión de cobranzas end-to-end: cobranza con IA, mora extrajudicial, mora judicial y audiencias.","email":"servicios@totalsupport.com.ar","address":{"@type":"PostalAddress","streetAddress":"Cayetano Santi 1045","addressLocality":"Rafaela","addressRegion":"Santa Fe","addressCountry":"AR"}}
-</script>
-{% endblock %}
 {% block main %}
 
 <!-- ===== HERO ===== -->
@@ -15,11 +10,12 @@
   </video>
   <div class="wrap hero-grid">
     <div class="hero-l">
-      <h1 class="hd">Soluciones de cobranza <span class="acc nb">end-to-end</span></h1>
+      <h1 class="hd">Cobrá tus cuotas impagas <span class="acc nb">con IA.</span></h1>
 
       <div class="h-ai">
         <span class="k"><b>Nuevo</b> Cobranza con IA</span>
-        <p class="t">La IA que administra toda tu cartera.</p>
+        <p class="t">Para mutuales, cooperativas, tarjetas regionales, financieras y comercios.</p>
+        <p class="s">Subís tu cartera y pagás solo un porcentaje de lo que cobrás.</p>
         <div class="m">
           <span><b>5,4×</b>pagos por mensaje</span>
           <span><b>10×</b>saldo regularizado</span>
@@ -27,10 +23,11 @@
       </div>
 
       <div class="hero-cta">
-        <a class="btn" data-agentico href="{{ AG }}">Conocer Cobranza con IA {{ m.ic('arrow-right') }}</a>
-        <a class="btn btn-ghost" href="#soluciones">Ver soluciones</a>
+        <a class="btn" data-portal-alta href="empezar.html">Subir mi cartera {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost" data-agentico data-hash="#precios" href="{{ AG }}#precios">Ver planes desde 2,5%</a>
       </div>
 
+      <p class="h-un">De la primera cuota vencida al juicio, <b>un solo equipo.</b> Desde 2001.</p>
       <div class="h-sol" aria-label="Otras soluciones">
         <a href="mora-extrajudicial.html"><span class="n">{{ m.ic('headset') }}Mora Extrajudicial</span><b>+5,5 M</b><span class="l">clientes por año</span></a>
         <a href="mora-judicial.html"><span class="n">{{ m.ic('gavel') }}Mora Judicial</span><b>108.000</b><span class="l">juicios activos</span></a>
@@ -50,6 +47,14 @@
     </div>
   </div>
 
+</section>
+
+<!-- ===== POR TIPO DE EMPRESA ===== -->
+<section class="rub-s" aria-labelledby="rub-t">
+  <div class="wrap">
+    <h2 class="rub-t" id="rub-t">{{ AGN }} para tu empresa</h2>
+    {% include '_rubros.html' %}
+  </div>
 </section>
 
 <!-- ===== CLIENTES (logos) ===== -->

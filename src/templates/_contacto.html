@@ -9,16 +9,16 @@
       </div>
       <div class="fld"><label for="f-email{{ fid|default('') }}">Email de trabajo</label><input id="f-email{{ fid|default('') }}" name="email" type="email" autocomplete="email" required></div>
       <div class="fld hp" aria-hidden="true"><label>No completar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn btn-lg" type="submit">Quiero que me contacten {{ m.ic('arrow-right') }}</button>
+      <button class="btn btn-lg" type="submit">Hablar con un asesor {{ m.ic('arrow-right') }}</button>
       <p class="form-msg" aria-live="polite"></p>
       <p class="form-msg demo maq" style="display:block;font-size:13px;font-weight:600">Maqueta: el formulario todavía no envía mensajes.</p>
     </form>
   </div>
   <div class="ct-box ct-per" data-rv style="--d:.1s">
-    <div><span class="tag" style="color:var(--mint)">Soy persona</span><h2 class="h2" style="margin-top:12px">Tengo un saldo pendiente. <span class="acc">Resolvelo hoy.</span></h2></div>
+    <div><span class="tag" style="color:var(--mint)">Soy persona</span><h2 class="h2" style="margin-top:12px">Tengo una deuda pendiente. <span class="acc">Resolvela hoy.</span></h2></div>
     <div class="ways">
-      <a class="way" href="autogestion.html"><span class="i">{{ m.ic('card') }}</span><span>Autogestión<small>Mirá tu saldo y pagalo en cuotas</small></span>{{ m.ic('arrow-right') }}</a>
-      <a class="way" data-wa href="#" hidden><span class="i">{{ m.ic('chat') }}</span><span>WhatsApp<small>Escribinos y te respondemos</small></span>{{ m.ic('arrow-right') }}</a>
+      <a class="way" href="autogestion.html"><span class="i">{{ m.ic('card') }}</span><span>Pagar mi deuda<small>Consultala y pagala en cuotas</small></span>{{ m.ic('arrow-right') }}</a>
+      <a class="way" data-wa="persona" href="{{ WA_PER }}" target="_blank" rel="noopener"><span class="i">{{ m.ic('chat') }}</span><span>WhatsApp<small>Escribinos y te respondemos</small></span>{{ m.ic('arrow-right') }}</a>
       <a class="way" href="tel:08104440116"><span class="i">{{ m.ic('phone') }}</span><span>0810-444-0116<small>Llamanos</small></span>{{ m.ic('arrow-right') }}</a>
     </div>
   </div>

@@ -1,0 +1,28 @@
+{% import 'macros.html' as m %}
+{#- Calculadora por tramo. c = dict(casos, saldo, tramo). Los valores iniciales salen ya calculados en el HTML. -#}
+{%- set t0 = (TRAMOS|selectattr('id','equalto',c.tramo)|list)[0] -%}
+{%- set cob = c.casos * c.saldo * t0.tasa / 100 -%}
+<div class="calc" data-calc>
+  <div class="calc-tr" role="radiogroup" aria-label="Días de mora de la cartera">
+    {% for t in TRAMOS %}<label class="calc-t"><input type="radio" name="calc-tramo" value="{{ t.id }}" data-n="{{ t.n }}" data-pct="{{ t.pct }}" data-tasa="{{ t.tasa }}"{% if t.id == c.tramo %} checked{% endif %}><span><b>{{ t.n }}</b><small>{{ t.d }}</small><em>{{ t.pct|pct }}</em></span></label>
+    {% endfor %}<a class="calc-t calc-x" href="cobranza-con-ia.html#demo"><span><b>+90 días</b><small>Grandes carteras</small><em>A medida</em></span></a>
+  </div>
+  <div class="calc-g">
+    <div class="calc-in">
+      <div class="calc-f"><label for="calc-casos">Casos en mora</label><input id="calc-casos" type="text" inputmode="numeric" value="{{ c.casos|miles }}" data-k="casos" autocomplete="off"><input type="range" min="50" max="5000" step="50" value="{{ c.casos }}" data-r="casos" aria-label="Casos en mora"></div>
+      <div class="calc-f"><label for="calc-saldo">Deuda promedio por caso</label><span class="calc-p"><i aria-hidden="true">$</i><input id="calc-saldo" type="text" inputmode="numeric" value="{{ c.saldo|miles }}" data-k="saldo" autocomplete="off"></span><input type="range" min="5000" max="500000" step="5000" value="{{ c.saldo }}" data-r="saldo" aria-label="Deuda promedio por caso"></div>
+      <div class="calc-f"><label for="calc-tasa">De cada 100 casos, pagan</label><input id="calc-tasa" type="text" inputmode="numeric" value="{{ t0.tasa }}" data-k="tasa" autocomplete="off"><input type="range" min="1" max="100" step="1" value="{{ t0.tasa }}" data-r="tasa" aria-label="De cada 100 casos, cuántos pagan"><small>Valor de ejemplo: ajustalo a tu historial.</small></div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <span class="k">Cobrarías</span>
+      <b class="big" data-o="cobrado">{{ cob|plata }}</b>
+      <div class="calc-bar" aria-hidden="true"><i data-o="barra" style="width:{{ 100 - t0.pct }}%"></i></div>
+      <dl>
+        <div><dt>Te queda</dt><dd data-o="neto">{{ (cob - cob * t0.pct / 100)|plata }}</dd></div>
+        <div><dt>Vektor <span data-o="pct">{{ t0.pct|pct }}</span></dt><dd data-o="costo">{{ (cob * t0.pct / 100)|plata }}</dd></div>
+      </dl>
+      <a class="btn btn-lg" data-portal-alta data-o="cta" href="empezar.html?tramo={{ t0.id }}#alta"><span>Empezar con <span data-o="nom">{{ t0.n }}</span></span> {{ m.ic('arrow-right') }}</a>
+      <p>Simulación con tus datos, no una promesa de resultado. Más IVA. No incluye el agregador de pagos, que es opcional.</p>
+    </div>
+  </div>
+</div>

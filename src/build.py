@@ -3,12 +3,18 @@
 import sys, pathlib
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from icons import sprite
+from rubros import RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
+import json, re, urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
 import os
 VARIANT = os.environ.get('VARIANT', '')
 OUT = ROOT.parent / ('site-' + VARIANT if VARIANT else 'site')
 AGN = 'Vektor' if VARIANT == 'vektor' else 'Agentico'          # "Agentico" o "Agéntico": se cambia acá y se recompila
+SITE = 'https://www.totalsupport.com.ar/'   # dominio definitivo: canonical, Open Graph, datos estructurados y sitemap salen de acá
+WA = 'https://wa.me/5491159079552'
+WA_EMP = WA + '?text=' + urllib.parse.quote('Hola, soy de una empresa y quiero información sobre ' + AGN + '.')
+WA_PER = WA + '?text=' + urllib.parse.quote('Hola, me contactaron por una deuda y quiero consultarla.')
 AG = 'cobranza-con-ia.html'   # la landing de Agentico vive en cobranza-con-ia.html; config.js puede pisarla con una URL externa
 
 # Logos de clientes del sitio anterior: (n.º de archivo, nombre para el texto alternativo)
@@ -24,46 +30,117 @@ CLIENTES = [
 ]
 
 PAGES = {
- 'index.html': dict(active='home', title='Total Support · Cobranza end-to-end y Cobranza con IA',
-   desc='Gestión de cobranzas de punta a punta: Cobranza con IA, mora extrajudicial, mora judicial y audiencias, en todo el país.'),
- 'cobranza-con-ia.html': dict(active='ia', title='Cobranza con IA · ' + AGN + ' · Total Support',
-   desc='Agentes de IA que deciden cada caso, contactan por email, WhatsApp y llamadas, y cobran sin intervención: 5,4× más pagos por mensaje y 10× más saldo regularizado.'),
- 'mora-extrajudicial.html': dict(active='extra', title='Mora Extrajudicial · Total Support',
-   desc='Más de 5,5 millones de clientes gestionados por año, 160 posiciones de contact center, voicebots, agentes y canales digitales.'),
- 'mora-judicial.html': dict(active='judicial', title='Mora Judicial · Total Support',
-   desc='108.000 juicios activos y US$ 102,1 M recuperados en tribunales de todo el país, con sistema propio de seguimiento de expedientes.'),
- 'audiencias.html': dict(active='audiencias', title='Audiencias · Total Support',
-   desc='Representación en audiencias administrativas y judiciales por reclamos de Derecho de Consumo: +3.500 audiencias y 98,75% de éxito.'),
- 'cobertura.html': dict(active='cobertura', title='Cobertura · Total Support',
+ 'index.html': dict(active='home', title='Cobranza con IA para empresas · Total Support',
+   desc='Cobrá tus cuotas impagas con IA. Para mutuales, cooperativas, tarjetas regionales, financieras y comercios. Pagás solo un porcentaje de lo que cobrás.'),
+ 'cobranza-con-ia.html': dict(active='ia', b2b=True, faq=FAQ_VEKTOR, faq_t='Todo lo que hay que saber de ' + AGN + '.', title=AGN + ': cobranza con IA por WhatsApp y llamadas · Total Support',
+   desc=AGN + ' decide cada caso, contacta por email, WhatsApp y llamadas, y arma el plan de pago. Sin cargo fijo: de 2,5% a 10% de lo cobrado, según la mora.', servicio='Cobranza con IA'),
+ 'mora-extrajudicial.html': dict(active='extra', title='Cobranza extrajudicial en Argentina · Total Support',
+   desc='Más de 5,5 millones de clientes gestionados por año, 160 posiciones de contact center, voicebots, agentes y canales digitales.', servicio='Cobranza extrajudicial'),
+ 'mora-judicial.html': dict(active='judicial', title='Cobranza judicial en todo el país · Total Support',
+   desc='108.000 juicios activos y US$ 102,1 M recuperados en tribunales de todo el país, con sistema propio de seguimiento de expedientes.', servicio='Cobranza judicial'),
+ 'audiencias.html': dict(active='audiencias', title='Audiencias de Derecho de Consumo · Total Support',
+   desc='Representación en audiencias administrativas y judiciales por reclamos de Derecho de Consumo: +3.500 audiencias y 98,75% de éxito.', servicio='Representación en audiencias de Derecho de Consumo'),
+ 'cobertura.html': dict(active='cobertura', title='Cobertura: 115 tribunales en 19 provincias · Total Support',
    desc='115 tribunales, más de 300 juzgados y 19 provincias: cobertura nacional en gestión extrajudicial y judicial.'),
- 'nosotros.html': dict(active='nosotros', title='Nosotros · Total Support',
+ 'nosotros.html': dict(active='nosotros', title='Quiénes somos: cobranzas desde 2001 · Total Support',
    desc='Total Support: gestión de cobranzas desde Rafaela para todo el país, con un sistema de gestión de calidad certificado ISO 9001.'),
- 'contacto.html': dict(active='contacto', title='Contacto · Total Support',
-   desc='Hablemos de tu cartera. servicios@totalsupport.com.ar'),
- 'autogestion.html': dict(active='autogestion', title='Autogestión · Mirá tu saldo y pagalo en cuotas · Total Support',
-   desc='Consultá tu saldo pendiente con tu DNI o CUIT y pagalo en cuotas, o hablá con una persona.', body_attrs='data-no-teaser'),
- 'servicios.html': dict(active='servicios', title='Soluciones · Total Support',
+ 'contacto.html': dict(active='contacto', title='Contacto para empresas y personas · Total Support',
+   desc='¿Sos empresa? Hablá con un asesor sobre tu cartera. ¿Te contactamos por una deuda? Consultala, pagala en cuotas o hablá con una persona.'),
+ 'autogestion.html': dict(active='autogestion', faq=FAQ_PERSONAS, title='Pagar mi deuda: verificala y pagala en cuotas · Total Support',
+   desc='¿Te escribimos por una deuda? Verificala con tu DNI o CUIT, mirá con qué empresa es y cuánto es, y pagala en cuotas o hablá con una persona.', body_attrs='data-no-teaser'),
+ 'servicios.html': dict(active='servicios', title='Soluciones de cobranza para cada etapa · Total Support',
    desc='Cobranza con IA, mora extrajudicial, mora judicial, audiencias y atención al cliente: todo el ciclo de la mora con un solo equipo.'),
- 'atencion-al-cliente.html': dict(active='atencion', title='Atención al cliente · Contact Center · Total Support',
-   desc='Contact center de 160 posiciones para acompañar a tus clientes en la venta y la postventa, con comunicación clara y respuesta inmediata.'),
- 'clientes.html': dict(active='clientes', title='Clientes · Total Support',
+ 'atencion-al-cliente.html': dict(active='atencion', title='Contact center y atención al cliente · Total Support',
+   desc='Contact center de 160 posiciones para acompañar a tus clientes en la venta y la postventa, con comunicación clara y respuesta inmediata.', servicio='Contact center y atención al cliente'),
+ 'clientes.html': dict(active='clientes', title='Clientes: bancos, financieras y mutuales · Total Support',
    desc='Bancos, financieras, mutuales y aseguradoras que confían en Total Support para gestionar su cartera.'),
- 'sumate.html': dict(active='sumate', title='Sumate a nuestro equipo · Total Support',
+ 'sumate.html': dict(active='sumate', title='Trabajá con nosotros · Total Support',
    desc='Trabajá en Total Support. Requisitos y cómo enviar tu CV.'),
- 'empezar.html': dict(active='portal', title='Empezar · ' + AGN + ' · Portal de empresas · Total Support',
+ 'empezar.html': dict(active='portal', b2b=True, title='Crear cuenta en ' + AGN + ': alta en 4 pasos · Total Support',
    desc='Creá tu cuenta, firmá el contrato online y subí tu base por Excel o API: tu cartera en gestión en 4 pasos, sin cargo fijo.', body_attrs='data-no-teaser'),
+ 'calculadora-de-cobranza.html': dict(active='calculadora', b2b=True, tpl='calculadora.html', faq=FAQ_CALC, title='Calculadora de cobranza por tramo de mora · Total Support',
+   desc='Simulá cuánto podrías cobrar de tu cartera vencida y cuánto te costaría, según los días de mora. Gratis y sin dejar tus datos.'),
  '404.html': dict(active='', title='Página no encontrada · Total Support', desc='La página que buscás no existe.'),
 }
+for _r in RUBROS:
+    PAGES[_r['slug']] = dict(active=_r['slug'], b2b=True, tpl='rubro.html', r=_r, faq=_r['faq'], title=_r['title'], desc=_r['desc'],
+                             servicio='Cobranza con IA para ' + _r['n'].lower())
+
+NOMBRES = {'cobranza-con-ia.html': 'Cobranza con IA', 'mora-extrajudicial.html': 'Mora Extrajudicial', 'mora-judicial.html': 'Mora Judicial', 'audiencias.html': 'Audiencias',
+ 'cobertura.html': 'Cobertura', 'nosotros.html': 'Nosotros', 'contacto.html': 'Contacto', 'autogestion.html': 'Pagar mi deuda', 'servicios.html': 'Soluciones',
+ 'atencion-al-cliente.html': 'Atención al cliente', 'clientes.html': 'Clientes', 'sumate.html': 'Sumate al equipo', 'empezar.html': 'Empezar', 'calculadora-de-cobranza.html': 'Calculadora'}
+
+# ---------- formato de números para la calculadora (igual que calc.js) ----------
+def miles(n): return f'{round(n):,}'.replace(',', '.')
+def plata(n):
+    if n >= 999950:
+        m = n / 1e6
+        return '$ ' + (miles(m) if m >= 1000 else f'{m:.1f}'.replace('.', ',')) + ' M'
+    return '$ ' + miles(n)
+def pct(n): return (f'{n:.1f}'.rstrip('0').rstrip('.')).replace('.', ',') + '%'
+
+# ---------- direcciones y datos estructurados (schema.org) ----------
+# Regla: acá solo va lo que se ve en la página. Nada de puntajes, reseñas ni precios inventados.
+def url(name): return SITE + ('' if name == 'index.html' else name)
+def ld(name, ctx):
+    u, org = url(name), SITE + '#organizacion'
+    g = [{'@type': 'Organization', '@id': org, 'name': 'Total Support', 'url': SITE, 'logo': SITE + 'assets/img/marca/logo-total-support.png',
+          'description': 'Gestión de cobranzas en Argentina: cobranza con IA, mora extrajudicial, mora judicial y audiencias.', 'foundingDate': '2001',
+          'email': 'servicios@totalsupport.com.ar', 'areaServed': {'@type': 'Country', 'name': 'Argentina'},
+          'address': {'@type': 'PostalAddress', 'streetAddress': 'Cayetano Santi 1045', 'addressLocality': 'Rafaela', 'addressRegion': 'Santa Fe', 'addressCountry': 'AR'},
+          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+54 9 11 5907-9552', 'email': 'servicios@totalsupport.com.ar', 'availableLanguage': 'es'}},
+         {'@type': 'WebSite', '@id': SITE + '#sitio', 'url': SITE, 'name': 'Total Support', 'inLanguage': 'es-AR', 'publisher': {'@id': org}}]
+    page = {'@type': 'WebPage', '@id': u + '#pagina', 'url': u, 'name': ctx['title'], 'description': ctx['desc'], 'inLanguage': 'es-AR', 'isPartOf': {'@id': SITE + '#sitio'}, 'about': {'@id': org}}
+    if name != 'index.html':
+        tr = [('Inicio', SITE)]
+        if ctx.get('tpl'): tr.append(('Cobranza con IA', url('cobranza-con-ia.html')))
+        tr.append((ctx['r']['n'] if 'r' in ctx else NOMBRES[name], u))
+        page['breadcrumb'] = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': h} for i, (n, h) in enumerate(tr)]}
+    g.append(page)
+    if ctx.get('servicio'):
+        sv = {'@type': 'Service', '@id': u + '#servicio', 'name': (AGN + ' · ' if ctx['active'] == 'ia' or 'r' in ctx else '') + ctx['servicio'], 'serviceType': ctx['servicio'], 'description': ctx['desc'],
+              'provider': {'@id': org}, 'areaServed': {'@type': 'Country', 'name': 'Argentina'}, 'url': u}
+        if 'r' in ctx: sv['audience'] = {'@type': 'BusinessAudience', 'audienceType': ctx['r']['n']}
+        if ctx['active'] == 'ia':
+            sv['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Planes por días de mora', 'itemListElement': [
+                {'@type': 'Offer', 'name': t['n'], 'description': f"{t['d']} de mora: {pct(t['pct'])} de lo cobrado, más IVA. Sin cargo fijo."} for t in TRAMOS]}
+        g.append(sv)
+    if ctx.get('faq'):
+        g.append({'@type': 'FAQPage', '@id': u + '#preguntas', 'inLanguage': 'es-AR', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in ctx['faq']]})
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+def extras():
+    """sitemap.xml, robots.txt y llms.txt (resumen del sitio para buscadores con IA)."""
+    pub = [n for n in PAGES if n != '404.html']
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{url(n)}</loc></url>\n' for n in pub) + '</urlset>\n', encoding='utf-8')
+    (OUT / 'robots.txt').write_text('# Buscadores y asistentes de IA: pueden leer todo el sitio\nUser-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n', encoding='utf-8')
+    li = lambda n, t: f'- [{t}]({url(n)}): {PAGES[n]["desc"]}'
+    L = ['# Total Support', '', '> Gestión de cobranzas en Argentina desde 2001. ' + AGN + ' es su plataforma de cobranza con IA para empresas: se paga un porcentaje de lo cobrado, sin cargo fijo.', '',
+         '## Planes de ' + AGN, ''] + [f"- {t['n']} ({t['d']} de mora): {pct(t['pct'])} de lo cobrado, más IVA" for t in TRAMOS] + \
+        ['- Más de 90 días de mora o grandes carteras: propuesta a medida', '', '## ' + AGN + ' para empresas', '', li('cobranza-con-ia.html', AGN)] + \
+        [li(r['slug'], 'Cobranza para ' + r['n'].lower()) for r in RUBROS] + [li('calculadora-de-cobranza.html', 'Calculadora de cobranza'), li('empezar.html', 'Crear cuenta'), '',
+         '## Otras soluciones', ''] + [li(n, NOMBRES[n]) for n in ('servicios.html', 'mora-extrajudicial.html', 'mora-judicial.html', 'audiencias.html', 'atencion-al-cliente.html', 'cobertura.html')] + \
+        ['', '## Personas con una deuda', '', li('autogestion.html', 'Pagar mi deuda'), '', '## Preguntas frecuentes sobre ' + AGN, ''] + \
+        [x for q, a in FAQ_VEKTOR for x in ('### ' + q, a, '')]
+    (OUT / 'llms.txt').write_text('\n'.join(L), encoding='utf-8')
 
 def main():
     env = Environment(loader=FileSystemLoader(ROOT / 'templates'), undefined=StrictUndefined, autoescape=False,
                       trim_blocks=False, lstrip_blocks=False)
-    env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES)
+    env.filters.update(miles=miles, plata=plata, pct=pct)
+    env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES, SITE=SITE, WA_EMP=WA_EMP, WA_PER=WA_PER,
+                       RUBROS=RUBROS, TRAMOS=TRAMOS, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
     for name, ctx in PAGES.items():
-        t = env.get_template(name)
-        html = t.render(body_attrs=ctx.get('body_attrs', ''), **{k: v for k, v in ctx.items() if k != 'body_attrs'})
+        t = env.get_template(ctx.get('tpl', name))
+        real = name != '404.html'
+        c = dict(body_attrs='', b2b=False, faq=[], **{'canonical': url(name) if real else '', 'ld': ld(name, ctx) if real else ''})
+        c.update({k: v for k, v in ctx.items() if k not in ('tpl', 'servicio')})
+        html = t.render(**c)
         (OUT / name).write_text(html, encoding='utf-8')
         print('ok', name, len(html))
+    extras()
 
 if __name__ == '__main__':
     main()

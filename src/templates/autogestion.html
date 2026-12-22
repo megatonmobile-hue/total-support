@@ -4,22 +4,24 @@
 <section class="auto-hero">
   <div class="wrap auto-grid">
     <div class="auto-l" data-rv>
-      <span class="tag">Autogestión · personas</span>
-      <h1 class="hd">Mirá tu saldo y <span class="acc-t">pagalo en cuotas.</span></h1>
+      <span class="tag">Personas</span>
+      <h1 class="hd">¿Te escribimos por una deuda? <span class="acc-t">Verificala y resolvela acá.</span></h1>
+      <p class="lead">Total Support gestiona cobranzas por encargo de otras empresas. Con tu DNI te mostramos con qué empresa es la deuda, cuánto es y cómo pagarla en cuotas.</p>
       <form class="dni" data-dni autocomplete="off">
         <input type="text" inputmode="numeric" name="doc" placeholder="Tu DNI o CUIT" aria-label="Tu DNI o CUIT" maxlength="14" required>
         <button class="btn" type="submit">Consultar {{ m.ic('arrow-right') }}</button>
       </form>
       <div class="acts-g" style="width:100%">
-        <button class="act" type="button" data-salva="Ver mi saldo"><span class="i">{{ m.ic('search') }}</span><span>Ver mi saldo</span></button>
-        <button class="act pay" type="button" data-salva="Pagar en cuotas"><span class="i">{{ m.ic('card') }}</span><span>Pagar en cuotas</span></button>
+        <button class="act pay" type="button" data-salva="Ver mi saldo"><span class="i">{{ m.ic('search') }}</span><span>Ver mi saldo</span></button>
         <button class="act" type="button" data-salva="Ya pagué"><span class="i">{{ m.ic('badge') }}</span><span>Ya pagué</span></button>
+        <button class="act" type="button" data-salva="No reconozco esta deuda"><span class="i">{{ m.ic('file') }}</span><span>No reconozco esta deuda</span></button>
         <button class="act" type="button" data-salva="Hablar con una persona"><span class="i">{{ m.ic('user') }}</span><span>Hablar con una persona</span></button>
       </div>
       <div class="help-row">
         <a href="tel:08104440116">{{ m.ic('phone') }} 0810-444-0116</a>
-        <a data-wa href="#" hidden>{{ m.ic('chat') }} WhatsApp</a>
+        <a data-wa="persona" href="{{ WA_PER }}" target="_blank" rel="noopener">{{ m.ic('chat') }} WhatsApp</a>
       </div>
+      <p class="seg" id="seguridad">{{ m.ic('shield') }}<span><b>Nunca te pedimos claves, códigos ni datos de tu tarjeta por teléfono o WhatsApp.</b> Si tenés dudas, llamá al <a href="tel:08104440116">0810-444-0116</a>.<em class="maq">Maqueta: validar este aviso con Operaciones antes de publicar.</em></span></p>
     </div>
     <div class="hero-r" data-rv style="--d:.12s;justify-self:center">
       <div class="hero-ph" style="box-shadow:var(--shadow)">
@@ -29,4 +31,5 @@
     </div>
   </div>
 </section>
+<section class="sec"><div class="wrap">{% with faq_t = 'Antes de pagar, sacate las dudas.' %}{% include '_faq.html' %}{% endwith %}</div></section>
 {% endblock %}

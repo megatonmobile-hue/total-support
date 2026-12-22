@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}<link rel="stylesheet" href="assets/css/rubros.css">{% endblock %}
+{% block scripts %}<script src="assets/js/calc.js" defer></script>{% endblock %}
+{% block main %}
+<section class="p-hero vid rb-hero">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<a href="cobranza-con-ia.html">Cobranza con IA</a>{{ m.ic('chev-right') }}<span aria-current="page">{{ r.n }}</span></nav>
+      {% if VK %}<img class="rb-logo" src="assets/img/marca/vektor-total-support-blanco.png" alt="Vektor, de Total Support" width="839" height="176">{% endif %}
+      <h1 class="hd">{{ r.h1 }}</h1>
+      <p class="lead">{{ r.lead }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-lg" data-portal-alta href="empezar.html">Crear mi cuenta {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost btn-lg" href="#calculadora">Simular mi cartera</a>
+      </div>
+      <p class="rb-ok"><span>{{ m.ic('check') }}Sin cargo fijo</span><span>{{ m.ic('check') }}Si no cobramos, no pagás</span></p>
+    </div>
+    <div class="rb-chat" role="img" aria-label="Ejemplo de conversación: {{ r.chat[0] }} {{ r.chat[1] }}. {{ r.chat[2] }} {{ r.chat[3] }}.">
+      <div class="h"><img src="assets/img/ia/sofi.webp" alt="" width="44" height="44"><span><b>Sofi · IA de WhatsApp</b><small>{{ r.marca }}</small></span></div>
+      <p class="in">{{ r.chat[0] }}</p>
+      <p class="me">{{ r.chat[1] }}</p>
+      <p class="in">{{ r.chat[2] }}</p>
+      <span class="ok">{{ m.ic('check') }}{{ r.chat[3] }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Vektor para {{ r.uno }}</span><h2 class="h2">{{ r.h2 }}</h2></div>
+    <ul class="feat">
+      {% for i, t, x in r.dolor %}<li data-rv style="--d:{{ loop.index0 * 0.06 }}s"><span class="i">{{ m.ic(i) }}</span><b>{{ t }}</b><p>{{ x }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="calculadora">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Calculadora</span><h2 class="h2">Simulá tu cartera. <span class="acc-t">Por tramo de mora.</span></h2></div>
+    {% with c = r.calc %}{% include '_calc.html' %}{% endwith %}
+  </div>
+</section>
+
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Lo operás vos</span><h2 class="h2">Empezás en 4 pasos.</h2></div>
+    <ol class="steps4 rb-st" data-rv>
+      <li><b>Creá tu cuenta</b><span>Con el email de tu empresa.</span></li>
+      <li><b>Definí cómo operás</b><span>Qué mora y dónde recibís lo cobrado.</span></li>
+      <li><b>Firmá online</b><span>Contrato digital, sin papeles.</span></li>
+      <li><b>Subí tu base</b><span>Excel o API, y {{ AGN }} empieza a gestionar.</span></li>
+    </ol>
+    <div class="hero-cta" style="margin-top:32px"><a class="btn btn-lg" data-portal-alta href="empezar.html">Crear mi cuenta {{ m.ic('arrow-right') }}</a></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">{% with faq = r.faq %}{% include '_faq.html' %}{% endwith %}</div></section>
+
+<section class="sec sec-mist rb-more">
+  <div class="wrap">
+    <h2 class="h3" data-rv>{{ AGN }} para otras empresas</h2>
+    {% with yo = r.slug %}{% include '_rubros.html' %}{% endwith %}
+  </div>
+</section>
+
+{% include '_medida.html' %}
+{% endblock %}
