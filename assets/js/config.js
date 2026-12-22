@@ -19,7 +19,7 @@ window.TS_CONFIG = {
      de bases). Completar cuando el portal real esté publicado:
      portalLoginUrl = pantalla de ingreso (ej. 'https://portal.totalsupport.com.ar/')
      portalAltaUrl  = pantalla de alta de una empresa nueva
-     Vacío = "Portal empresas" y "Crear mi cuenta" abren empezar.html, donde
+     Vacío = "Ingresar" y "Crear mi cuenta" abren empezar.html, donde
      el alta funciona como demostración (no crea cuentas ni envía datos). */
   portalLoginUrl: '',
   portalAltaUrl: '',
@@ -37,6 +37,14 @@ window.TS_CONFIG = {
      Vacío = el chat Salva funciona como maqueta. Con valor, abre ese
      sitio en otra pestaña. No se envían datos del cliente por la URL. */
   chatUrl: '',
+
+  /* Redes oficiales (footer). Vacío = el ícono queda de muestra, sin link, y se
+     oculta con maqueta: false. Pegar la dirección completa del perfil. */
+  redes: {
+    linkedin: 'https://www.linkedin.com/company/total-support-s-a',
+    instagram: '',
+    facebook: ''
+  },
 
   /* Casilla que recibe los CV (sección "Sumate al equipo"). */
   cvEmail: 'servicios@totalsupport.com.ar'

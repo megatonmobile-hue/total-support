@@ -203,6 +203,18 @@
     });
   });
 
+  /* ---------- redes del footer (config.js) ---------- */
+  $$('[data-red]').forEach(function (a) {
+    var k = a.getAttribute('data-red'), u = (CFG.redes || {})[k];
+    if (!u) return;
+    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    if (a.hasAttribute('aria-disabled')) {
+      a.removeAttribute('aria-disabled'); a.removeAttribute('role'); a.removeAttribute('title');
+      a.setAttribute('aria-label', k.charAt(0).toUpperCase() + k.slice(1));
+      a.parentNode.classList.remove('maq');
+    }
+  });
+
   /* ---------- chat Salva (maqueta) ---------- */
   var salva = $('.salva');
   var salvaBody = salva && $('.salva-b', salva);

@@ -86,10 +86,11 @@ def pct(n): return (f'{n:.1f}'.rstrip('0').rstrip('.')).replace('.', ',') + '%'
 # ---------- direcciones y datos estructurados (schema.org) ----------
 # Regla: acá solo va lo que se ve en la página. Nada de puntajes, reseñas ni precios inventados.
 def url(name): return SITE + ('' if name == 'index.html' else name)
+LINKEDIN = 'https://www.linkedin.com/company/total-support-s-a'   # la otra página parecida (total-support-s.a, con punto) no es la de Rafaela
 def ld(name, ctx):
     u, org = url(name), SITE + '#organizacion'
     g = [{'@type': 'Organization', '@id': org, 'name': 'Total Support', 'url': SITE, 'logo': SITE + 'assets/img/marca/logo-total-support.png',
-          'description': 'Gestión de cobranzas en Argentina: cobranza con IA, mora extrajudicial, mora judicial y audiencias.', 'foundingDate': '2001',
+          'description': 'Gestión de cobranzas en Argentina: cobranza con IA, mora extrajudicial, mora judicial y audiencias.', 'foundingDate': '2001', 'sameAs': [LINKEDIN],
           'email': 'servicios@totalsupport.com.ar', 'areaServed': {'@type': 'Country', 'name': 'Argentina'},
           'address': {'@type': 'PostalAddress', 'streetAddress': 'Cayetano Santi 1045', 'addressLocality': 'Rafaela', 'addressRegion': 'Santa Fe', 'addressCountry': 'AR'},
           'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+54 9 11 5907-9552', 'email': 'servicios@totalsupport.com.ar', 'availableLanguage': 'es'}},
@@ -146,7 +147,7 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / 'templates'), undefined=StrictUndefined, autoescape=False,
                       trim_blocks=False, lstrip_blocks=False)
     env.filters.update(equilibrio=equilibrio, extra=extra, miles=miles, plata=plata, pct=pct)
-    env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES, SITE=SITE, WA_EMP=WA_EMP, WA_PER=WA_PER,
+    env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES, SITE=SITE, LINKEDIN=LINKEDIN, WA_EMP=WA_EMP, WA_PER=WA_PER,
                        RUBROS=RUBROS, TRAMOS=TRAMOS, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
     for name, ctx in PAGES.items():
         t = env.get_template(ctx.get('tpl', name))

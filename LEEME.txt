@@ -95,6 +95,9 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
                  (preventiva, temprana, seguimiento o recupero) para que el
                  portal arranque con ese tramo elegido.
 
+8. redes         Perfiles oficiales del footer. LinkedIn ya está cargado. Instagram y
+                 Facebook son de muestra, sin link: pegar la dirección en config.js. Los
+                 que queden vacíos se ocultan con maqueta: false.
 
 BUSCADORES (SEO Y ASISTENTES DE IA)
 -----------------------------------
@@ -109,8 +112,9 @@ robots.txt y llms.txt.
 - 404.html es la única página que pide no ser indexada.
 - FALTA: medición (Google Analytics o Tag Manager) y los códigos de verificación
   de Search Console y Bing. Hoy el sitio no carga ninguno: pasar los ID.
-- FALTA: links a las redes oficiales de Total Support y razón social con CUIT,
-  para sumarlos a los datos de la organización que leen Google y las IA.
+- FALTA: razón social con CUIT, para sumarla a los datos de la organización que
+  leen Google y las IA (LinkedIn ya está; sumar ahí las demás redes: sameAs en
+  build.py).
 
 PENDIENTES DE CONTENIDO (no los resuelve IT)
 --------------------------------------------
