@@ -51,7 +51,7 @@
 <!-- ===== POR TIPO DE EMPRESA ===== -->
 <section class="rub-s" aria-labelledby="rub-t">
   <div class="wrap">
-    <h2 class="rub-t" id="rub-t">{{ AGN }} para tu empresa</h2>
+    <h2 class="rub-t" id="rub-t">{% if VK %}Vektor, Agéntico IA para tu empresa:{% else %}{{ AGN }} para tu empresa{% endif %}</h2>
     {% include '_rubros.html' %}
   </div>
 </section>

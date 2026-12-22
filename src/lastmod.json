@@ -1,0 +1,214 @@
+{
+ "agentico": {
+  "index.html": {
+   "h": "21134dda9f65bfae",
+   "d": "2026-12-22"
+  },
+  "cobranza-con-ia.html": {
+   "h": "bf247101e3269af9",
+   "d": "2026-12-22"
+  },
+  "mora-extrajudicial.html": {
+   "h": "9c932e499b9fbc83",
+   "d": "2026-12-22"
+  },
+  "mora-judicial.html": {
+   "h": "8a05ca9df50e178b",
+   "d": "2026-12-22"
+  },
+  "audiencias.html": {
+   "h": "b692dd990186ee3b",
+   "d": "2026-12-22"
+  },
+  "cobertura.html": {
+   "h": "e22f46fda18d8927",
+   "d": "2026-12-22"
+  },
+  "nosotros.html": {
+   "h": "e2cf7da90255b684",
+   "d": "2026-12-22"
+  },
+  "contacto.html": {
+   "h": "249200dc6bf727c8",
+   "d": "2026-12-22"
+  },
+  "autogestion.html": {
+   "h": "1ad479a322fc409f",
+   "d": "2026-12-22"
+  },
+  "servicios.html": {
+   "h": "2a1d7f036b0da6d4",
+   "d": "2026-12-22"
+  },
+  "atencion-al-cliente.html": {
+   "h": "5c205b56df7bd7fb",
+   "d": "2026-12-22"
+  },
+  "clientes.html": {
+   "h": "602da991b706050f",
+   "d": "2026-12-22"
+  },
+  "sumate.html": {
+   "h": "56a9f45837e46a9f",
+   "d": "2026-12-22"
+  },
+  "empezar.html": {
+   "h": "e1b7cd0967bd8f6d",
+   "d": "2026-12-22"
+  },
+  "calculadora-de-cobranza.html": {
+   "h": "4a22818ca05959b1",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-mutuales.html": {
+   "h": "d42ee554498eecf3",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-cooperativas.html": {
+   "h": "2eaf38e14ad242d4",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-tarjetas-regionales.html": {
+   "h": "69fed4dfe4b627f3",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-financieras.html": {
+   "h": "b87b76ced6b391c9",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-fideicomisos.html": {
+   "h": "564d75f7f99f43a1",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-pymes.html": {
+   "h": "d15bd85957c3bc35",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-retailers.html": {
+   "h": "91d12fa2ad172603",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-planes-de-ahorro.html": {
+   "h": "382328b848d16556",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-colegios.html": {
+   "h": "77b75e51499f1fd2",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-consorcios.html": {
+   "h": "fef3038815245206",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-internet-y-cable.html": {
+   "h": "f17dd362b6f8de19",
+   "d": "2026-12-22"
+  }
+ },
+ "vektor": {
+  "index.html": {
+   "h": "b55f28cc844ae519",
+   "d": "2026-12-22"
+  },
+  "cobranza-con-ia.html": {
+   "h": "af7b2a2df0caf950",
+   "d": "2026-12-22"
+  },
+  "mora-extrajudicial.html": {
+   "h": "18fd754ea3639680",
+   "d": "2026-12-22"
+  },
+  "mora-judicial.html": {
+   "h": "acc9045d901d3670",
+   "d": "2026-12-22"
+  },
+  "audiencias.html": {
+   "h": "160a348b9a49ecf5",
+   "d": "2026-12-22"
+  },
+  "cobertura.html": {
+   "h": "09a034a8ebae7894",
+   "d": "2026-12-22"
+  },
+  "nosotros.html": {
+   "h": "cdfc72926925e9d7",
+   "d": "2026-12-22"
+  },
+  "contacto.html": {
+   "h": "9c5d174099f8a46b",
+   "d": "2026-12-22"
+  },
+  "autogestion.html": {
+   "h": "1ad479a322fc409f",
+   "d": "2026-12-22"
+  },
+  "servicios.html": {
+   "h": "0a22d3916eec8b07",
+   "d": "2026-12-22"
+  },
+  "atencion-al-cliente.html": {
+   "h": "5c205b56df7bd7fb",
+   "d": "2026-12-22"
+  },
+  "clientes.html": {
+   "h": "6223aa1ea3970a4d",
+   "d": "2026-12-22"
+  },
+  "sumate.html": {
+   "h": "56a9f45837e46a9f",
+   "d": "2026-12-22"
+  },
+  "empezar.html": {
+   "h": "018011799e50cfc8",
+   "d": "2026-12-22"
+  },
+  "calculadora-de-cobranza.html": {
+   "h": "4a22818ca05959b1",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-mutuales.html": {
+   "h": "ac489ffc0acb8ce4",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-cooperativas.html": {
+   "h": "94e234cfdb685d4e",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-tarjetas-regionales.html": {
+   "h": "cc518e87b11f1c9d",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-financieras.html": {
+   "h": "a4a4abaaa9a8b45e",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-fideicomisos.html": {
+   "h": "51a47cf98ddb35a4",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-pymes.html": {
+   "h": "51a343890588a138",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-retailers.html": {
+   "h": "64944ce734e3ffc3",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-planes-de-ahorro.html": {
+   "h": "a151b93df2f3f222",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-colegios.html": {
+   "h": "185c8f69e790e3df",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-consorcios.html": {
+   "h": "918b36403c693267",
+   "d": "2026-12-22"
+  },
+  "cobranza-para-internet-y-cable.html": {
+   "h": "cd559f274c569342",
+   "d": "2026-12-22"
+  }
+ }
+}

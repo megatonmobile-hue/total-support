@@ -107,6 +107,10 @@ robots.txt y llms.txt.
 - Al publicar: hacer las redirecciones 301 de abajo y enviar sitemap.xml en
   Google Search Console y Bing Webmaster Tools.
 - 404.html es la única página que pide no ser indexada.
+- FALTA: medición (Google Analytics o Tag Manager) y los códigos de verificación
+  de Search Console y Bing. Hoy el sitio no carga ninguno: pasar los ID.
+- FALTA: links a las redes oficiales de Total Support y razón social con CUIT,
+  para sumarlos a los datos de la organización que leen Google y las IA.
 
 PENDIENTES DE CONTENIDO (no los resuelve IT)
 --------------------------------------------

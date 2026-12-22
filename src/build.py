@@ -5,7 +5,7 @@ import sys, pathlib
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from icons import sprite
 from rubros import IVA, equilibrio, RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
-import json, re, urllib.parse
+import json, re, urllib.parse, hashlib, datetime
 
 ROOT = pathlib.Path(__file__).parent
 import os
@@ -56,7 +56,7 @@ PAGES = {
  'clientes.html': dict(active='clientes', title='Clientes: bancos, financieras y mutuales · Total Support',
    desc='Bancos, financieras, mutuales y aseguradoras que confían en Total Support para gestionar su cartera.'),
  'sumate.html': dict(active='sumate', title='Trabajá con nosotros · Total Support',
-   desc='Trabajá en Total Support. Requisitos y cómo enviar tu CV.'),
+   desc='Sumate al equipo de Total Support, empresa de gestión de cobranzas con oficina en Rafaela, Santa Fe. Mirá los requisitos y mandanos tu CV por email.'),
  'empezar.html': dict(active='portal', b2b=True, title='Crear cuenta en ' + AGN + ': alta en 4 pasos · Total Support',
    desc='Creá tu cuenta, firmá el contrato online y subí tu base por Excel o API: tu cartera en gestión en 4 pasos, sin cargo fijo.', body_attrs='data-no-teaser'),
  'calculadora-de-cobranza.html': dict(active='calculadora', b2b=True, tpl='calculadora.html', faq=FAQ_CALC, title='Calculadora de cobranza por tramo de mora · Total Support',
@@ -114,11 +114,23 @@ def ld(name, ctx):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in ctx['faq']]})
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
+def fechas(pub):
+    """Fecha del último cambio real de cada página (para el sitemap): cambia solo si cambió su contenido, no el menú ni el footer."""
+    f = ROOT / 'lastmod.json'; todo = json.loads(f.read_text()) if f.exists() else {}
+    mio = todo.setdefault(VARIANT or 'agentico', {}); hoy = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date().isoformat()
+    for n in pub:
+        h = (OUT / n).read_text(encoding='utf-8')
+        k = hashlib.sha256((PAGES[n]['title'] + PAGES[n]['desc'] + re.search(r'<main.*</main>', h, re.S).group(0)).encode()).hexdigest()[:16]
+        if mio.get(n, {}).get('h') != k: mio[n] = {'h': k, 'd': hoy}
+    f.write_text(json.dumps(todo, indent=1, ensure_ascii=False))
+    return {n: mio[n]['d'] for n in pub}
+
 def extras():
     """sitemap.xml, robots.txt y llms.txt (resumen del sitio para buscadores con IA)."""
     pub = [n for n in PAGES if n != '404.html']
+    fe = fechas(pub)
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f'  <url><loc>{url(n)}</loc></url>\n' for n in pub) + '</urlset>\n', encoding='utf-8')
+        + ''.join(f'  <url><loc>{url(n)}</loc><lastmod>{fe[n]}</lastmod></url>\n' for n in pub) + '</urlset>\n', encoding='utf-8')
     (OUT / 'robots.txt').write_text('# Buscadores y asistentes de IA: pueden leer todo el sitio\nUser-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n', encoding='utf-8')
     li = lambda n, t: f'- [{t}]({url(n)}): {PAGES[n]["desc"]}'
     L = ['# Total Support', '', '> Gestión de cobranzas en Argentina desde 2001. ' + AGN + ' es su plataforma de cobranza con IA para empresas: se paga un porcentaje de lo cobrado, sin cargo fijo.', '',
