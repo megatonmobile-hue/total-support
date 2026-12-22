@@ -27,7 +27,11 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   cobranza-para-financieras.html          |  propio, calculadora con valores del
   cobranza-para-fideicomisos.html         |  rubro y preguntas frecuentes
   cobranza-para-pymes.html                |
-  cobranza-para-retailers.html           /
+  cobranza-para-retailers.html            |
+  cobranza-para-planes-de-ahorro.html     |  Estas cuatro no están en la home: se
+  cobranza-para-colegios.html             |  llega por los submenús de Soluciones y
+  cobranza-para-consorcios.html           |  Vektor IA, y por el footer
+  cobranza-para-internet-y-cable.html    /
   empezar.html               Portal de empresas (Vektor): alta en 4 pasos e ingreso.
                              Hoy es una DEMOSTRACIÓN navegable (ver punto 7)
   404.html                   Página de error (configurarla en el servidor)

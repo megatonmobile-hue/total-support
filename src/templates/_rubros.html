@@ -1,5 +1,5 @@
 {% import 'macros.html' as m %}
 <ul class="rub{{ ' dk' if rub_dk|default(false) else '' }}">
-  {% for r in RUBROS if r.slug != yo|default('') %}<li><a href="{{ r.slug }}">{{ m.ic(r.ic) }}<span>{{ r.n }}</span></a></li>
+  {% for r in RUBROS if r.slug != yo|default('') and (yo|default('') or r.home|default(true)) %}<li><a href="{{ r.slug }}">{{ m.ic(r.ic) }}<span>{{ r.n }}</span></a></li>
   {% endfor %}{% if yo|default('') != 'calculadora-de-cobranza.html' %}<li><a class="cal" href="calculadora-de-cobranza.html">{{ m.ic('trend') }}<span>Calculadora</span></a></li>{% endif %}
 </ul>

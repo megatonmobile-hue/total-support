@@ -20,6 +20,10 @@
 - [Cobranza para fideicomisos](https://www.totalsupport.com.ar/cobranza-para-fideicomisos.html): Cobranza trazable para carteras cedidas: cada contacto, cada acuerdo y cada pago, en un reporte. Con IA y sin cargo fijo.
 - [Cobranza para pymes](https://www.totalsupport.com.ar/cobranza-para-pymes.html): Facturas y cuotas vencidas, cobradas sin que tengas que llamar vos. Vektor recuerda, responde y acuerda. Si no cobramos, no pagás.
 - [Cobranza para retailers](https://www.totalsupport.com.ar/cobranza-para-retailers.html): Crédito propio que vuelve a la caja: Vektor cobra la cuota y el cliente vuelve a comprar. Pagás solo un porcentaje de lo que cobrás.
+- [Cobranza para planes de ahorro](https://www.totalsupport.com.ar/cobranza-para-planes-de-ahorro.html): Cuotas de planes de ahorro cobradas antes de que el plan se caiga. Vektor avisa, acuerda y cobra a suscriptores y adjudicados.
+- [Cobranza para colegios](https://www.totalsupport.com.ar/cobranza-para-colegios.html): Cuotas y matrículas atrasadas de colegios, institutos y universidades: Vektor recuerda, acuerda y cobra cuidando a la familia. Sin cargo fijo.
+- [Cobranza para consorcios](https://www.totalsupport.com.ar/cobranza-para-consorcios.html): Expensas atrasadas de edificios y barrios cerrados: Vektor recuerda, acuerda y cobra por vos. Para administradores, sin cargo fijo.
+- [Cobranza para internet y cable](https://www.totalsupport.com.ar/cobranza-para-internet-y-cable.html): Abonos impagos de internet, cable y telefonía: Vektor avisa, cobra y evita el corte. Todas las facturas, también las chicas. Sin cargo fijo.
 - [Calculadora de cobranza](https://www.totalsupport.com.ar/calculadora-de-cobranza.html): Simulá cuánto podrías cobrar de tu cartera vencida y cuánto te costaría, según los días de mora. Gratis y sin dejar tus datos.
 - [Crear cuenta](https://www.totalsupport.com.ar/empezar.html): Creá tu cuenta, firmá el contrato online y subí tu base por Excel o API: tu cartera en gestión en 4 pasos, sin cargo fijo.
 
@@ -42,7 +46,7 @@
 Es la plataforma de cobranza con IA de Total Support. Decide a quién contactar, por qué canal y con qué oferta, conversa por email, SMS, WhatsApp y llamadas, y cobra con una app de pago.
 
 ### ¿Para qué empresas sirve?
-Mutuales, cooperativas, tarjetas de crédito regionales, financieras, fideicomisos, pymes y comercios con crédito propio.
+Mutuales, cooperativas, tarjetas de crédito regionales, financieras, fideicomisos, planes de ahorro, colegios, consorcios, proveedores de internet y cable, pymes y comercios con crédito propio.
 
 ### ¿Cuánto cuesta?
 No hay cargo fijo. Pagás un porcentaje de lo que se cobra, según los días de mora: 2,5% de 0 a 10 días, 3,5% de 11 a 30, 6,5% de 31 a 60 y 10% de 61 a 90. Valores más IVA. Si no cobramos, no pagás.

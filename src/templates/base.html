@@ -53,7 +53,7 @@
           <a href="atencion-al-cliente.html">{{ m.ic('users') }}<div><b>Atención al cliente</b><span>Ventas y postventa</span></div></a>
           <a class="dd-all" href="servicios.html">Ver todas las soluciones {{ m.ic('arrow-right') }}</a>
           </div>
-          <div class="dd-c dd-r">
+          <div class="dd-c dd-r two">
             <p class="dd-t">Por tipo de empresa</p>
             {% for r in RUBROS %}<a href="{{ r.slug }}"{% if active == r.slug %} aria-current="page"{% endif %}>{{ m.ic(r.ic) }}<div><b>{{ r.n }}</b></div></a>
             {% endfor %}

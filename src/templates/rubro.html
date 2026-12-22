@@ -11,7 +11,8 @@
       <h1 class="hd">{{ r.h1 }}</h1>
       <p class="lead">{{ r.lead }}</p>
       <div class="hero-cta">
-        <a class="btn btn-lg" data-portal-alta href="empezar.html">Crear mi cuenta {{ m.ic('arrow-right') }}</a>
+        {% if r.demo|default(false) %}<a class="btn btn-lg" data-agentico data-hash="#demo" href="cobranza-con-ia.html#demo">Agendar demo {{ m.ic('arrow-right') }}</a>{% else %}<a class="btn btn-lg" data-portal-alta href="empezar.html">Crear mi cuenta {{ m.ic('arrow-right') }}</a>{% endif %}
+
         <a class="btn btn-ghost btn-lg" href="#calculadora">Simular mi cartera</a>
       </div>
       <p class="rb-ok"><span>{{ m.ic('check') }}Sin cargo fijo</span><span>{{ m.ic('check') }}Si no cobramos, no pagás</span><a href="#se-paga-solo">{{ m.ic('trend') }}Se paga solo</a></p>
