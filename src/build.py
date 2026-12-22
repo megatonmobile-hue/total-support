@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Compila las plantillas Jinja a HTML estático en ../site/ (sin dependencias en runtime)."""
+import math
 import sys, pathlib
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from icons import sprite
-from rubros import RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
+from rubros import IVA, equilibrio, RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
 import json, re, urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
@@ -77,6 +78,9 @@ def plata(n):
         m = n / 1e6
         return '$ ' + (miles(m) if m >= 1000 else f'{m:.1f}'.replace('.', ',')) + ' M'
     return '$ ' + miles(n)
+def extra(casos, p):
+    n = math.ceil(casos * p / 100 * IVA - 1e-9)
+    return miles(n) + (' pago' if n == 1 else ' pagos')
 def pct(n): return (f'{n:.1f}'.rstrip('0').rstrip('.')).replace('.', ',') + '%'
 
 # ---------- direcciones y datos estructurados (schema.org) ----------
@@ -129,7 +133,7 @@ def extras():
 def main():
     env = Environment(loader=FileSystemLoader(ROOT / 'templates'), undefined=StrictUndefined, autoescape=False,
                       trim_blocks=False, lstrip_blocks=False)
-    env.filters.update(miles=miles, plata=plata, pct=pct)
+    env.filters.update(equilibrio=equilibrio, extra=extra, miles=miles, plata=plata, pct=pct)
     env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES, SITE=SITE, WA_EMP=WA_EMP, WA_PER=WA_PER,
                        RUBROS=RUBROS, TRAMOS=TRAMOS, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
     for name, ctx in PAGES.items():

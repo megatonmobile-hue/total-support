@@ -139,6 +139,10 @@ PENDIENTES DE CONTENIDO (no los resuelve IT)
 - Calculadora: "De cada 100 casos, pagan" arranca con valores de EJEMPLO por
   tramo (88 / 65 / 40 / 22), no con resultados medidos. Cada visitante los puede
   cambiar. Reemplazarlos por datos propios cuando los haya (TRAMOS en rubros.py).
+- "Vektor se paga solo" (páginas por tipo de empresa): el "ya se pagó con $ 105"
+  es una cuenta (comisión del tramo + IVA), no un resultado medido. La frase
+  "cubre con creces la comisión" hay que respaldarla con un caso real antes
+  de publicar.
 - "Pagar mi deuda" (autogestion.html): validar con Operaciones el aviso de
   seguridad (qué pide y qué nunca pide Total Support) y las preguntas frecuentes.
 - Páginas por tipo de empresa: validar con el área comercial los textos y las

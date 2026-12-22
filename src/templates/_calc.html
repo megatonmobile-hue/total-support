@@ -21,8 +21,9 @@
         <div><dt>Te queda</dt><dd data-o="neto">{{ (cob - cob * t0.pct / 100)|plata }}</dd></div>
         <div><dt>Vektor <span data-o="pct">{{ t0.pct|pct }}</span></dt><dd data-o="costo">{{ (cob * t0.pct / 100)|plata }}</dd></div>
       </dl>
+      <p class="calc-eq">{{ m.ic('check') }}<span>Con <b data-o="extra">{{ (c.casos * t0.tasa / 100)|extra(t0.pct) }}</b> más que hoy, ya se pagó.</span></p>
       <a class="btn btn-lg" data-portal-alta data-o="cta" href="empezar.html?tramo={{ t0.id }}#alta"><span>Empezar con <span data-o="nom">{{ t0.n }}</span></span> {{ m.ic('arrow-right') }}</a>
-      <p>Simulación con tus datos, no una promesa de resultado. Más IVA. No incluye el agregador de pagos, que es opcional.</p>
+      <p>Simulación con tus datos, no una promesa de resultado. Al costo se le suma IVA; la cantidad de pagos de más ya lo incluye. No incluye el agregador de pagos, que es opcional.</p>
     </div>
   </div>
 </div>

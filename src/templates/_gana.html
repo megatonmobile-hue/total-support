@@ -1,0 +1,31 @@
+{#- "Vektor se paga solo": gancho por rubro + punto de equilibrio del tramo.
+    El equilibrio es aritmética, no un resultado medido: la comisión se cobra sobre todo lo cobrado,
+    así que con comisión p + IVA hay que cobrar 100 / (1 - p x 1,21) para quedar igual que cobrando 100. -#}
+{%- set t0 = (TRAMOS|selectattr('id','equalto',r.calc.tramo)|list)[0] -%}
+{%- set eq = t0.pct|equilibrio -%}
+<section class="sec gan" id="se-paga-solo">
+  <div class="wrap">
+    <div class="gan-g">
+      <div class="gan-t" data-rv>
+        <span class="tag">Más cobranza, más caja</span>
+        <h2 class="h2">{{ r.gana.h }} <span class="gan-s">{{ AGN }} se paga solo.</span></h2>
+        <p>{{ r.gana.s }}</p>
+        <div class="hero-cta">
+          <a class="btn btn-lg gan-b" data-portal-alta href="empezar.html?tramo={{ t0.id }}#alta">Quiero cobrar más {{ m.ic('arrow-right') }}</a>
+          <a class="gan-l" href="#calculadora">Hacer la cuenta con mi cartera</a>
+        </div>
+      </div>
+      <div class="gan-c" data-rv>
+        <div class="gan-r"><span>Hoy cobrás</span><b>$ 100</b><i class="b0" aria-hidden="true"></i></div>
+        <div class="gan-r eq"><span>Con {{ AGN }}, ya se pagó con</span><b>$ {{ eq }}</b><i class="b1" aria-hidden="true" style="--w:{{ eq - 100 }}"><u></u><s></s></i></div>
+        <div class="gan-r mas"><span>De ahí en más</span><b>ganás vos</b><i class="b2" aria-hidden="true"><u></u><s></s></i></div>
+        <small>De {{ t0.d }} de mora: comisión de {{ t0.pct|pct }} + IVA sobre lo cobrado.</small>
+      </div>
+    </div>
+    <ul class="gan-f">
+      <li data-rv>{{ m.ic('trend') }}<b>Más cobranza</b><span>Cada caso, por el canal y en el momento justo.</span></li>
+      <li data-rv style="--d:.06s">{{ m.ic('refresh') }}<b>Cartera más normalizada</b><span>{{ r.gana.c }}</span></li>
+      <li data-rv style="--d:.12s">{{ m.ic('eye') }}<b>Dashboard en tiempo real</b><span>Mirá entrar cada pago y cómo baja la mora.</span></li>
+    </ul>
+  </div>
+</section>

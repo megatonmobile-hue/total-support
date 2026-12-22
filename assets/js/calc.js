@@ -27,6 +27,8 @@
       var t = tramo(), p = parseFloat(t.getAttribute('data-pct'));
       var cob = v.casos * v.saldo * v.tasa / 100, cos = cob * p / 100;
       out('cobrado', plata(cob)); out('costo', plata(cos)); out('neto', plata(cob - cos)); out('pct', pct(p)); out('nom', t.getAttribute('data-n'));
+      var ex = Math.ceil(v.casos * v.tasa / 100 * p / 100 * 1.21 - 1e-9);   // pagos de más que cubren comisión + IVA
+      out('extra', miles(ex) + (ex === 1 ? ' pago' : ' pagos'));
       q('[data-o="barra"]').style.width = (100 - p) + '%';
       var a = q('[data-o="cta"]'); a.setAttribute('href', a.getAttribute('href').replace(/tramo=[a-z]+/, 'tramo=' + t.value));
       ranges();
