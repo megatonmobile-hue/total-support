@@ -1,7 +1,7 @@
 {% macro ic(name, cls='') -%}<svg class="ico {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>{%- endmacro %}
 
 {# CTA grande hacia la landing de Agentico #}
-{% macro cta_ai(titulo, small=false) %}
+{% macro cta_ai(titulo, datos, small=false) %}
 <section class="sec{{ ' sec-mist' if not small else '' }}" {% if small %}style="padding:72px 0"{% endif %}>
   <div class="wrap">
     <div class="cta-ai{{ ' small' if small else '' }}" data-rv>
@@ -9,8 +9,8 @@
         <span class="tag" style="color:var(--primary)">Cobranza con IA</span>
         <h2 class="h2" style="margin-top:12px">{{ titulo }}</h2>
         <div class="m">
-          <div><b>5,4×</b><span>pagos por mensaje</span></div>
-          <div><b>10×</b><span>saldo regularizado</span></div>
+          {% for n, t in datos %}<div><b>{{ n|safe }}</b><span>{{ t }}</span></div>
+          {% endfor %}
         </div>
       </div>
       <div class="acts">
