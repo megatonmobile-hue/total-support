@@ -1,0 +1,218 @@
+{
+"a1": {
+"t": 1.1,
+"d": 2.645,
+"x": "Cada mes, una parte de la cartera deja de pagar."
+},
+"a2": {
+"t": 4.137,
+"d": 4.606,
+"x": "Y cobrarla a mano tiene un techo: una persona, un teléfono, una llamada por vez."
+},
+"b1": {
+"t": 9.527,
+"d": 1.301,
+"x": "Primero, falta cantidad."
+},
+"b2": {
+"t": 11.163,
+"d": 5.056,
+"x": "Diez mil clientes en mora y diez operadores: mil casos para cada uno. No hay día que alcance."
+},
+"b3": {
+"t": 16.555,
+"d": 3.186,
+"x": "Y mientras se persigue la deuda vieja, la nueva envejece."
+},
+"c1": {
+"t": 20.413,
+"d": 1.281,
+"x": "Y también falta calidad."
+},
+"c2": {
+"t": 22.03,
+"d": 3.469,
+"x": "A todos se les dice lo mismo, a la misma hora y por el mismo canal."
+},
+"c3": {
+"t": 25.778,
+"d": 2.524,
+"x": "Lo que se habló por teléfono, nadie lo sabe en WhatsApp."
+},
+"c4": {
+"t": 28.582,
+"d": 4.283,
+"x": "¿Y el envío masivo? Manda miles de mensajes, cobra poco y pone en riesgo la línea."
+},
+"d1": {
+"t": 33.648,
+"d": 3.393,
+"x": "Cobrar más y cobrar mejor parecían dos caminos distintos."
+},
+"d2": {
+"t": 37.546,
+"d": 1.271,
+"x": "Hasta que llegó Vektor."
+},
+"d3": {
+"t": 40.273,
+"d": 4.542,
+"x": "Vektor es inteligencia artificial que administra la cartera completa, caso por caso."
+},
+"d4": {
+"t": 45.095,
+"d": 6.782,
+"x": "No repite un guion: analiza, decide y actúa. Y no elige a quién dejar para mañana, porque trabaja con todos a la vez."
+},
+"e1": {
+"t": 52.661,
+"d": 1.083,
+"x": "Primero, analiza."
+},
+"e2": {
+"t": 54.023,
+"d": 4.471,
+"x": "Cruza la deuda, la situación en el Banco Central y el comportamiento de cada persona."
+},
+"e3": {
+"t": 58.775,
+"d": 4.354,
+"x": "Así distingue a quien puede pagar hoy, a quien necesita cuotas y a quien conviene esperar."
+},
+"f1": {
+"t": 63.801,
+"d": 1.368,
+"x": "Después, elige el canal."
+},
+"f2": {
+"t": 65.449,
+"d": 4.392,
+"x": "Prueba por email, por SMS o por WhatsApp, y se queda donde la persona responde."
+},
+"g1": {
+"t": 70.513,
+"d": 1.428,
+"x": "Y espera el momento justo."
+},
+"g2": {
+"t": 72.22,
+"d": 2.881,
+"x": "Si el cliente está mirando su propuesta, no lo molesta."
+},
+"g3": {
+"t": 75.325,
+"d": 1.928,
+"x": "Si duda, le acerca una opción mejor."
+},
+"g4": {
+"t": 77.478,
+"d": 2.499,
+"x": "Y si se enfría, lo vuelve a buscar, hasta que paga."
+},
+"h1": {
+"t": 80.76,
+"d": 2.266,
+"x": "Sofi conversa por WhatsApp, a toda hora."
+},
+"h2": {
+"t": 83.306,
+"d": 2.118,
+"x": "Tomás llama, escucha y negocia."
+},
+"h3": {
+"t": 85.704,
+"d": 4.216,
+"x": "Y los casos sensibles pasan a un especialista, con toda la historia a la vista."
+},
+"i1": {
+"t": 90.592,
+"d": 3.906,
+"x": "El cliente entra a su aplicación, elige cómo pagar y paga en el momento."
+},
+"i2": {
+"t": 94.833,
+"d": 8.929,
+"x": "Si arma un plan, Vektor lo acompaña cuota por cuota: le recuerda antes de cada vencimiento, le confirma cada pago y, si se atrasa, insiste."
+},
+"i3": {
+"t": 104.098,
+"d": 4.52,
+"x": "Y cada noche aprende qué funcionó con cada perfil, para arrancar mejor al día siguiente."
+},
+"j1": {
+"t": 109.514,
+"d": 1.069,
+"x": "Ahora, los números."
+},
+"j2": {
+"t": 111.031,
+"d": 6.608,
+"x": "En cantidad: cinco coma cuatro veces más pagos por mensaje. Misma cartera, mismo período, mismo canal."
+},
+"j3": {
+"t": 118.087,
+"d": 4.863,
+"x": "En calidad: diez veces más saldo regularizado, y una línea de WhatsApp sana."
+},
+"j4": {
+"t": 123.397,
+"d": 5.959,
+"x": "Y en costos: ochenta por ciento menos de call center, desde el primer día de atraso hasta los sesenta."
+},
+"j5": {
+"t": 129.637,
+"d": 2.446,
+"x": "El equipo queda libre para los tramos más complejos."
+},
+"k1": {
+"t": 132.867,
+"d": 5.341,
+"x": "Todo se ve en un solo panel, en tiempo real: a quién se contactó, quién acordó y cuánto se cobró."
+},
+"k2": {
+"t": 138.88,
+"d": 4.619,
+"x": "Y empezar es simple: crear la cuenta, firmar online y subir la cartera en un Excel."
+},
+"l1": {
+"t": 144.171,
+"d": 4.951,
+"x": "Sin cargo fijo. Se paga un porcentaje de lo que se cobra, desde dos coma cinco por ciento."
+},
+"l2": {
+"t": 149.514,
+"d": 1.759,
+"x": "Si no se cobra, no se paga."
+},
+"l3": {
+"t": 151.665,
+"d": 3.095,
+"x": "Y con unos pocos pagos más que hoy, Vektor ya se pagó solo."
+},
+"m1": {
+"t": 155.655,
+"d": 6.172,
+"x": "Sirve para mutuales, cooperativas, financieras, tarjetas regionales, colegios, consorcios y comercios."
+},
+"m2": {
+"t": 162.22,
+"d": 6.968,
+"x": "Con el respaldo de Total Support: más de veinticuatro años en cobranzas y un sistema de gestión de calidad certificado."
+},
+"n1": {
+"t": 170.084,
+"d": 2.076,
+"x": "Más cobranza. Mejor cobranza."
+},
+"n2": {
+"t": 172.608,
+"d": 1.487,
+"x": "Vektor, de Total Support."
+},
+"n3": {
+"t": 174.488,
+"d": 3.232,
+"x": "La inteligencia artificial que administra toda la cartera."
+},
+"_fin": 180.632
+}
