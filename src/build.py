@@ -110,6 +110,10 @@ def ld(name, ctx):
             sv['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Planes por días de mora', 'itemListElement': [
                 {'@type': 'Offer', 'name': t['n'], 'description': f"{t['d']} de mora: {pct(t['pct'])} de lo cobrado, más IVA. Sin cargo fijo."} for t in TRAMOS]}
         g.append(sv)
+    if name == 'cobranza-con-ia.html' and VARIANT == 'vektor':
+        g.append({'@type': 'VideoObject', '@id': u + '#video', 'name': 'Vektor: más cobranza, mejor cobranza', 'inLanguage': 'es-AR', 'uploadDate': '2026-12-28T10:00:00-03:00', 'duration': 'PT3M1S',
+                  'description': 'Cómo Vektor, la IA de Total Support, mejora la cantidad y la calidad de la cobranza: analiza cada caso, elige el canal y el momento, y acompaña cuota por cuota.',
+                  'thumbnailUrl': SITE + 'assets/img/ia/vektor-video-portada.jpg', 'contentUrl': SITE + 'assets/video/vektor-cobranza.mp4', 'publisher': {'@id': org}})
     if ctx.get('faq'):
         g.append({'@type': 'FAQPage', '@id': u + '#preguntas', 'inLanguage': 'es-AR', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in ctx['faq']]})

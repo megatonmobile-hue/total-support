@@ -506,6 +506,18 @@
     if (g) { g.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); }
   }
 
-  function init() { wave(); orb(); race(); monitor(); agents(); experience(); pricing(); }
+  /* ---------- video de Vektor: se descarga recién al tocar "Ver el video" ---------- */
+  function video() {
+    var f = $('#ia-vid'); if (!f) return;
+    var v = $('video', f), b = $('button', f);
+    v.controls = false; b.hidden = false;
+    b.addEventListener('click', function () {
+      b.hidden = true; v.controls = true; v.focus();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener('ended', function () { v.controls = false; v.load(); b.hidden = false; });
+  }
+
+  function init() { video(); wave(); orb(); race(); monitor(); agents(); experience(); pricing(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();

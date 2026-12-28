@@ -50,6 +50,10 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
                              no envía ni guarda los datos que carga la persona
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
   assets/img/ y assets/video/
+  assets/video/vektor-cobranza*  Video de la landing de Vektor: 1080p, 720p (celular) y
+                             subtítulos (.vtt). Se descarga recién al tocar "Ver el video".
+                             El servidor tiene que servir .vtt como text/vtt y aceptar
+                             pedidos por rango (Range), para poder adelantar el video
 
 Todas las rutas son relativas: funciona en la raíz del dominio o en una
 subcarpeta. No carga nada de terceros (sin CDN, sin tipografías externas).
