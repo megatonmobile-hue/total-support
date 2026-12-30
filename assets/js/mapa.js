@@ -2,7 +2,6 @@
    Motor: MapLibre GL JS, incluido en assets/lib/maplibre (código abierto, BSD-3).
    Calles y localidades: OpenFreeMap (código abierto, MIT) con datos de OpenStreetMap. Sin clave ni costo.
    Si ese servicio no responde, el mapa sigue andando con la base propia de provincias.
-   Relieve: mapa-relieve.js (Natural Earth / shadedrelief.com, dominio público).
    Los puntos y las provincias salen de mapa-datos.js. Todo se descarga recién cuando el mapa está por verse. */
 (function () {
   'use strict';
@@ -10,7 +9,7 @@
   if (!cajas.length) return;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CALLES = 'https://tiles.openfreemap.org/planet';
-  var C = { agua: '#C9E7EE', vecino: '#E3EAEC', tierra: '#EEF4F1', borde: '#A9BEC6', tinta: '#0E1A22', gris: '#5E6E7A', pin: '#2CC7D8' };
+  var C = { agua: '#CFEAEF', vecino: '#EAF0F2', tierra: '#FBFDFD', borde: '#BFD0D8', tinta: '#0E1A22', gris: '#5E6E7A', pin: '#2CC7D8' };
   var FUENTE = ['TS Mapa Bold', 'Plus Jakarta Sans'];
   var ES = {
     'AttributionControl.ToggleAttribution': 'Ver créditos del mapa', 'Map.Title': 'Mapa de tribunales', 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Popup.Close': 'Cerrar',
@@ -18,7 +17,6 @@
   };
 
   function script(src) { return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; d.head.appendChild(s); }); }
-  function imagen(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
   var lib;
   function cargar() {
     if (lib) return lib;
@@ -63,7 +61,6 @@
       { id: 'vecinos', type: 'fill', source: 'vec', paint: { 'fill-color': C.vecino } },
       { id: 'vecinos-b', type: 'line', source: 'vec', paint: { 'line-color': '#D5E0E5', 'line-width': 1 } },
       { id: 'argentina', type: 'fill', source: 'prov', paint: { 'fill-color': C.tierra } },
-      { id: 'velo', type: 'fill', source: 'vec', paint: { 'fill-color': C.vecino, 'fill-opacity': .5 } },
       { id: 'provincias', type: 'line', source: 'prov', layout: { 'line-join': 'round' }, paint: { 'line-color': ['interpolate', ['linear'], ['zoom'], 5, C.borde, 6.5, '#A3B7C1'], 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.8] } },
       { id: 'nombres', type: 'symbol', source: 'pts', minzoom: 5.6, layout: {
         'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': 1.3, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
@@ -73,17 +70,6 @@
         'icon-offset': [0, 8], 'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .5 * K, 4, .8 * K, 4.6, K, 5.2, 1.2 * K, 7, 1.36 * K, 9, 1.5 * K] } },
       { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-offset': [0, 8], 'icon-allow-overlap': true, 'icon-size': 1.7 } }
     ] };
-  }
-
-  /* ---------- relieve atenuado ---------- */
-  function sombra(map) { /* llega después del mapa, sin demorarlo */
-    script('assets/js/mapa-relieve.js').then(function () { return imagen(window.TS_RELIEVE); }).then(function (i) { if (i) ponerRelieve(map, i); }).catch(function () {});
-  }
-  function ponerRelieve(map, relieve) {
-    var c = d.createElement('canvas'); c.width = relieve.naturalWidth; c.height = relieve.naturalHeight; c.getContext('2d').drawImage(relieve, 0, 0);
-    try { c.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { return; }
-    map.addSource('relieve', { type: 'canvas', canvas: c, animate: false, coordinates: [[-79, -12], [-33, -12], [-33, -56.5], [-79, -56.5]] });
-    map.addLayer({ id: 'relieve', type: 'raster', source: 'relieve', maxzoom: 10, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 5.8, .82, 7.5, .4, 9.5, 0], 'raster-fade-duration': 0 } }, 'velo');
   }
 
   /* ---------- calles y localidades (OpenFreeMap) ---------- */
@@ -96,15 +82,15 @@
     var txt = function (id, f, min, tam, color) { return { id: id, type: 'symbol', 'source-layer': 'place', minzoom: min, filter: ['all', f, ['!', ['in', nom, ['literal', propios]]]],
       layout: { 'text-field': nom, 'text-font': FUENTE, 'text-size': tam, 'text-max-width': 8, 'text-padding': 6 }, paint: { 'text-color': color, 'text-halo-color': '#fff', 'text-halo-width': 1.4 } }; };
     [
-      { id: 'c-verde', type: 'fill', 'source-layer': 'landcover', minzoom: 7, filter: cl('wood', 'grass'), paint: { 'fill-color': '#CFE6D8', 'fill-opacity': .55 } },
-      { id: 'c-parque', type: 'fill', 'source-layer': 'park', minzoom: 9, paint: { 'fill-color': '#C8E6D4', 'fill-opacity': .6 } },
-      { id: 'c-urbano', type: 'fill', 'source-layer': 'landuse', minzoom: 8, filter: cl('residential', 'suburb', 'neighbourhood', 'commercial', 'industrial'), paint: { 'fill-color': '#E2E9EB', 'fill-opacity': .9 } },
+      { id: 'c-verde', type: 'fill', 'source-layer': 'landcover', minzoom: 7, filter: cl('wood', 'grass'), paint: { 'fill-color': '#DDF0E6', 'fill-opacity': .55 } },
+      { id: 'c-parque', type: 'fill', 'source-layer': 'park', minzoom: 9, paint: { 'fill-color': '#D6EEDF', 'fill-opacity': .5 } },
+      { id: 'c-urbano', type: 'fill', 'source-layer': 'landuse', minzoom: 8, filter: cl('residential', 'suburb', 'neighbourhood', 'commercial', 'industrial'), paint: { 'fill-color': '#EEF3F5', 'fill-opacity': .9 } },
       { id: 'c-agua', type: 'fill', 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': C.agua } },
       { id: 'c-rios', type: 'line', 'source-layer': 'waterway', minzoom: 7, paint: { 'line-color': '#B5DDE5', 'line-width': z(7, .6, 14, 2.4) } },
-      { id: 'c-edif', type: 'fill', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#D5DEE2' } },
+      { id: 'c-edif', type: 'fill', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#E1E9EC' } },
       via('v-menor-b', cl('minor', 'service', 'track'), 13, '#D3DEE3', z(13, 1.2, 17, 13)), via('v-menor', cl('minor', 'service', 'track'), 13, '#FFFFFF', z(13, .6, 17, 10.5)),
       via('v-media-b', cl('secondary', 'tertiary'), 8.5, '#C6D4DB', z(9, 1, 13, 5, 17, 18)), via('v-media', cl('secondary', 'tertiary'), 11, '#FFFFFF', z(11, .8, 13, 3.4, 17, 15)),
-      via('v-ppal-b', cl('primary', 'trunk', 'motorway'), 5.5, z(6, '#C9D9DD', 8, '#B7CCD3', 10, '#A2BCC6'), z(5, .8, 9, 2.4, 13, 7, 17, 22)), via('v-ppal', cl('primary', 'trunk', 'motorway'), 9, '#E4F4F6', z(9, 1, 13, 4.8, 17, 18)),
+      via('v-ppal-b', cl('primary', 'trunk', 'motorway'), 5.5, z(6, '#DCE7EB', 8, '#C3D5DC', 10, '#A9C2CC'), z(5, .8, 9, 2.4, 13, 7, 17, 22)), via('v-ppal', cl('primary', 'trunk', 'motorway'), 9, '#E4F4F6', z(9, 1, 13, 4.8, 17, 18)),
       { id: 'c-limite', type: 'line', 'source-layer': 'boundary', minzoom: 8, filter: ['all', ['<=', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#9FB4BE', 'line-width': 1.4, 'line-dasharray': [3, 2] } }
     ].forEach(function (l) { l.source = 'ofm'; map.addLayer(l, 'provincias'); });
     [
@@ -117,7 +103,7 @@
     map.on('sourcedata', function (e) {
       if (listo || e.sourceId !== 'ofm' || !e.tile || e.tile.state !== 'loaded') return; listo = true;
       map.setMaxZoom(17.5);
-      map.setPaintProperty('fondo', 'background-color', '#EBF2F0'); map.setPaintProperty('velo', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 6, .5, 8, 0]);
+      map.setPaintProperty('fondo', 'background-color', '#F7FAFB');
       map.setPaintProperty('vecinos', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 6, 1, 8, 0]); map.setPaintProperty('vecinos-b', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 6, 1, 7.5, 0]);
       map.setPaintProperty('argentina', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 6, 1, 8, 0]); map.setPaintProperty('provincias', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 7, 1, 8.5, 0]);
     });
@@ -128,7 +114,7 @@
     var ML = window.maplibregl, P = puntos(), todos = limites(P.features), pop;
     var panel = caja.hasAttribute('data-panel') && caja.parentNode.querySelector('.cov-p');
     var margen = function () { var w = caja.clientWidth;
-      if (panel) return w > 900 ? { top: 56, bottom: 30, left: panel.getBoundingClientRect().right - caja.getBoundingClientRect().left + 44, right: 84 } : { top: 62, bottom: 62, left: 18, right: 62 };
+      if (panel) return w > 900 ? { top: 74, bottom: 44, left: panel.getBoundingClientRect().right - caja.getBoundingClientRect().left + 44, right: 84 } : { top: 62, bottom: 62, left: 18, right: 62 };
       return { top: w < 480 ? 40 : 56, bottom: w < 480 ? 22 : 30, left: w < 480 ? 18 : 34, right: w < 480 ? 74 : 60 }; };
     /* vista de entrada: data-ini (escritorio) y data-ini-m (celular); sin eso, el país entero */
     var entrada = function () { var v = caja.getAttribute(caja.clientWidth > 900 ? 'data-ini' : 'data-ini-m'); if (!v) return todos; v = v.split(',').map(Number); return [[v[0], v[1]], [v[2], v[3]]]; };
@@ -172,7 +158,7 @@
       l.sort(function (a, b) { return q(a) - q(b); }); abrir(P.features[l[0].properties.i]);
     });
     ['pins', 'nombres'].forEach(function (l) { map.on('mouseenter', l, function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, function () { map.getCanvas().style.cursor = ''; }); });
-    map.once('load', function () { sombra(map); caja.classList.add('listo'); calles(map, P); });
+    map.once('load', function () { caja.classList.add('listo'); calles(map, P); });
     return { zona: zona, map: map };
   }
 

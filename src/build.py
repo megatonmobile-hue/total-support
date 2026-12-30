@@ -7,7 +7,7 @@ import unicodedata
 from tribunales import PUNTOS, PROXIMAMENTE, ZONAS
 from icons import sprite
 from rubros import IVA, equilibrio, RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
-import base64, json, re, urllib.parse, hashlib, datetime
+import json, re, urllib.parse, hashlib, datetime
 
 ROOT = pathlib.Path(__file__).parent
 import os
@@ -162,8 +162,6 @@ def mapa_datos():
     d = {'provs': provs, 'puntos': pts, 'geo': json.loads((ROOT / 'geo-argentina.json').read_text(encoding='utf-8'))}
     (OUT / 'assets/js').mkdir(parents=True, exist_ok=True)
     (OUT / 'assets/js/mapa-datos.js').write_text('/* Generado por build.py desde tribunales.py: no editar a mano. */\nwindow.TS_MAPA=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
-    # relieve incrustado como texto: así se ve también abriendo el sitio como archivo o dentro de una vista aislada
-    (OUT / 'assets/js/mapa-relieve.js').write_text('/* Relieve suave del mapa: Natural Earth / shadedrelief.com, dominio público (ver src/relieve). */\nwindow.TS_RELIEVE="data:image/webp;base64,' + base64.b64encode((ROOT / 'relieve/mapa-relieve.webp').read_bytes()).decode() + '";\n', encoding='utf-8')
 
 def main():
     env = Environment(loader=FileSystemLoader(ROOT / 'templates'), undefined=StrictUndefined, autoescape=False,
