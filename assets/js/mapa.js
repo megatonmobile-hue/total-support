@@ -19,11 +19,11 @@
 
   function script(src) { return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; d.head.appendChild(s); }); }
   function imagen(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
-  var lib, relieve;
+  var lib;
   function cargar() {
     if (lib) return lib;
     var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/lib/maplibre/maplibre-gl.css'; d.head.insertBefore(l, d.head.firstChild);
-    lib = Promise.all([script('assets/lib/maplibre/maplibre-gl.js'), script('assets/js/mapa-datos.js'), script('assets/js/mapa-relieve.js').then(function () { return imagen(window.TS_RELIEVE); }).then(function (i) { relieve = i; }).catch(function () {}), d.fonts ? d.fonts.load('700 24px "TS Mapa Bold"').catch(function () {}) : 0]);
+    lib = Promise.all([script('assets/lib/maplibre/maplibre-gl.js'), script('assets/js/mapa-datos.js'), d.fonts ? d.fonts.load('700 24px "TS Mapa Bold"').catch(function () {}) : 0]);
     return lib;
   }
 
@@ -76,12 +76,14 @@
   }
 
   /* ---------- relieve atenuado ---------- */
-  function sombra(map) {
-    if (!relieve) return;
+  function sombra(map) { /* llega después del mapa, sin demorarlo */
+    script('assets/js/mapa-relieve.js').then(function () { return imagen(window.TS_RELIEVE); }).then(function (i) { if (i) ponerRelieve(map, i); }).catch(function () {});
+  }
+  function ponerRelieve(map, relieve) {
     var c = d.createElement('canvas'); c.width = relieve.naturalWidth; c.height = relieve.naturalHeight; c.getContext('2d').drawImage(relieve, 0, 0);
     try { c.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { return; }
     map.addSource('relieve', { type: 'canvas', canvas: c, animate: false, coordinates: [[-79, -12], [-33, -12], [-33, -56.5], [-79, -56.5]] });
-    map.addLayer({ id: 'relieve', type: 'raster', source: 'relieve', maxzoom: 10, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, .82, 9.5, 0], 'raster-fade-duration': 0 } }, 'velo');
+    map.addLayer({ id: 'relieve', type: 'raster', source: 'relieve', maxzoom: 10, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 5.8, .82, 7.5, .4, 9.5, 0], 'raster-fade-duration': 0 } }, 'velo');
   }
 
   /* ---------- calles y localidades (OpenFreeMap) ---------- */
