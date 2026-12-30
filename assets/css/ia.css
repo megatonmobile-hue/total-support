@@ -379,8 +379,9 @@
    6 · Experiencia (celular + la IA mirando)
    ========================================================== */
 .ia-exp{background:radial-gradient(ellipse 55% 50% at 72% 50%,rgba(44,199,216,.16) 0%,rgba(44,199,216,0) 70%),var(--ia-bg)}
-.ia-exp-g{display:grid;grid-template-columns:minmax(0,600px) 272px;justify-content:space-between;column-gap:48px;align-items:center;min-height:calc(100vh - 140px);padding-block:72px}
-.ia-perfs{display:flex;flex-direction:column;gap:12px;margin-top:36px;max-width:520px}
+/* el celular va centrado en el espacio que queda, no pegado al borde: así no se aleja en monitores anchos */
+.ia-exp-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(272px,1fr);column-gap:48px;align-items:center;min-height:calc(100vh - 140px);padding-block:72px}
+.ia-perfs{display:flex;flex-direction:column;gap:12px;margin-top:36px;max-width:600px}
 .ia-perf{text-align:left;width:100%;border-radius:18px;padding:18px 20px;cursor:pointer;font-family:inherit;color:rgba(255,255,255,.72);background:rgba(6,22,28,.26);border:1px solid rgba(255,255,255,.12);transition:background .3s,color .3s,box-shadow .3s,border-color .3s}
 .ia-perf:hover{border-color:rgba(44,199,216,.5)}
 .ia-perf[aria-pressed="true"]{color:#fff;background:rgba(6,22,28,.72);border-color:#2CC7D8;box-shadow:0 0 0 1px rgba(44,199,216,.3),0 0 34px rgba(44,199,216,.25)}
@@ -390,7 +391,7 @@
 .ia-perf small{display:block;font-size:14px;margin-top:4px;opacity:.8}
 .ia-perf .bar{display:none;height:3px;border-radius:2px;margin-top:14px;background:linear-gradient(90deg,#2CC7D8,#2CD8A3);transition:width .5s linear;width:0}
 .ia-perf[aria-pressed="true"] .bar{display:block}
-.ia-expr{display:flex;flex-direction:column;align-items:center;width:262px}
+.ia-expr{justify-self:center;display:flex;flex-direction:column;align-items:center;width:262px}
 .ia-aiw{position:relative;width:262px;padding:10px 12px;border-radius:16px;background:rgba(6,20,26,.82);border:1px solid rgba(44,199,216,.5);box-shadow:0 0 40px rgba(44,199,216,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
 .ia-aiw .h{display:flex;align-items:center;gap:12px}
 .ia-aiw .h .ia-orbmini{width:28px;height:28px}

@@ -176,3 +176,9 @@
   .calc-out p{font-size:12px;line-height:1.4}
   .gan-t{gap:14px}.gan-t .h2{font-size:clamp(32px,3.5vw,48px)}.gan-c{gap:16px;padding:24px 28px}.gan-f{margin-top:30px;padding-top:22px}
 }
+/* monitores grandes: la conversación más grande y centrada en su mitad, sin alejarse del texto */
+@media (min-width:1800px){
+  .rb-hero:not(.solo) .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rb-chat{justify-self:center;max-width:500px;padding:26px}
+  .rb-chat p,.rb-chat .ok{font-size:17px}
+}

@@ -101,3 +101,4 @@
   .g-t td[data-l="Qué dice"]::before{content:none}
   .g-m>div{grid-template-columns:minmax(0,1fr);gap:8px}
 }
+@media (min-width:1800px){.p-hero.tc-h .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tc-n{justify-self:center;max-width:540px}}
