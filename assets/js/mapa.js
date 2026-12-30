@@ -114,7 +114,7 @@
     var ML = window.maplibregl, P = puntos(), todos = limites(P.features), pop;
     var panel = caja.hasAttribute('data-panel') && caja.parentNode.querySelector('.cov-p');
     var margen = function () { var w = caja.clientWidth;
-      if (panel) return w > 900 ? { top: 74, bottom: 44, left: panel.getBoundingClientRect().right - caja.getBoundingClientRect().left + 44, right: 84 } : { top: 62, bottom: 62, left: 18, right: 62 };
+      if (panel) return w > 900 ? { top: 56, bottom: 30, left: panel.getBoundingClientRect().right - caja.getBoundingClientRect().left + 44, right: 84 } : { top: 50, bottom: 52, left: 18, right: 62 };
       return { top: w < 480 ? 40 : 56, bottom: w < 480 ? 22 : 30, left: w < 480 ? 18 : 34, right: w < 480 ? 74 : 60 }; };
     /* vista de entrada: data-ini (escritorio) y data-ini-m (celular); sin eso, el país entero */
     var entrada = function () { var v = caja.getAttribute(caja.clientWidth > 900 ? 'data-ini' : 'data-ini-m'); if (!v) return todos; v = v.split(',').map(Number); return [[v[0], v[1]], [v[2], v[3]]]; };
