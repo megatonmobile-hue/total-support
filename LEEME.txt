@@ -49,6 +49,15 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   assets/js/calc.js          Calculadora (mismas páginas). Calcula en el navegador:
                              no envía ni guarda los datos que carga la persona
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
+  assets/js/mapa.js          Mapa interactivo de cobertura (home y cobertura.html)
+  assets/js/mapa-datos.js    Puntos de los tribunales y base de provincias
+                             (se genera desde src/tribunales.py)
+  assets/lib/maplibre/       Motor del mapa: MapLibre GL JS (código abierto, BSD-3)
+                             Calles y localidades: https://tiles.openfreemap.org
+                             (OpenFreeMap, código abierto MIT, datos de OpenStreetMap;
+                             sin clave ni costo). Si el servidor usa Content-Security-Policy,
+                             permitir ese dominio en connect-src y blob: en worker-src.
+                             Si no responde, el mapa sigue con la base de provincias
   assets/img/ y assets/video/
   assets/video/vektor-cobranza*  Video de la landing de Vektor: 1080p, 720p (celular) y
                              subtítulos (.vtt). Se descarga recién al tocar "Ver el video".
@@ -56,7 +65,8 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
                              pedidos por rango (Range), para poder adelantar el video
 
 Todas las rutas son relativas: funciona en la raíz del dominio o en una
-subcarpeta. No carga nada de terceros (sin CDN, sin tipografías externas).
+subcarpeta. No carga nada de terceros (sin CDN, sin tipografías externas),
+con una sola excepción: las calles del mapa de cobertura (ver abajo).
 
 
 QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
@@ -80,7 +90,7 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
                  abre esa URL en otra pestaña. El sitio nunca manda el DNI
                  por la URL.
 5. maqueta       Dejar en false al publicar. Oculta: testimonios de ejemplo,
-                 etiqueta "mapa simulado", aviso del formulario, respuesta de
+                 aviso del formulario, respuesta de
                  maqueta del chat y la nota del listado de tribunales.
 6. cvEmail       Casilla de "Sumate al equipo" (hoy servicios@totalsupport.com.ar).
 
@@ -125,9 +135,6 @@ PENDIENTES DE CONTENIDO (no los resuelve IT)
 - Fotos: son provisorias (generadas). Reemplazar por las finales sin marca
   de Cobro Express, con el MISMO nombre de archivo, en assets/img/fotos/,
   assets/img/personas/ y assets/video/.
-- Mapa de cobertura: assets/img/fotos/mapa-cobertura-simulado.png es una
-  maqueta con ubicaciones simuladas. Falta el mapa real y el listado de
-  tribunales por provincia (cobertura.html).
 - Testimonios: hay 3 reales y 2 de ejemplo (se ocultan con maqueta:false).
   Cargar los reales en la sección de testimonios o dejar solo los 3.
 - Nombre del producto de Cobranza con IA: "Vektor" (definido el 21/12/2026). En la

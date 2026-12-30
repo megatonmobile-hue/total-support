@@ -248,15 +248,10 @@
         <div><b>+300</b><span>juzgados</span></div>
         <div><b>19</b><span>provincias</span></div>
       </div>
-      <div class="pills" aria-label="Zonas">
-        <span class="pill on">Zona Centro</span><span class="pill">NOA</span><span class="pill">NEA</span><span class="pill">Norte Patagónico</span>
-      </div>
+      {% include '_mapa_zonas.html' %}
       <a class="more" href="cobertura.html">Ver cobertura y tribunales {{ m.ic('arrow-right') }}</a>
     </div>
-    <div class="map" data-rv style="--d:.12s">
-      <img src="assets/img/fotos/mapa-cobertura-simulado.png" alt="Mapa de Argentina con tribunales donde opera Total Support" width="598" height="576" loading="lazy">
-      <span class="maq-badge maq">Maqueta · ubicaciones simuladas</span>
-    </div>
+    <div data-rv style="--d:.12s">{% include '_mapa.html' %}</div>
   </div>
 </section>
 
@@ -276,3 +271,4 @@
 </section>
 
 {% endblock %}
+{% block scripts %}<script src="assets/js/mapa.js" defer></script>{% endblock %}

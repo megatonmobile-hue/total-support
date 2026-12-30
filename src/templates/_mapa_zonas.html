@@ -1,0 +1,3 @@
+<div class="pills" role="group" aria-label="Zonas del mapa" data-mapa-zonas>
+  <button type="button" class="pill on" aria-pressed="true" data-z="">Todo el país</button>{% for z, n in MAPA.zonas %}<button type="button" class="pill" aria-pressed="false" data-z="{{ z }}">{{ n }}</button>{% endfor %}
+</div>

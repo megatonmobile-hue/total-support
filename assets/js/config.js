@@ -5,8 +5,7 @@
    ========================================================== */
 window.TS_CONFIG = {
 
-  /* true  = muestra las marcas de maqueta (testimonios de ejemplo, mapa
-             simulado, aviso del formulario y del chat).
+  /* true  = muestra las marcas de maqueta (testimonios de ejemplo, aviso del formulario y del chat).
      false = las oculta. Dejar en false al publicar. */
   maqueta: true,
 

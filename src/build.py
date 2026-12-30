@@ -3,6 +3,8 @@
 import math
 import sys, pathlib
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+import unicodedata
+from tribunales import PUNTOS, PROXIMAMENTE, ZONAS
 from icons import sprite
 from rubros import IVA, equilibrio, RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
 import json, re, urllib.parse, hashlib, datetime
@@ -119,6 +121,11 @@ def ld(name, ctx):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in ctx['faq']]})
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
+_ord = lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
+# provincias en orden alfabético: (nombre, [(tribunal, es_proximamente)])
+MAPA = {'zonas': [(z, n) for z, n, _ in ZONAS],
+        'provs': [(p, [(t[0], 0) for t in PUNTOS.get(p, [])] + [(t[0], 1) for t in PROXIMAMENTE.get(p, [])]) for p in sorted(set(PUNTOS) | set(PROXIMAMENTE), key=_ord)]}
+
 def fechas(pub):
     """Fecha del último cambio real de cada página (para el sitemap): cambia solo si cambió su contenido, no el menú ni el footer."""
     f = ROOT / 'lastmod.json'; todo = json.loads(f.read_text()) if f.exists() else {}
@@ -147,12 +154,21 @@ def extras():
         [x for q, a in FAQ_VEKTOR for x in ('### ' + q, a, '')]
     (OUT / 'llms.txt').write_text('\n'.join(L), encoding='utf-8')
 
+def mapa_datos():
+    """assets/js/mapa-datos.js: puntos (tribunales.py) y base liviana de provincias (geo-argentina.json, Natural Earth, dominio público)."""
+    provs = [p for p, *_ in MAPA['provs']]; zona = {p: z for z, _, l in ZONAS for p in l}; pts = []
+    for src, prox in ((PUNTOS, 0), (PROXIMAMENTE, 1)):
+        for p, l in src.items(): pts += [[n, la, lo, provs.index(p), zona[p], prox] for n, la, lo in l]
+    d = {'provs': provs, 'puntos': pts, 'geo': json.loads((ROOT / 'geo-argentina.json').read_text(encoding='utf-8'))}
+    (OUT / 'assets/js').mkdir(parents=True, exist_ok=True)
+    (OUT / 'assets/js/mapa-datos.js').write_text('/* Generado por build.py desde tribunales.py: no editar a mano. */\nwindow.TS_MAPA=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+
 def main():
     env = Environment(loader=FileSystemLoader(ROOT / 'templates'), undefined=StrictUndefined, autoescape=False,
                       trim_blocks=False, lstrip_blocks=False)
     env.filters.update(equilibrio=equilibrio, extra=extra, miles=miles, plata=plata, pct=pct)
     env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES, SITE=SITE, LINKEDIN=LINKEDIN, WA_EMP=WA_EMP, WA_PER=WA_PER,
-                       RUBROS=RUBROS, TRAMOS=TRAMOS, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
+                       RUBROS=RUBROS, TRAMOS=TRAMOS, MAPA=MAPA, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
     for name, ctx in PAGES.items():
         t = env.get_template(ctx.get('tpl', name))
         real = name != '404.html'
@@ -162,6 +178,7 @@ def main():
         (OUT / name).write_text(html, encoding='utf-8')
         print('ok', name, len(html))
     extras()
+    mapa_datos()
 
 if __name__ == '__main__':
     main()

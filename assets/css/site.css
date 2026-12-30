@@ -414,10 +414,43 @@ ul,ol{margin:0;padding:0;list-style:none}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
 .pill{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--mist);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
 .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.map{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#dfeff0;box-shadow:var(--shadow);aspect-ratio:598/576}
-.map img{width:100%;height:100%;object-fit:cover}
-.maq-badge{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
-.maq-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#F7B37A}
+/* mapa interactivo de cobertura (mapa.js) */
+@font-face{font-family:"TS Mapa Bold";font-weight:700;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+button.pill{font-family:inherit;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+button.pill:hover{border-color:var(--ink)}
+.mapa{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#CFEAEF;box-shadow:var(--shadow);aspect-ratio:26/25;isolation:isolate}
+.mapa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapa-gl{position:absolute!important;inset:0;opacity:0;transition:opacity .4s}
+.mapa.listo .mapa-gl{opacity:1}
+.mapa-ley{position:absolute;right:52px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink-2);font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(14,26,34,.12);pointer-events:none}
+.mapa-ley::before{content:"";width:9px;height:9px;border-radius:50%;background:#F7B37A;box-shadow:0 0 0 2px #C97B36}
+.mapa .maplibregl-map{font:500 13px/1.4 var(--font);color:var(--ink)}
+.mapa .maplibregl-ctrl-group{border-radius:14px;box-shadow:0 6px 20px rgba(14,26,34,.16);overflow:hidden}
+.mapa .maplibregl-ctrl-group button{width:44px;height:44px}
+.mapa .mapa-todo svg{width:22px;height:22px;margin:11px;display:block;color:var(--ink)}
+.mapa .maplibregl-ctrl-attrib{font-size:11px}
+.mapa .maplibregl-popup-content{padding:16px 44px 16px 18px;border-radius:16px;box-shadow:0 14px 40px rgba(14,26,34,.24);font-family:var(--font)}
+.mapa .maplibregl-popup-content b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.mapa .maplibregl-popup-content span{display:block;margin-top:4px;color:var(--ink-2);font-size:14px}
+.mapa .maplibregl-popup-content em{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:#FFF1E2;color:#8A4A10;font-style:normal;font-weight:700;font-size:12px}
+.mapa .maplibregl-popup-close-button{width:40px;height:40px;font-size:22px;color:var(--ink-2);border-radius:0 16px 0 0}
+.mapa .maplibregl-cooperative-gesture-screen{font:700 17px/1.4 var(--font);background:rgba(9,19,26,.62)}
+.cov-m{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px}
+.cov-m .mapa{aspect-ratio:auto;height:640px}
+.cov-l{height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;scrollbar-width:thin}
+.prov{border-bottom:1px solid var(--line)}
+.prov:last-child{border-bottom:0}
+.prov summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 22px;font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.prov summary::-webkit-details-marker{display:none}
+.prov summary span{flex:none;min-width:32px;padding:3px 10px;border-radius:99px;background:var(--mist);text-align:center;font-size:13px;color:var(--ink-2)}
+.prov[open] summary{color:var(--primary-text)}
+.prov ul{list-style:none;margin:0;padding:0 14px 16px}
+.prov li button{display:block;width:100%;min-height:44px;padding:8px;border:0;border-radius:10px;background:none;text-align:left;font:500 15px/1.3 var(--font);color:var(--ink-2);cursor:pointer}
+.prov li button:hover{background:var(--mist);color:var(--ink)}
+.prov li button[aria-current]{background:var(--ink);color:#fff}
+.cov-o{margin-top:28px;grid-template-columns:minmax(0,420px)}
+@media (max-width:900px){.cov-m{grid-template-columns:minmax(0,1fr);gap:18px}.cov-m .mapa{height:min(118vw,560px)}.cov-l{height:420px}}
+@media (prefers-reduced-motion:reduce){.mapa-gl{transition:none}}
 
 /* ---------- testimonios ---------- */
 .tcar{position:relative}
