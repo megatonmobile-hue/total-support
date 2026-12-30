@@ -2,28 +2,21 @@
 {% import 'macros.html' as m %}
 {% block scripts %}<script src="assets/js/mapa.js" defer></script>{% endblock %}
 {% block main %}
-<section class="p-hero solo">
+<section class="p-hero solo cov-h">
   <img class="bgp" src="assets/img/fotos/banda-telefono.webp" alt="" width="1552" height="357">
   <div class="wrap">
     <div class="p-l">
+      <div>
       <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span aria-current="page">Cobertura</span></nav>
       <h1 class="hd">Estamos en <span class="acc">todo el país</span></h1>
+      <div class="hero-cta"><a class="btn btn-lg" href="contacto.html">Hablar con un asesor {{ m.ic('arrow-right') }}</a></div>
+      </div>
       <div class="big2 big3">
         <div><b>115</b><span>tribunales</span></div>
         <div><b>+300</b><span>juzgados</span></div>
         <div><b>19</b><span>provincias</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec sec-mist">
-  <div class="wrap">
-    <div class="sec-head" data-rv><span class="tag">Dos unidades</span><h2 class="h2">Contact center y estudios, en un solo servicio.</h2></div>
-    <ul class="feat c2">
-      <li data-rv><span class="i">{{ m.ic('headset') }}</span><b>Contact center · Rafaela</b><p>Atendemos a todo el mercado de habla hispana.</p></li>
-      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('gavel') }}</span><b>Unidad judicial</b><p>Estudios en las principales circunscripciones judiciales y procuración de causas en 115 tribunales, con más de 300 juzgados, en 19 provincias.</p></li>
-    </ul>
   </div>
 </section>
 
@@ -44,6 +37,16 @@
       </div>
       <p class="cov-of">{{ m.ic('pin') }}<span><b>Rafaela</b> Cayetano Santi 1045</span></p>
     </div>
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Dos unidades</span><h2 class="h2">Contact center y estudios, en un solo servicio.</h2></div>
+    <ul class="feat c2">
+      <li data-rv><span class="i">{{ m.ic('headset') }}</span><b>Contact center · Rafaela</b><p>Atendemos a todo el mercado de habla hispana.</p></li>
+      <li data-rv style="--d:.08s"><span class="i">{{ m.ic('gavel') }}</span><b>Unidad judicial</b><p>Estudios en las principales circunscripciones judiciales y procuración de causas en todo el país.</p></li>
+    </ul>
   </div>
 </section>
 

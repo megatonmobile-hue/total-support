@@ -1,7 +1,7 @@
 {
  "agentico": {
   "index.html": {
-   "h": "9bc9385545d7a1af",
+   "h": "f5979a5da09217a7",
    "d": "2026-12-30"
   },
   "cobranza-con-ia.html": {
@@ -21,97 +21,121 @@
    "d": "2026-12-28"
   },
   "cobertura.html": {
-   "h": "f140f6b3d76fc013",
+   "h": "f21525d1f5c33882",
    "d": "2026-12-30"
   },
   "nosotros.html": {
-   "h": "aa98b3e44d80cc58",
+   "h": "8f154df9543279ec",
    "d": "2026-12-30"
   },
   "contacto.html": {
-   "h": "f5f6087bb4832ad7",
-   "d": "2026-12-22"
+   "h": "f5e0939a94c3ff3f",
+   "d": "2026-12-30"
   },
   "autogestion.html": {
-   "h": "1ad479a322fc409f",
-   "d": "2026-12-22"
+   "h": "94aaa3507a78d75c",
+   "d": "2026-12-30"
   },
   "servicios.html": {
-   "h": "587091312b342045",
-   "d": "2026-12-28"
+   "h": "d8d3739946cd903b",
+   "d": "2026-12-30"
   },
   "atencion-al-cliente.html": {
    "h": "5c205b56df7bd7fb",
    "d": "2026-12-22"
   },
   "clientes.html": {
-   "h": "ff1b89e1261fd3ab",
-   "d": "2026-12-28"
+   "h": "e5fafd5465da497c",
+   "d": "2026-12-30"
   },
   "sumate.html": {
    "h": "56a9f45837e46a9f",
    "d": "2026-12-22"
   },
   "empezar.html": {
-   "h": "e1b7cd0967bd8f6d",
-   "d": "2026-12-22"
+   "h": "a4c9b0ec1e68c58b",
+   "d": "2026-12-30"
   },
   "calculadora-de-cobranza.html": {
    "h": "4a22818ca05959b1",
    "d": "2026-12-22"
   },
   "cobranza-para-mutuales.html": {
-   "h": "0e3f01fe02d82c85",
+   "h": "0b1595c8f7bffb02",
    "d": "2026-12-30"
   },
   "cobranza-para-cooperativas.html": {
-   "h": "a16d0e571cd6a177",
+   "h": "5d281e8c655a2971",
    "d": "2026-12-30"
   },
   "cobranza-para-tarjetas-regionales.html": {
-   "h": "f6291bad8afa09f5",
+   "h": "d95c98f036d07d41",
    "d": "2026-12-30"
   },
   "cobranza-para-financieras.html": {
-   "h": "5d2bc0b3e29bd20a",
+   "h": "8f31015cd79be9f4",
    "d": "2026-12-30"
   },
   "cobranza-para-fideicomisos.html": {
-   "h": "249df5d8013b2b3e",
+   "h": "df25480582856790",
    "d": "2026-12-30"
   },
   "cobranza-para-pymes.html": {
-   "h": "e6a1f37039596448",
+   "h": "946b0ff2e90b29b1",
    "d": "2026-12-30"
   },
   "cobranza-para-retailers.html": {
-   "h": "9db0f5b3911d9924",
+   "h": "2412454cb3131be6",
    "d": "2026-12-30"
   },
   "cobranza-para-planes-de-ahorro.html": {
-   "h": "79dbd4ae0d90890f",
+   "h": "eaa7fb0bcb5612a4",
    "d": "2026-12-30"
   },
   "cobranza-para-colegios.html": {
-   "h": "40bb687169a7bc3f",
+   "h": "c7a0681ee7f6bb0b",
    "d": "2026-12-30"
   },
   "cobranza-para-consorcios.html": {
-   "h": "b8631af35fc33473",
+   "h": "35b04133026c8e92",
    "d": "2026-12-30"
   },
   "cobranza-para-internet-y-cable.html": {
-   "h": "eec4bab95c77876d",
+   "h": "2f5a4f65de2baea6",
+   "d": "2026-12-30"
+  },
+  "te-contacto-total-support.html": {
+   "h": "07935e73b1410e69",
+   "d": "2026-12-30"
+  },
+  "guias.html": {
+   "h": "7c9043362bb9bb00",
+   "d": "2026-12-30"
+  },
+  "cuanto-cuesta-cobrar-una-cuota-vencida.html": {
+   "h": "630bd156e9eb5c66",
+   "d": "2026-12-30"
+  },
+  "cobranza-extrajudicial-o-judicial.html": {
+   "h": "c494040a6b3bbce7",
+   "d": "2026-12-30"
+  },
+  "que-hacer-a-30-60-y-90-dias-de-mora.html": {
+   "h": "951153a118ad9ae7",
+   "d": "2026-12-30"
+  },
+  "cobranza-por-whatsapp.html": {
+   "h": "65e29e55b00d4cc7",
    "d": "2026-12-30"
   }
  },
  "vektor": {
   "index.html": {
-   "h": "b4a87e7368929546",
+   "h": "bda22133371de958",
    "d": "2026-12-30"
   },
   "cobranza-con-ia.html": {
-   "h": "2c49ac891ae3565a",
+   "h": "dea22c044086cb2c",
    "d": "2026-12-30"
   },
   "mora-extrajudicial.html": {
@@ -127,87 +151,111 @@
    "d": "2026-12-28"
   },
   "cobertura.html": {
-   "h": "45b6f929c3d2133d",
+   "h": "1f22e3d174ebd907",
    "d": "2026-12-30"
   },
   "nosotros.html": {
-   "h": "5e913de2ab1a82d2",
+   "h": "ea3d5b3976042524",
    "d": "2026-12-30"
   },
   "contacto.html": {
-   "h": "5a00e96835e9214f",
-   "d": "2026-12-22"
+   "h": "a4884ff709576ff9",
+   "d": "2026-12-30"
   },
   "autogestion.html": {
-   "h": "1ad479a322fc409f",
-   "d": "2026-12-22"
+   "h": "94aaa3507a78d75c",
+   "d": "2026-12-30"
   },
   "servicios.html": {
-   "h": "52f81b0d9280d277",
-   "d": "2026-12-28"
+   "h": "2ad26e54515f29dd",
+   "d": "2026-12-30"
   },
   "atencion-al-cliente.html": {
    "h": "5c205b56df7bd7fb",
    "d": "2026-12-22"
   },
   "clientes.html": {
-   "h": "90d00c0f7f106551",
-   "d": "2026-12-28"
+   "h": "cdbd882730ad4504",
+   "d": "2026-12-30"
   },
   "sumate.html": {
    "h": "56a9f45837e46a9f",
    "d": "2026-12-22"
   },
   "empezar.html": {
-   "h": "018011799e50cfc8",
-   "d": "2026-12-22"
+   "h": "f65ec7000955b73b",
+   "d": "2026-12-30"
   },
   "calculadora-de-cobranza.html": {
    "h": "4a22818ca05959b1",
    "d": "2026-12-22"
   },
   "cobranza-para-mutuales.html": {
-   "h": "c38ef277368f1d60",
+   "h": "becb4f85f39b438e",
    "d": "2026-12-30"
   },
   "cobranza-para-cooperativas.html": {
-   "h": "b075240e8c8dd08f",
+   "h": "9a8ad1c271234ddb",
    "d": "2026-12-30"
   },
   "cobranza-para-tarjetas-regionales.html": {
-   "h": "9e9b788e9f62edf3",
+   "h": "695a5a3da45b1de7",
    "d": "2026-12-30"
   },
   "cobranza-para-financieras.html": {
-   "h": "f59d08c4864c5196",
+   "h": "74c2c5187c60b17b",
    "d": "2026-12-30"
   },
   "cobranza-para-fideicomisos.html": {
-   "h": "a7a3e649d54aae35",
+   "h": "be67a8a9a93bd2b9",
    "d": "2026-12-30"
   },
   "cobranza-para-pymes.html": {
-   "h": "3726070ef8b50717",
+   "h": "53cecbb8a4fddbee",
    "d": "2026-12-30"
   },
   "cobranza-para-retailers.html": {
-   "h": "6c7d26d9807da746",
+   "h": "d0d644462509b2b3",
    "d": "2026-12-30"
   },
   "cobranza-para-planes-de-ahorro.html": {
-   "h": "5b203b510c63b80b",
+   "h": "4160025ed2d14181",
    "d": "2026-12-30"
   },
   "cobranza-para-colegios.html": {
-   "h": "a0420a5072a91554",
+   "h": "beb2498149a99e2b",
    "d": "2026-12-30"
   },
   "cobranza-para-consorcios.html": {
-   "h": "c69f1b51e4bfcbd3",
+   "h": "8006195c9a82f585",
    "d": "2026-12-30"
   },
   "cobranza-para-internet-y-cable.html": {
-   "h": "b04400bfd60f5c4d",
+   "h": "01e327b4392202d2",
+   "d": "2026-12-30"
+  },
+  "te-contacto-total-support.html": {
+   "h": "07935e73b1410e69",
+   "d": "2026-12-30"
+  },
+  "guias.html": {
+   "h": "7c9043362bb9bb00",
+   "d": "2026-12-30"
+  },
+  "cuanto-cuesta-cobrar-una-cuota-vencida.html": {
+   "h": "630bd156e9eb5c66",
+   "d": "2026-12-30"
+  },
+  "cobranza-extrajudicial-o-judicial.html": {
+   "h": "c494040a6b3bbce7",
+   "d": "2026-12-30"
+  },
+  "que-hacer-a-30-60-y-90-dias-de-mora.html": {
+   "h": "951153a118ad9ae7",
+   "d": "2026-12-30"
+  },
+  "cobranza-por-whatsapp.html": {
+   "h": "65e29e55b00d4cc7",
    "d": "2026-12-30"
   }
  }

@@ -7,6 +7,7 @@ Sitio estático (HTML + CSS + JS, sin dependencias en runtime). Para hostear, se
 - `src/`: plantillas Jinja2 y `build.py` que generan las páginas. Requiere `jinja2`. Ajustar la ruta de salida en `build.py` (`OUT`) antes de recompilar; la salida es la raíz del sitio.
 - `empezar.html`: portal de empresas de Vektor (alta en 4 pasos e ingreso). Hoy es una demostración; con `portalLoginUrl` y `portalAltaUrl` en `config.js` los botones abren el portal real.
 - `cobranza-para-*.html` y `calculadora-de-cobranza.html`: Vektor por tipo de empresa. Textos, tramos y valores de ejemplo en `src/rubros.py`.
+- `guias.html` y cada guía: contenido en `src/guias.py`. `te-contacto-total-support.html`: casos, preguntas y canales en `src/build.py` (`CASOS`, `FAQ_CONTACTO`).
 - `sitemap.xml`, `robots.txt`, `llms.txt`, canonical y datos estructurados: los genera `src/build.py` con el dominio de `SITE`.
 - `LEEME.txt`: notas de entrega para IT (pendientes y simulaciones).
 

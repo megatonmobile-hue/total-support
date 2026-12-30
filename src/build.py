@@ -6,6 +6,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 import unicodedata
 from tribunales import PUNTOS, PROXIMAMENTE, ZONAS
 from icons import sprite
+from guias import GUIAS, FECHA as G_FECHA, FECHA_T as G_FECHA_T
 from rubros import IVA, equilibrio, RUBROS, TRAMOS, FAQ_VEKTOR, FAQ_CALC, FAQ_PERSONAS
 import json, re, urllib.parse, hashlib, datetime
 
@@ -18,6 +19,25 @@ SITE = 'https://www.totalsupport.com.ar/'   # dominio definitivo: canonical, Ope
 WA = 'https://wa.me/5491159079552'
 WA_EMP = WA + '?text=' + urllib.parse.quote('Hola, soy de una empresa y quiero información sobre ' + AGN + '.')
 WA_PER = WA + '?text=' + urllib.parse.quote('Hola, me contactaron por una deuda y quiero consultarla.')
+def wa_txt(t): return WA + '?text=' + urllib.parse.quote(t)
+DEF = 'Total Support es una empresa argentina de gestión de cobranzas: extrajudicial, judicial y con IA.'   # definición única: footer, datos estructurados y llms.txt
+# Página "¿Te contactó Total Support?": (ancla, ícono, título, qué hacer, texto del link, link). A validar con Operaciones y Legales.
+MAIL_D = 'mailto:mideuda@totalsupport.com.ar?subject='
+CASOS = [
+ ('ya-pague', 'badge', 'Ya pagué', 'Mandanos el comprobante y tu DNI para registrarlo.', 'Enviar comprobante', wa_txt('Hola, ya pagué una deuda y quiero enviar el comprobante.')),
+ ('libre-deuda', 'file', 'Necesito el libre deuda', 'Pedilo con tu DNI y el comprobante del último pago.', 'Pedirlo por email', MAIL_D + urllib.parse.quote('Pedido de libre deuda')),
+ ('no-es-mia', 'search', 'No reconozco la deuda', 'Pedinos el detalle. Lo revisamos con la empresa que la encargó.', 'Pedir el detalle', MAIL_D + urllib.parse.quote('No reconozco esta deuda')),
+ ('otra-persona', 'user', 'Buscan a otra persona', 'Avisanos desde el número que recibió el mensaje, así lo damos de baja.', 'Avisar por WhatsApp', wa_txt('Hola, me escribieron por una deuda de otra persona. Este número no es suyo.')),
+ ('en-cuotas', 'card', 'Quiero pagar en cuotas', 'Consultá tu saldo con tu DNI y elegí el plan.', 'Ver mi saldo', 'autogestion.html'),
+ ('otro-canal', 'phone', 'Prefiero otro canal u horario', 'Decinos por dónde y cuándo te queda mejor.', 'Decirlo por WhatsApp', wa_txt('Hola, quiero cambiar el canal o el horario en que me contactan.')),
+]
+FAQ_CONTACTO = [
+ ('¿Qué es Total Support?', DEF + ' Tiene su oficina en Cayetano Santi 1045, Rafaela, Santa Fe, y un sistema de gestión de calidad certificado ISO 9001.'),
+ ('¿Es una estafa?', 'Total Support es una empresa real, pero otros pueden usar su nombre. Si dudás de un mensaje, no pagues ni pases datos: llamá al 0810-444-0116 y confirmalo.'),
+ ('¿Por qué me contactan si mi deuda es con otra empresa?', 'Porque esa empresa nos encargó gestionarla. Al consultar con tu DNI ves con qué empresa es y cuánto es.'),
+ ('¿A quién le pago?', 'Pagá solo desde el link que ves al consultar con tu DNI en este sitio, o por los medios de la empresa con la que tenés la deuda.'),
+ ('¿Puedo pagar en cuotas?', 'Sí, según los planes que la empresa ofrezca para tu caso.'),
+]
 AG = 'cobranza-con-ia.html'   # la landing de Agentico vive en cobranza-con-ia.html; config.js puede pisarla con una URL externa
 
 # Logos de clientes del sitio anterior: (n.º de archivo, nombre para el texto alternativo)
@@ -63,13 +83,20 @@ PAGES = {
    desc='Creá tu cuenta, firmá el contrato online y subí tu base por Excel o API: tu cartera en gestión en 4 pasos, sin cargo fijo.', body_attrs='data-no-teaser'),
  'calculadora-de-cobranza.html': dict(active='calculadora', b2b=True, tpl='calculadora.html', faq=FAQ_CALC, title='Calculadora de cobranza por tramo de mora · Total Support',
    desc='Simulá cuánto podrías cobrar de tu cartera vencida y cuánto te costaría, según los días de mora. Gratis y sin dejar tus datos.'),
+ 'te-contacto-total-support.html': dict(active='verificar', faq=FAQ_CONTACTO, title='¿Te contactó Total Support? Verificá el mensaje · Total Support',
+   desc='Cómo saber si el mensaje es de Total Support, cuáles son los canales oficiales y qué hacer si ya pagaste, necesitás el libre deuda o no reconocés la deuda.'),
+ 'guias.html': dict(active='guias', b2b=True, title='Guías de cobranza para empresas · Total Support',
+   desc='Guías cortas para cobrar mejor: cuánto cuesta, extrajudicial o judicial, qué hacer a los 30, 60 y 90 días de mora y cómo usar WhatsApp.'),
  '404.html': dict(active='', title='Página no encontrada · Total Support', desc='La página que buscás no existe.'),
 }
 for _r in RUBROS:
     PAGES[_r['slug']] = dict(active=_r['slug'], b2b=True, tpl='rubro.html', r=_r, faq=_r['faq'], title=_r['title'], desc=_r['desc'],
                              servicio='Cobranza con IA para ' + _r['n'].lower())
 
-NOMBRES = {'cobranza-con-ia.html': 'Cobranza con IA', 'mora-extrajudicial.html': 'Mora Extrajudicial', 'mora-judicial.html': 'Mora Judicial', 'audiencias.html': 'Audiencias',
+for _g in GUIAS:
+    PAGES[_g['slug']] = dict(active='guias', b2b=True, tpl='guia.html', g=_g, faq=_g['faq'], title=_g['title'], desc=_g['desc'])
+
+NOMBRES = {'te-contacto-total-support.html': '¿Te contactó Total Support?', 'guias.html': 'Guías', 'cobranza-con-ia.html': 'Cobranza con IA', 'mora-extrajudicial.html': 'Mora Extrajudicial', 'mora-judicial.html': 'Mora Judicial', 'audiencias.html': 'Audiencias',
  'cobertura.html': 'Cobertura', 'nosotros.html': 'Nosotros', 'contacto.html': 'Contacto', 'autogestion.html': 'Pagar mi deuda', 'servicios.html': 'Soluciones',
  'atencion-al-cliente.html': 'Atención al cliente', 'clientes.html': 'Clientes', 'sumate.html': 'Sumate al equipo', 'empezar.html': 'Empezar', 'calculadora-de-cobranza.html': 'Calculadora'}
 
@@ -92,7 +119,7 @@ LINKEDIN = 'https://www.linkedin.com/company/total-support-s-a'   # la otra pág
 def ld(name, ctx):
     u, org = url(name), SITE + '#organizacion'
     g = [{'@type': 'Organization', '@id': org, 'name': 'Total Support', 'url': SITE, 'logo': SITE + 'assets/img/marca/logo-total-support.png',
-          'description': 'Gestión de cobranzas en Argentina: cobranza con IA, mora extrajudicial, mora judicial y audiencias.', 'foundingDate': '2001', 'sameAs': [LINKEDIN],
+          'description': DEF, 'foundingDate': '2001', 'sameAs': [LINKEDIN],
           'email': 'servicios@totalsupport.com.ar', 'areaServed': {'@type': 'Country', 'name': 'Argentina'},
           'address': {'@type': 'PostalAddress', 'streetAddress': 'Cayetano Santi 1045', 'addressLocality': 'Rafaela', 'addressRegion': 'Santa Fe', 'addressCountry': 'AR'},
           'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+54 9 11 5907-9552', 'email': 'servicios@totalsupport.com.ar', 'availableLanguage': 'es'}},
@@ -100,10 +127,14 @@ def ld(name, ctx):
     page = {'@type': 'WebPage', '@id': u + '#pagina', 'url': u, 'name': ctx['title'], 'description': ctx['desc'], 'inLanguage': 'es-AR', 'isPartOf': {'@id': SITE + '#sitio'}, 'about': {'@id': org}}
     if name != 'index.html':
         tr = [('Inicio', SITE)]
-        if ctx.get('tpl'): tr.append(('Cobranza con IA', url('cobranza-con-ia.html')))
-        tr.append((ctx['r']['n'] if 'r' in ctx else NOMBRES[name], u))
+        if 'g' in ctx: tr.append(('Guías', url('guias.html')))
+        elif ctx.get('tpl'): tr.append(('Cobranza con IA', url('cobranza-con-ia.html')))
+        tr.append((ctx['r']['n'] if 'r' in ctx else ctx['g']['n'] if 'g' in ctx else NOMBRES[name], u))
         page['breadcrumb'] = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': h} for i, (n, h) in enumerate(tr)]}
     g.append(page)
+    if 'g' in ctx:
+        g.append({'@type': 'Article', '@id': u + '#guia', 'headline': ctx['g']['n'], 'description': ctx['g']['desc'], 'inLanguage': 'es-AR', 'datePublished': G_FECHA, 'dateModified': G_FECHA,
+                  'author': {'@id': org}, 'publisher': {'@id': org}, 'mainEntityOfPage': {'@id': u + '#pagina'}, 'image': SITE + 'assets/img/marca/og-total-support.jpg'})
     if ctx.get('servicio'):
         sv = {'@type': 'Service', '@id': u + '#servicio', 'name': (AGN + ' · ' if ctx['active'] == 'ia' or 'r' in ctx else '') + ctx['servicio'], 'serviceType': ctx['servicio'], 'description': ctx['desc'],
               'provider': {'@id': org}, 'areaServed': {'@type': 'Country', 'name': 'Argentina'}, 'url': u}
@@ -145,12 +176,12 @@ def extras():
         + ''.join(f'  <url><loc>{url(n)}</loc><lastmod>{fe[n]}</lastmod></url>\n' for n in pub) + '</urlset>\n', encoding='utf-8')
     (OUT / 'robots.txt').write_text('# Buscadores y asistentes de IA: pueden leer todo el sitio\nUser-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n', encoding='utf-8')
     li = lambda n, t: f'- [{t}]({url(n)}): {PAGES[n]["desc"]}'
-    L = ['# Total Support', '', '> Gestión de cobranzas en Argentina desde 2001. ' + AGN + ' es su plataforma de cobranza con IA para empresas: se paga un porcentaje de lo cobrado, sin cargo fijo.', '',
+    L = ['# Total Support', '', '> ' + DEF + ' ' + AGN + ' es su plataforma de cobranza con IA para empresas: se paga un porcentaje de lo cobrado, sin cargo fijo.', '',
          '## Planes de ' + AGN, ''] + [f"- {t['n']} ({t['d']} de mora): {pct(t['pct'])} de lo cobrado, más IVA" for t in TRAMOS] + \
         ['- Más de 90 días de mora o grandes carteras: propuesta a medida', '', '## ' + AGN + ' para empresas', '', li('cobranza-con-ia.html', AGN)] + \
         [li(r['slug'], 'Cobranza para ' + r['n'].lower()) for r in RUBROS] + [li('calculadora-de-cobranza.html', 'Calculadora de cobranza'), li('empezar.html', 'Crear cuenta'), '',
          '## Otras soluciones', ''] + [li(n, NOMBRES[n]) for n in ('servicios.html', 'mora-extrajudicial.html', 'mora-judicial.html', 'audiencias.html', 'atencion-al-cliente.html', 'cobertura.html')] + \
-        ['', '## Personas con una deuda', '', li('autogestion.html', 'Pagar mi deuda'), '', '## Preguntas frecuentes sobre ' + AGN, ''] + \
+        ['', '## Guías', ''] + [li(g['slug'], g['n']) for g in GUIAS] + ['', '## Personas con una deuda', '', li('te-contacto-total-support.html', '¿Te contactó Total Support?'), li('autogestion.html', 'Pagar mi deuda'), '', '## Preguntas frecuentes sobre ' + AGN, ''] + \
         [x for q, a in FAQ_VEKTOR for x in ('### ' + q, a, '')]
     (OUT / 'llms.txt').write_text('\n'.join(L), encoding='utf-8')
 
@@ -168,7 +199,7 @@ def main():
                       trim_blocks=False, lstrip_blocks=False)
     env.filters.update(equilibrio=equilibrio, extra=extra, miles=miles, plata=plata, pct=pct)
     env.globals.update(VK=(VARIANT == 'vektor'), AG=AG, AGN=AGN, SPRITE=sprite(), CLIENTES=CLIENTES, SITE=SITE, LINKEDIN=LINKEDIN, WA_EMP=WA_EMP, WA_PER=WA_PER,
-                       RUBROS=RUBROS, TRAMOS=TRAMOS, MAPA=MAPA, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
+                       GUIAS=GUIAS, G_FECHA=G_FECHA, G_FECHA_T=G_FECHA_T, CASOS=CASOS, DEF=DEF, RUBROS=RUBROS, TRAMOS=TRAMOS, MAPA=MAPA, RUB_ACT=[r['slug'] for r in RUBROS] + ['calculadora'])
     for name, ctx in PAGES.items():
         t = env.get_template(ctx.get('tpl', name))
         real = name != '404.html'

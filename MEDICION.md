@@ -13,7 +13,7 @@ no se carga nada de Google ni se envía ningún dato.
 ## Datos que viajan con todos los eventos
 | Dato | Qué dice |
 |---|---|
-| tipo_pagina | home, vektor, rubro, calculadora, alta, servicio, institucional, contacto, deudor, empleo |
+| tipo_pagina | home, vektor, rubro, calculadora, alta, servicio, institucional, contacto, deudor, guia, empleo |
 | rubro | mutuales, cooperativas, pymes… (solo en páginas de rubro) |
 | publico | empresa, deudor o postulante |
 | pantalla / alto_ventana | escritorio-1366, celular… y alto real disponible |

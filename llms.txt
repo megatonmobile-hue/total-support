@@ -1,6 +1,6 @@
 # Total Support
 
-> Gestión de cobranzas en Argentina desde 2001. Vektor es su plataforma de cobranza con IA para empresas: se paga un porcentaje de lo cobrado, sin cargo fijo.
+> Total Support es una empresa argentina de gestión de cobranzas: extrajudicial, judicial y con IA. Vektor es su plataforma de cobranza con IA para empresas: se paga un porcentaje de lo cobrado, sin cargo fijo.
 
 ## Planes de Vektor
 
@@ -36,8 +36,16 @@
 - [Atención al cliente](https://www.totalsupport.com.ar/atencion-al-cliente.html): Contact center de 160 posiciones para acompañar a tus clientes en la venta y la postventa, con comunicación clara y respuesta inmediata.
 - [Cobertura](https://www.totalsupport.com.ar/cobertura.html): 115 tribunales, más de 300 juzgados y 19 provincias: cobertura nacional en gestión extrajudicial y judicial.
 
+## Guías
+
+- [Cuánto cuesta cobrar una cuota vencida](https://www.totalsupport.com.ar/cuanto-cuesta-cobrar-una-cuota-vencida.html): El costo de cobrar según los días de mora: de 2,5% a 10% de lo cobrado, más IVA. Tabla por tramo, punto de equilibrio y un ejemplo con números.
+- [Cobranza extrajudicial o judicial: cuál conviene](https://www.totalsupport.com.ar/cobranza-extrajudicial-o-judicial.html): Diferencias entre cobranza extrajudicial y judicial, cinco preguntas antes de iniciar un juicio y por qué conviene llevar las dos en paralelo.
+- [Qué hacer a los 30, 60 y 90 días de mora](https://www.totalsupport.com.ar/que-hacer-a-30-60-y-90-dias-de-mora.html): Qué ofrecer, por qué canal contactar y cuánto cuesta cobrar en cada etapa de la mora, con mensajes de ejemplo y los errores que la encarecen.
+- [Cobranza por WhatsApp: cómo hacerla bien](https://www.totalsupport.com.ar/cobranza-por-whatsapp.html): Permisos, horarios, topes de contacto y un mensaje modelo para cobrar por WhatsApp sin quemar la línea ni al cliente. Incluye la Ley 7012 de CABA.
+
 ## Personas con una deuda
 
+- [¿Te contactó Total Support?](https://www.totalsupport.com.ar/te-contacto-total-support.html): Cómo saber si el mensaje es de Total Support, cuáles son los canales oficiales y qué hacer si ya pagaste, necesitás el libre deuda o no reconocés la deuda.
 - [Pagar mi deuda](https://www.totalsupport.com.ar/autogestion.html): ¿Te escribimos por una deuda? Verificala con tu DNI o CUIT, mirá con qué empresa es y cuánto es, y pagala en cuotas o hablá con una persona.
 
 ## Preguntas frecuentes sobre Vektor

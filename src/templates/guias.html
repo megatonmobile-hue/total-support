@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}<link rel="stylesheet" href="assets/css/guias.css">{% endblock %}
+{% block main %}
+<section class="p-hero vid solo g-h">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span aria-current="page">Guías</span></nav>
+      <h1 class="hd">Cobrar mejor, <span class="acc">paso a paso.</span></h1>
+      <p class="lead">Guías cortas para empresas que venden en cuotas, con números de nuestra operación.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" data-m="listado">
+  <div class="wrap">
+    <ul class="g-i">
+      {% for g in GUIAS %}<li><a href="{{ g.slug }}"><span class="i">{{ m.ic(g.ic) }}</span><small>{{ g.k }}</small><h2>{{ g.n }}</h2><span class="more">Leer {{ m.ic('arrow-right') }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

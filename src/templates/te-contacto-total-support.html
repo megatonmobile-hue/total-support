@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}<link rel="stylesheet" href="assets/css/guias.css">{% endblock %}
+{% block main %}
+<section class="p-hero solo tc-h">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<span aria-current="page">¿Te contactó Total Support?</span></nav>
+      <h1 class="hd">¿Te contactó <span class="acc">Total Support?</span></h1>
+      <p class="lead">Somos una empresa de Rafaela, Santa Fe, que gestiona cobranzas por encargo de otras empresas. Verificá que el mensaje es nuestro antes de pagar.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lg" href="autogestion.html">Verificar con mi DNI {{ m.ic('arrow-right') }}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:08104440116">{{ m.ic('phone') }} 0810-444-0116</a>
+      </div>
+    </div>
+    <div class="tc-n">
+      <b>Nunca te pedimos</b>
+      <ul><li>{{ m.ic('x') }}Claves ni códigos</li><li>{{ m.ic('x') }}Datos de tu tarjeta por teléfono o WhatsApp</li></ul>
+      <p>Si te lo piden, no somos nosotros. Cortá y avisanos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="canales" data-m="canales-oficiales">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Canales oficiales</span><h2 class="h2">Por acá te contestamos.</h2></div>
+    <div class="contact-list ct-cards" data-rv>
+      <a href="tel:08104440116">{{ m.ic('phone') }}<span>0810-444-0116<small>Para confirmar cualquier mensaje</small></span></a>
+      <a data-wa="persona" href="{{ WA_PER }}" target="_blank" rel="noopener">{{ m.ic('chat') }}<span>WhatsApp 011-5907-9552<small>Consultas y comprobantes</small></span></a>
+      <a href="mailto:mideuda@totalsupport.com.ar">{{ m.ic('mail') }}<span>mideuda@totalsupport.com.ar<small>Reclamos y documentación</small></span></a>
+    </div>
+    <p class="tc-o">{{ m.ic('shield') }}<span><b>¿Te escribieron desde otro número?</b> Usamos varias líneas. Antes de pagar, confirmalo en el 0810-444-0116.</span></p>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="tu-caso" data-m="tu-caso">
+  <div class="wrap">
+    <div class="sec-head" data-rv><span class="tag">Tu caso</span><h2 class="h2">¿Qué necesitás?</h2></div>
+    <ul class="tc-g">
+      {% for id, ic, t, x, l, h in CASOS %}<li id="{{ id }}" data-rv style="--d:{{ loop.index0 * 0.05 }}s"><span class="i">{{ m.ic(ic) }}</span><h3>{{ t }}</h3><p>{{ x }}</p><a class="more" href="{{ h }}"{% if 'wa.me' in h %} data-wa="persona" target="_blank" rel="noopener"{% endif %}>{{ l }} {{ m.ic('arrow-right') }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="form-msg demo maq" style="display:block;margin-top:24px;font-size:13px">Maqueta: validar estos pasos con Operaciones y Legales antes de publicar.</p>
+  </div>
+</section>
+
+<section class="sec" data-m="preguntas"><div class="wrap">{% with faq_t = 'Lo que más nos preguntan.' %}{% include '_faq.html' %}{% endwith %}</div></section>
+{% endblock %}

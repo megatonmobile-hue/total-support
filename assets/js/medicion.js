@@ -13,13 +13,13 @@
   var arch = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
 
   /* ---------- contexto: viaja con todos los eventos ---------- */
-  var TIPO = { index: 'home', 'cobranza-con-ia': 'vektor', 'calculadora-de-cobranza': 'calculadora', empezar: 'alta', autogestion: 'deudor', contacto: 'contacto', nosotros: 'institucional', clientes: 'institucional', cobertura: 'institucional', sumate: 'empleo', '404': 'error' };
+  var TIPO = { index: 'home', 'cobranza-con-ia': 'vektor', 'calculadora-de-cobranza': 'calculadora', empezar: 'alta', autogestion: 'deudor', contacto: 'contacto', nosotros: 'institucional', clientes: 'institucional', cobertura: 'institucional', sumate: 'empleo', 'te-contacto-total-support': 'deudor', guias: 'guia', '404': 'error' };
   var rubro = (arch.match(/^cobranza-para-(.+)$/) || [])[1] || '';
   function tramoDe(n, l) { var r = l[0]; l.forEach(function (x) { if (n >= x) r = x; }); return r; }
   function pantalla() { var n = w.innerWidth; return n <= 640 ? 'celular' : n <= 1060 ? 'tablet' : 'escritorio-' + tramoDe(n, [1061, 1280, 1366, 1440, 1536, 1680, 1920, 2560]); }
   var ctx = {
-    tipo_pagina: d.querySelector('[data-404]') ? 'error' : rubro ? 'rubro' : TIPO[arch] || 'servicio',
-    publico: arch === 'autogestion' ? 'deudor' : arch === 'sumate' ? 'postulante' : 'empresa',
+    tipo_pagina: d.querySelector('[data-404]') ? 'error' : rubro ? 'rubro' : d.querySelector('.g-g') ? 'guia' : TIPO[arch] || 'servicio',
+    publico: TIPO[arch] === 'deudor' ? 'deudor' : arch === 'sumate' ? 'postulante' : 'empresa',
     pantalla: pantalla(),
     alto_ventana: 'desde-' + tramoDe(w.innerHeight, [0, 600, 700, 800, 900, 1100, 1300])
   };

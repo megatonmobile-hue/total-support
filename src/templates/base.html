@@ -43,7 +43,7 @@
 {% endif %}<header class="site-h">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Total Support, gestión de cobranzas. Ir al inicio">
-      <img src="assets/img/marca/logo-total-support.png" alt="Total Support · Gestión de cobranzas" width="194" height="42">
+      <img src="assets/img/marca/logo-total-support-2x.webp" alt="Total Support · Gestión de cobranzas" width="194" height="42">
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav id="nav" class="nav" aria-label="Principal">
@@ -67,10 +67,11 @@
       </div>
       <a class="navl" href="cobertura.html"{% if active == 'cobertura' %} aria-current="page"{% endif %}>Cobertura</a>
       <div class="dd">
-        <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-nos"{% if active in ['nosotros','clientes','sumate'] %} aria-current="true"{% endif %}>Nosotros {{ m.ic('chev-down') }}</button>
+        <button class="navl dd-b" type="button" aria-expanded="false" aria-controls="dd-nos"{% if active in ['nosotros','clientes','sumate','guias'] %} aria-current="true"{% endif %}>Nosotros {{ m.ic('chev-down') }}</button>
         <div class="dd-p dd-sm" id="dd-nos">
           <a href="nosotros.html">{{ m.ic('users') }}<div><b>Quiénes somos</b><span>Historia, valores y equipo</span></div></a>
           <a href="clientes.html">{{ m.ic('badge') }}<div><b>Clientes</b><span>Quiénes confían en nosotros</span></div></a>
+          <a href="guias.html">{{ m.ic('list') }}<div><b>Guías</b><span>Cobrar mejor, paso a paso</span></div></a>
           <a href="sumate.html">{{ m.ic('briefcase') }}<div><b>Sumate al equipo</b><span>Trabajá con nosotros</span></div></a>
         </div>
       </div>
@@ -104,10 +105,10 @@
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="f-brand"><img src="assets/img/marca/isotipo-total-support-blanco.png" alt="" width="45" height="44"><span><b>Total</b> Support</span></div>
-        <p>Gestión de cobranzas, de punta a punta, en todo el país.</p>
+        <div class="f-brand"><img src="assets/img/marca/isotipo-total-support-blanco-2x.webp" alt="" width="45" height="44"><span><b>Total</b> Support</span></div>
+        <p>Empresa argentina de gestión de cobranzas: extrajudicial, judicial y con IA.</p>
         <div class="f-dnv">
-          <img src="assets/img/marca/dnv-iso-9001.webp" alt="Marca DNV: certificación del sistema de calidad ISO 9001" width="60" height="60">
+          <img src="assets/img/marca/dnv-iso-9001-2x.webp" alt="Marca DNV: certificación del sistema de calidad ISO 9001" width="60" height="60">
           <span>Sistema de gestión de calidad certificado por DNV · ISO 9001</span>
         </div>
         <ul class="f-soc" aria-label="Total Support en redes">
@@ -140,11 +141,13 @@
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="cobertura.html">Cobertura</a></li>
           <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="guias.html">Guías</a></li>
           <li><a href="sumate.html">Sumate al equipo</a></li>
           <li><a class="f-ext" href="https://heyzine.com/flip-book/62707d173a.html" target="_blank" rel="noopener">Brochure {{ m.ic('external') }}</a></li>
           <li><a href="contacto.html">Contacto</a></li>
           <li><a data-portal href="empezar.html#ingresar">Ingresar (empresas)</a></li>
           <li><a href="autogestion.html">Pagar mi deuda</a></li>
+          <li><a href="te-contacto-total-support.html">¿Te contactamos?</a></li>
         </ul>
       </div>
       <div class="f-addr">
@@ -152,7 +155,7 @@
         <div><b>Rafaela</b>Cayetano Santi 1045</div>
         <div><a href="mailto:servicios@totalsupport.com.ar">servicios@totalsupport.com.ar</a></div>
         <div><a data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener">WhatsApp 011-5907-9552</a></div>
-        <p class="f-warn"><a href="autogestion.html#seguridad">{{ m.ic('shield') }} Evitemos las estafas telefónicas</a></p>
+        <p class="f-warn"><a href="te-contacto-total-support.html">{{ m.ic('shield') }} Evitemos las estafas telefónicas</a></p>
       </div>
     </div>
     <div class="f-bot">
@@ -175,7 +178,7 @@
   </div>
   <section class="salva-p" role="dialog" aria-label="Atención a personas con saldo pendiente">
     <div class="salva-h">
-      <img src="assets/img/personas/salva.webp" alt="" width="44" height="44">
+      <img src="assets/img/personas/salva-128.webp" alt="" width="44" height="44">
       <div><b>Salva</b><span>Atención a personas · saldo pendiente</span></div>
       <div class="hb"><button class="salva-close" type="button" aria-label="Cerrar el chat">{{ m.ic('x') }}</button></div>
     </div>
@@ -186,7 +189,7 @@
     </form>
   </section>
   <button class="salva-btn" type="button" aria-label="Abrir chat de atención a personas con saldo pendiente">
-    <img src="assets/img/personas/salva.webp" alt="" width="64" height="64">
+    <img src="assets/img/personas/salva-128.webp" alt="" width="64" height="64">
     <span class="salva-dot"></span>
   </button>
 </div>

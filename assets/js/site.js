@@ -361,4 +361,12 @@
     }, { threshold: .6 });
     els.forEach(function (el) { io.observe(el); });
   })();
+
+  /* ---------- botón flotante de WhatsApp: con texto al llegar, solo el ícono al bajar ---------- */
+  (function () {
+    var b = $('.wa-f'); if (!b) return;
+    var solo = !!$('.al-hero, .rb-calc, .g-h');   // donde el primer bloque ya usa toda la pantalla
+    var f = function () { b.classList.toggle('mini', solo || window.pageYOffset > 120); };
+    window.addEventListener('scroll', f, { passive: true }); f();
+  })();
 })();

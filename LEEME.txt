@@ -20,6 +20,13 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   sumate.html                Sumate al equipo (requisitos y envío de CV)
   contacto.html              Contacto (empresas y personas)
   autogestion.html           "Pagar mi deuda": personas con saldo pendiente
+  te-contacto-total-support.html  Cómo verificar un mensaje, canales oficiales y
+                             qué hacer (ya pagué, libre deuda, no es mi deuda)
+  guias.html                 Índice de guías para empresas, más una página por guía:
+                             cuanto-cuesta-cobrar-una-cuota-vencida.html
+                             cobranza-extrajudicial-o-judicial.html
+                             que-hacer-a-30-60-y-90-dias-de-mora.html
+                             cobranza-por-whatsapp.html
   calculadora-de-cobranza.html   Calculadora de cobranza por tramo de mora
   cobranza-para-mutuales.html            \
   cobranza-para-cooperativas.html         |
@@ -46,6 +53,7 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   assets/css/alta.css        Estilos del alta de empresas (solo empezar.html)
   assets/js/alta.js          Recorrido del alta de empresas (solo empezar.html)
   assets/css/rubros.css      Estilos de las páginas por tipo de empresa y calculadora
+  assets/css/guias.css       Estilos de las guías y de "¿Te contactó Total Support?"
   assets/js/calc.js          Calculadora (mismas páginas). Calcula en el navegador:
                              no envía ni guarda los datos que carga la persona
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
@@ -168,6 +176,11 @@ PENDIENTES DE CONTENIDO (no los resuelve IT)
   es una cuenta (comisión del tramo + IVA), no un resultado medido. La frase
   "cubre con creces la comisión" hay que respaldarla con un caso real antes
   de publicar.
+- "¿Te contactó Total Support?": validar con Operaciones y Legales los pasos de
+  cada caso y los canales oficiales (el aviso "Maqueta" se oculta con maqueta:false).
+- Guías: revisar con Legales las normas citadas (Ley 7012 de CABA, Ley 24.240) y,
+  en la de WhatsApp, la política de Meta: pone la cobranza de deudas entre los
+  usos no permitidos. Confirmar base y período de "14 pagos cada 100 mensajes".
 - "Pagar mi deuda" (autogestion.html): validar con Operaciones el aviso de
   seguridad (qué pide y qué nunca pide Total Support) y las preguntas frecuentes.
 - Páginas por tipo de empresa: validar con el área comercial los textos y las

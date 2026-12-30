@@ -1,0 +1,15 @@
+{% import 'macros.html' as m %}
+{% for x in bloques %}
+<section class="g-b" data-m="guia-{{ x[0] }}-{{ loop.index }}">
+  <h2>{{ x[1] }}</h2>
+  {% if x[0] == 'nota' %}<p class="g-note">{{ x[2]|replace('$ ','$&nbsp;') }}</p>
+  {% else %}{% if x[2] %}<p>{{ x[2]|replace('$ ','$&nbsp;') }}</p>{% endif %}
+  {% if x[0] == 'tabla' %}<table class="g-t"><thead><tr>{% for c in x[3] %}<{{ 'th scope="col"' if c else 'td' }}>{{ c|replace('$ ','$&nbsp;') }}</{{ 'th' if c else 'td' }}>{% endfor %}</tr></thead><tbody>
+    {% for f in x[4] %}<tr>{% for c in f %}{% if loop.first %}<th scope="row">{{ c|replace('$ ','$&nbsp;') }}</th>{% else %}<td data-l="{{ x[3][loop.index0] }}">{{ c|replace('$ ','$&nbsp;') }}</td>{% endif %}{% endfor %}</tr>
+    {% endfor %}</tbody></table>
+  {% elif x[0] == 'nums' %}<ul class="g-n">{% for a, b in x[3] %}<li><b>{{ a|replace('$ ','$&nbsp;') }}</b><span>{{ b|replace('$ ','$&nbsp;') }}</span></li>{% endfor %}</ul>
+  {% elif x[0] == 'msj' %}<dl class="g-m">{% for a, b in x[3] %}<div><dt>{{ a|replace('$ ','$&nbsp;') }}</dt><dd>{{ b|replace('$ ','$&nbsp;') }}</dd></div>{% endfor %}</dl>
+  {% else %}<{{ 'ol' if x[0] == 'pasos' else 'ul' }} class="g-l{{ ' num' if x[0] == 'pasos' else ' no' if x[0] == 'evitar' else '' }}">{% for a, b in x[3] %}<li>{% if x[0] != 'pasos' %}{{ m.ic('x' if x[0] == 'evitar' else 'check') }}{% endif %}<div><b>{{ a|replace('$ ','$&nbsp;') }}</b>{% if b %}<span>{{ b|replace('$ ','$&nbsp;') }}</span>{% endif %}</div></li>{% endfor %}</{{ 'ol' if x[0] == 'pasos' else 'ul' }}>
+  {% endif %}{% endif %}
+</section>
+{% endfor %}

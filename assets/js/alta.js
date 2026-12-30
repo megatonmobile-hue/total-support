@@ -51,10 +51,10 @@
     put('empresa', emp + (val('cuit') ? ' · CUIT ' + val('cuit') : ''));
     put('tramos', t.length ? t.join(' · ') : 'Sin tramos elegidos');
     put('cobro', cobro());
-    put('cuenta', reached > 1 ? emp : 'Pendiente');
-    put('operacion', reached > 2 ? (t.length + (t.length === 1 ? ' tramo' : ' tramos') + ' · ' + (cobro().indexOf('Agregador') === 0 ? 'agregador' : 'medios propios')) : 'Pendiente');
-    put('contrato', signed ? 'Firmado' : 'Pendiente');
-    put('base', reached > 4 ? (loadMode === 'api' ? 'Conectada por API' : (fileName || 'Archivo cargado')) : 'Pendiente');
+    put('cuenta', reached > 1 ? emp : 'Los datos de tu empresa.');
+    put('operacion', reached > 2 ? (t.length + (t.length === 1 ? ' tramo' : ' tramos') + ' · ' + (cobro().indexOf('Agregador') === 0 ? 'agregador' : 'medios propios')) : 'Qué mora y dónde recibís lo cobrado.');
+    put('contrato', signed ? 'Firmado' : 'Firma online, sin papeles.');
+    put('base', reached > 4 ? (loadMode === 'api' ? 'Conectada por API' : (fileName || 'Archivo cargado')) : 'Excel, CSV o API.');
     $$('[data-sum]', document).forEach(function (li) { li.classList.toggle('ok', +li.getAttribute('data-sum') < reached); });
   }
 

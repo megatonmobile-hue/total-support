@@ -672,3 +672,34 @@
 .ia-vid .ia-note{text-align:center;margin:16px 0 0}
 @media (max-width:640px){.ia-vid-f{border-radius:18px;margin-top:22px}.ia-vid-f button span{height:40px;bottom:8px;padding:0 18px 0 12px;font-size:15px;gap:8px}.ia-vid-f button svg{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){.ia-vid-f button span{transition:none}}
+
+/* ==========================================================
+   Escritorio según la pantalla (mismo criterio que site.css)
+   ========================================================== */
+@media (min-width:1061px){
+  /* fotos de los agentes más bajas: el texto se ve sin bajar */
+  .ia-ag .ph{aspect-ratio:auto;height:clamp(210px,34vh,320px)}
+  .ia-ag .ph>img{object-position:center 8%}
+  .ia-ag.h .ph>img{object-position:center 14%}
+}
+@media (min-width:1061px) and (max-height:820px){
+  .ia-page .sec{padding:56px 0}
+  .ia-hero .wrap{min-height:0;padding-top:24px;padding-bottom:28px;grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+  .ia-hero .hd{font-size:clamp(34px,3.5vw,52px);margin-top:12px}
+  .ia-hero .lead{font-size:17px;line-height:1.45;margin-top:14px}
+  .ia-hero .big2{margin-top:20px}
+  .ia-hero .big2>div{padding:14px 18px}
+  .ia-hero .big2 b{font-size:clamp(30px,3.2vw,46px)}
+  .ia-hero .big2 span{margin-top:4px}
+  .ia-hero .hero-cta{margin-top:20px}
+  .ia-vid-f{max-width:min(1080px,calc((100vh - 72px - 190px)*16/9));margin-top:20px}
+  .ia-ags .ia-asg{margin-top:20px}
+  .ia-ags .ia-asg svg{height:36px}
+  .ia-page .ia-ags{padding-top:36px}
+  .ia-ag .ph{height:clamp(180px,31vh,240px)}
+  .ia-ag .st{left:12px;top:12px;padding:4px 12px}
+  .ia-ag .fl{left:12px;right:12px;bottom:-24px;z-index:1;padding:7px 12px;font-size:13px}
+  .ia-ag .tx{padding:34px 20px 16px}
+  .ia-ag .tx p{margin-top:4px;font-size:15px;line-height:1.4}
+  .ia-ags-top .lead{font-size:17px}
+}

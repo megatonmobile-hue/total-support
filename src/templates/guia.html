@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}<link rel="stylesheet" href="assets/css/guias.css">{% endblock %}
+{% block main %}
+<article>
+<header class="p-hero vid solo g-h">
+  <div class="wrap">
+    <div class="p-l">
+      <nav class="crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a>{{ m.ic('chev-right') }}<a href="guias.html">Guías</a>{{ m.ic('chev-right') }}<span aria-current="page">{{ g.k }}</span></nav>
+      <h1 class="hd">{{ g.h1 }}</h1>
+      <p class="g-a">{{ g.corta|replace('$ ','$&nbsp;') }}</p>
+      <p class="g-by">Equipo de Total Support · Actualizada el <time datetime="{{ G_FECHA }}">{{ G_FECHA_T }}</time></p>
+    </div>
+  </div>
+</header>
+<div class="wrap g-g">
+  <div class="g-c">
+    {% with bloques = g.b %}{% include '_bloques.html' %}{% endwith %}
+    <section class="g-b" data-m="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">{% for q, a in faq %}<details{% if loop.first %} open{% endif %}><summary>{{ q }}{{ m.ic('chev-down') }}</summary><p>{{ a }}</p></details>
+      {% endfor %}</div>
+    </section>
+    {% if g.legal|default(false) %}<p class="g-leg">Guía informativa. No reemplaza el asesoramiento de un abogado.</p>{% endif %}
+  </div>
+  <aside class="g-s" aria-label="Para seguir">
+    <div class="g-cta"><b>{{ g.cta[1] }}</b><a class="btn" href="{{ g.cta[0] }}">{{ g.cta[2] }} {{ m.ic('arrow-right') }}</a></div>
+    <nav aria-label="Otras guías"><small>Otras guías</small>{% for o in GUIAS if o.slug != g.slug %}<a href="{{ o.slug }}">{{ o.n }}{{ m.ic('arrow-right') }}</a>{% endfor %}</nav>
+  </aside>
+</div>
+</article>
+{% endblock %}

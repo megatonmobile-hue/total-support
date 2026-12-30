@@ -7,9 +7,11 @@
         <div class="fld"><label for="f-nombre{{ fid|default('') }}">Nombre</label><input id="f-nombre{{ fid|default('') }}" name="nombre" type="text" autocomplete="name" required></div>
         <div class="fld"><label for="f-empresa{{ fid|default('') }}">Empresa</label><input id="f-empresa{{ fid|default('') }}" name="empresa" type="text" autocomplete="organization" required></div>
       </div>
-      <div class="fld"><label for="f-email{{ fid|default('') }}">Email de trabajo</label><input id="f-email{{ fid|default('') }}" name="email" type="email" autocomplete="email" required></div>
+      <div class="form-row fin">
+        <div class="fld"><label for="f-email{{ fid|default('') }}">Email de trabajo</label><input id="f-email{{ fid|default('') }}" name="email" type="email" autocomplete="email" required></div>
+        <button class="btn btn-lg" type="submit">Hablar con un asesor {{ m.ic('arrow-right') }}</button>
+      </div>
       <div class="fld hp" aria-hidden="true"><label>No completar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn btn-lg" type="submit">Hablar con un asesor {{ m.ic('arrow-right') }}</button>
       <p class="form-msg" aria-live="polite"></p>
       <p class="form-msg demo maq" style="display:block;font-size:13px;font-weight:600">Maqueta: el formulario todavía no envía mensajes.</p>
     </form>

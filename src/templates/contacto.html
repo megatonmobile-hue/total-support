@@ -1,19 +1,17 @@
 {% extends 'base.html' %}
 {% import 'macros.html' as m %}
 {% block main %}
-<section class="sec" style="padding-top:72px">
+<section class="sec ct-pg">
   <div class="wrap">
-    <div class="sec-head" data-rv><span class="tag">Contacto</span><h1 class="hd" style="font-size:clamp(36px,4.6vw,60px)">Hablemos.</h1></div>
+    <div class="sec-head" data-rv><span class="tag">Contacto</span><h1 class="hd">Hablemos.</h1></div>
     {% include '_contacto.html' %}
-    <div class="offices" style="margin-top:28px" data-rv>
-      <div class="office">{{ m.ic('pin') }}<div><b>Rafaela</b><span>Cayetano Santi 1045</span></div></div>
-    </div>
-    <div class="contact-list" data-rv>
+    <div class="contact-list ct-cards" data-rv>
       <a href="tel:03492439086">{{ m.ic('phone') }}<span>03492-439086<small>Oficina Rafaela</small></span></a>
       <a data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener">{{ m.ic('chat') }}<span>WhatsApp 011-5907-9552<small>Consultas de empresas</small></span></a>
       <a href="mailto:servicios@totalsupport.com.ar">{{ m.ic('mail') }}<span>servicios@totalsupport.com.ar<small>Consultas comerciales</small></span></a>
       <a data-red="linkedin" href="{{ LINKEDIN }}" target="_blank" rel="noopener">{{ m.ic('linkedin') }}<span>LinkedIn<small>Novedades y contacto para empresas</small></span></a>
       <a href="mailto:mideuda@totalsupport.com.ar">{{ m.ic('mail') }}<span>mideuda@totalsupport.com.ar<small>Consultas sobre tu deuda</small></span></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Cayetano+Santi+1045+Rafaela+Santa+Fe" target="_blank" rel="noopener">{{ m.ic('pin') }}<span>Cayetano Santi 1045<small>Oficina en Rafaela, Santa Fe</small></span></a>
     </div>
   </div>
 </section>
