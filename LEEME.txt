@@ -53,6 +53,8 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
                              Vista de entrada en Cobertura: data-ini y data-ini-m del mapa
   assets/js/mapa-datos.js    Puntos de los tribunales y base de provincias
                              (se genera desde src/tribunales.py)
+  assets/img/mapa-relieve.webp  Relieve suave del mapa (Natural Earth /
+                             shadedrelief.com, dominio público)
   assets/lib/maplibre/       Motor del mapa: MapLibre GL JS (código abierto, BSD-3)
                              Calles y localidades: https://tiles.openfreemap.org
                              (OpenFreeMap, código abierto MIT, datos de OpenStreetMap;
