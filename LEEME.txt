@@ -90,8 +90,7 @@ QUÉ HAY QUE CONECTAR (todo en assets/js/config.js)
                  abre esa URL en otra pestaña. El sitio nunca manda el DNI
                  por la URL.
 5. maqueta       Dejar en false al publicar. Oculta: testimonios de ejemplo,
-                 aviso del formulario, respuesta de
-                 maqueta del chat y la nota del listado de tribunales.
+                 aviso del formulario y respuesta de maqueta del chat.
 6. cvEmail       Casilla de "Sumate al equipo" (hoy servicios@totalsupport.com.ar).
 
 

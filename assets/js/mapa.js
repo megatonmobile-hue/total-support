@@ -56,7 +56,7 @@
       { id: 'vecinos', type: 'fill', source: 'vec', paint: { 'fill-color': C.vecino } },
       { id: 'vecinos-b', type: 'line', source: 'vec', paint: { 'line-color': '#D5E0E5', 'line-width': 1 } },
       { id: 'argentina', type: 'fill', source: 'prov', paint: { 'fill-color': C.tierra } },
-      { id: 'provincias', type: 'line', source: 'prov', layout: { 'line-join': 'round' }, paint: { 'line-color': C.borde, 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.8] } },
+      { id: 'provincias', type: 'line', source: 'prov', layout: { 'line-join': 'round' }, paint: { 'line-color': ['interpolate', ['linear'], ['zoom'], 5, C.borde, 6.5, '#A3B7C1'], 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.8] } },
       { id: 'nombres', type: 'symbol', source: 'pts', minzoom: 5.6, layout: {
         'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': .45, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
         paint: { 'text-color': C.tinta, 'text-halo-color': '#fff', 'text-halo-width': 1.8 } },
@@ -85,7 +85,7 @@
       { id: 'c-edif', type: 'fill', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#E1E9EC' } },
       via('v-menor-b', cl('minor', 'service', 'track'), 13, '#D3DEE3', z(13, 1.2, 17, 13)), via('v-menor', cl('minor', 'service', 'track'), 13, '#FFFFFF', z(13, .6, 17, 10.5)),
       via('v-media-b', cl('secondary', 'tertiary'), 8.5, '#C6D4DB', z(9, 1, 13, 5, 17, 18)), via('v-media', cl('secondary', 'tertiary'), 11, '#FFFFFF', z(11, .8, 13, 3.4, 17, 15)),
-      via('v-ppal-b', cl('primary', 'trunk', 'motorway'), 5, '#A9C2CC', z(5, .9, 9, 2.4, 13, 7, 17, 22)), via('v-ppal', cl('primary', 'trunk', 'motorway'), 9, '#E4F4F6', z(9, 1, 13, 4.8, 17, 18)),
+      via('v-ppal-b', cl('primary', 'trunk', 'motorway'), 5.5, z(6, '#DCE7EB', 8, '#C3D5DC', 10, '#A9C2CC'), z(5, .8, 9, 2.4, 13, 7, 17, 22)), via('v-ppal', cl('primary', 'trunk', 'motorway'), 9, '#E4F4F6', z(9, 1, 13, 4.8, 17, 18)),
       { id: 'c-limite', type: 'line', 'source-layer': 'boundary', minzoom: 8, filter: ['all', ['<=', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#9FB4BE', 'line-width': 1.4, 'line-dasharray': [3, 2] } }
     ].forEach(function (l) { l.source = 'ofm'; map.addLayer(l, 'provincias'); });
     [
@@ -152,7 +152,7 @@
     });
     ['pins', 'nombres'].forEach(function (l) { map.on('mouseenter', l, function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, function () { map.getCanvas().style.cursor = ''; }); });
     map.once('load', function () { caja.classList.add('listo'); calles(map, P); });
-    return { zona: zona, provincia: provincia, ver: function (k) { var f = P.features.filter(function (x) { return x.properties.p + '|' + x.properties.n === k; })[0]; if (f) { atenuar(null); abrir(f, 11.5); } }, map: map };
+    return { zona: zona, provincia: provincia, ver: function (k) { var f = P.features.filter(function (x) { return x.properties.p + '|' + x.properties.n === k; })[0]; if (f) { zona0(); atenuar(null); abrir(f, 11.5); } }, map: map };
   }
 
   /* ---------- arranque diferido ---------- */
