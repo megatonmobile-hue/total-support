@@ -27,7 +27,7 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" data-m="problemas">
   <div class="wrap">
     <div class="sec-head" data-rv><span class="tag">Vektor para {{ r.uno }}</span><h2 class="h2">{{ r.h2 }}</h2></div>
     <ul class="feat">
@@ -46,7 +46,7 @@
   </div>
 </section>
 
-<section class="sec sec-dark">
+<section class="sec sec-dark" data-m="pasos">
   <div class="wrap">
     <div class="sec-head" data-rv><span class="tag">Lo operás vos</span><h2 class="h2">La mora crece sola. <span class="acc">Frenala en 4 pasos.</span></h2><p class="rb-urg">Cobrar a los 30 días de mora cuesta <b>3,5%</b>. A los 60, <b>6,5%</b>. A los 90, <b>10%</b>.</p></div>
     <ol class="steps4 rb-st" data-rv>
@@ -59,9 +59,9 @@
   </div>
 </section>
 
-<section class="sec"><div class="wrap">{% with faq = r.faq %}{% include '_faq.html' %}{% endwith %}</div></section>
+<section class="sec" data-m="preguntas"><div class="wrap">{% with faq = r.faq %}{% include '_faq.html' %}{% endwith %}</div></section>
 
-<section class="sec sec-mist rb-more">
+<section class="sec sec-mist rb-more" data-m="otros-rubros">
   <div class="wrap">
     <h2 class="h3" data-rv>{{ AGN }} para otras empresas</h2>
     {% with yo = r.slug %}{% include '_rubros.html' %}{% endwith %}

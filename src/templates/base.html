@@ -117,7 +117,7 @@
         </ul>
       </div>
       <div>
-        <h4>Soluciones</h4>
+        <h2>Soluciones</h2>
         <ul>
           <li><a class="ai" href="cobranza-con-ia.html">{{ m.ic('sparkles') }} Cobranza con IA</a></li>
           <li><a href="mora-extrajudicial.html">Mora Extrajudicial</a></li>
@@ -128,14 +128,14 @@
         </ul>
       </div>
       <div>
-        <h4>{{ AGN }} para tu empresa</h4>
+        <h2>{{ AGN }} para tu empresa</h2>
         <ul>
           {% for r in RUBROS %}<li><a href="{{ r.slug }}">{{ r.n }}</a></li>
           {% endfor %}<li><a href="calculadora-de-cobranza.html">Calculadora</a></li>
         </ul>
       </div>
       <div>
-        <h4>Empresa</h4>
+        <h2>Empresa</h2>
         <ul>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="cobertura.html">Cobertura</a></li>
@@ -148,7 +148,7 @@
         </ul>
       </div>
       <div class="f-addr">
-        <h4>Oficinas</h4>
+        <h2>Oficinas</h2>
         <div><b>Rafaela</b>Cayetano Santi 1045</div>
         <div><a href="mailto:servicios@totalsupport.com.ar">servicios@totalsupport.com.ar</a></div>
         <div><a data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener">WhatsApp 011-5907-9552</a></div>
@@ -162,7 +162,7 @@
   </div>
 </footer>
 
-{% if b2b %}<a class="wa-f" data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp: atención a empresas">{{ m.ic('chat') }}<span>WhatsApp</span></a>
+{% if b2b %}<aside aria-label="Contacto rápido"><a class="wa-f" data-wa="empresa" href="{{ WA_EMP }}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp: atención a empresas">{{ m.ic('chat') }}<span>WhatsApp</span></a></aside>
 {% else %}<div class="salva" aria-live="polite">
   <div class="salva-tz">
     <button class="salva-x" type="button" aria-label="Cerrar aviso">{{ m.ic('x') }}</button>
@@ -191,6 +191,7 @@
   </button>
 </div>
 {% endif %}
+<script src="assets/js/medicion.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 {% block scripts %}{% endblock %}
 </body>

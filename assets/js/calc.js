@@ -33,16 +33,24 @@
       var a = q('[data-o="cta"]'); a.setAttribute('href', a.getAttribute('href').replace(/tramo=[a-z]+/, 'tramo=' + t.value));
       ranges();
     }
+    /* medición: un evento cuando la persona deja de mover los controles, con rangos en lugar de importes exactos */
+    var tm = 0;
+    function rango(n, l) { for (var i = 0; i < l.length; i++) if (n < l[i]) return (i ? miles(l[i - 1]) + ' a ' : 'menos de ') + miles(l[i]); return miles(l[l.length - 1]) + ' o más'; }
+    function uso(que) {
+      if (!window.TS_MEDIR) return; clearTimeout(tm);
+      tm = setTimeout(function () { var p = parseFloat(tramo().getAttribute('data-pct')), cob = v.casos * v.saldo * v.tasa / 100;
+        TS_MEDIR('calculadora_uso', { cambio: que, tramo: tramo().value, casos: rango(v.casos, [100, 500, 1000, 5000, 20000]), deuda_promedio: rango(v.saldo, [20000, 50000, 100000, 300000, 1000000]), pagan_cada_100: v.tasa, cobraria: rango(cob, [1e6, 1e7, 5e7, 2e8, 1e9]), comision: p }); }, 1200);
+    }
     function set(k, n) { v[k] = Math.min(LIM[k][1], Math.max(LIM[k][0], n)); if (k === 'tasa') propia[tramo().value] = v.tasa; }
     ['casos', 'saldo', 'tasa'].forEach(function (k) {
       var i = q('[data-k="' + k + '"]'), r = q('[data-r="' + k + '"]');
-      i.addEventListener('input', function () { var n = num(i.value); if (n) { set(k, n); paint(); } });
+      i.addEventListener('input', function () { var n = num(i.value); if (n) { set(k, n); paint(); uso(k); } });
       i.addEventListener('blur', function () { i.value = miles(v[k]); });
-      r.addEventListener('input', function () { set(k, num(r.value)); i.value = miles(v[k]); paint(); });
+      r.addEventListener('input', function () { set(k, num(r.value)); i.value = miles(v[k]); paint(); uso(k); });
     });
     radios.forEach(function (r) { r.addEventListener('change', function () {
       v.tasa = propia[r.value] || num(r.getAttribute('data-tasa'));
-      q('[data-k="tasa"]').value = v.tasa; paint();
+      q('[data-k="tasa"]').value = v.tasa; paint(); uso('tramo');
     }); });
     paint();
     /* en el celular, el botón flotante de WhatsApp no tapa los controles mientras se usan */

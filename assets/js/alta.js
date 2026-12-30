@@ -75,6 +75,10 @@
     sum();
   }
   function go(n, focus) {
+    if (n > reached && window.TS_MEDIR) {
+      TS_MEDIR('alta_paso', { paso: n - 1, nombre_paso: ['cuenta', 'operacion', 'contrato', 'base'][n - 2] });
+      if (n === 5) { TS_MEDIR('sign_up', { method: 'web', tramos: tramos().join(' + '), cobro: cobro().indexOf('Agregador') === 0 ? 'agregador' : 'medios propios', carga: loadMode, demostracion: !CFG.portalAltaUrl }); document.dispatchEvent(new CustomEvent('ts-alta-lista')); }
+    }
     cur = n; if (n > reached) reached = n;
     say(toast, ''); paint();
     if (focus === false) return;
@@ -85,10 +89,10 @@
   }
 
   next.addEventListener('click', function () {
-    if (cur === 2 && !tramos().length) { say(toast, 'Elegí al menos un tramo de mora.', 'err'); return; }
+    if (cur === 2 && !tramos().length) { if (window.TS_MEDIR) TS_MEDIR('form_error', { formulario: 'alta', campo: 'tramo' }); say(toast, 'Elegí al menos un tramo de mora.', 'err'); return; }
     if (cur === 3) {
       var ok = $('[name="acepto"]');
-      if (!ok.checked) { say($('[data-sign-msg]'), 'Marcá la casilla para firmar el contrato.', 'err'); ok.focus(); return; }
+      if (!ok.checked) { if (window.TS_MEDIR) TS_MEDIR('form_error', { formulario: 'alta', campo: 'acepto' }); say($('[data-sign-msg]'), 'Marcá la casilla para firmar el contrato.', 'err'); ok.focus(); return; }
       say($('[data-sign-msg]'), ''); signed = true;
     }
     go(cur + 1);
@@ -132,6 +136,7 @@
   /* ---------- ingreso, enlaces de demostración y reinicio ---------- */
   var login = $('[data-login]');
   if (login) login.addEventListener('click', function () {
+    if (window.TS_MEDIR) TS_MEDIR('ingreso_click', { seccion: 'alta' });
     if (CFG.portalLoginUrl) { window.location.href = CFG.portalLoginUrl; return; }
     say($('[data-login-msg]'), 'Demostración: el ingreso se habilita cuando el portal esté conectado.');
   });

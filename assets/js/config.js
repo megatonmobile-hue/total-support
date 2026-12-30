@@ -45,6 +45,22 @@ window.TS_CONFIG = {
     facebook: ''
   },
 
+  /* Medición (Google Analytics 4 o Tag Manager). Sin ID no se carga ni se envía nada.
+     ga4Id         = ID de medición, ej. 'G-XXXXXXXXXX'. Con esto solo ya funciona.
+     gtmId         = contenedor de Tag Manager, ej. 'GTM-XXXXXXX'. Si está, tiene prioridad
+                     y los eventos salen por dataLayer (hay que crear las etiquetas allá).
+     dominios      = solo se mide en estos sitios; así las pruebas no ensucian los datos.
+     otrosDominios = portal y app de pago, para seguir a la misma visita entre sitios.
+     pedirPermiso  = true: no guarda cookies de medición hasta llamar a TS_MEDIR.permitir(true).
+     Para ver los eventos en vivo: agregar ?medicion=ver a cualquier página. */
+  medicion: {
+    ga4Id: '',
+    gtmId: '',
+    dominios: ['totalsupport.com.ar'],
+    otrosDominios: [],
+    pedirPermiso: false
+  },
+
   /* Casilla que recibe los CV (sección "Sumate al equipo"). */
   cvEmail: 'servicios@totalsupport.com.ar'
 };

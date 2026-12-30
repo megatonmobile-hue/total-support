@@ -49,6 +49,8 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
   assets/js/calc.js          Calculadora (mismas páginas). Calcula en el navegador:
                              no envía ni guarda los datos que carga la persona
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
+  assets/js/medicion.js      Eventos para Google Analytics o Tag Manager. Apagado hasta
+                             cargar el ID en config.js (medicion). Detalle en MEDICION.txt
   assets/js/mapa.js          Mapa interactivo de cobertura (home y cobertura.html)
                              Vista de entrada en Cobertura: data-ini y data-ini-m del mapa
   assets/js/mapa-datos.js    Puntos de los tribunales y base de provincias

@@ -134,7 +134,8 @@
     function ir(b, max) { map.fitBounds(b, { padding: margen(), maxZoom: max || 9, duration: RM ? 0 : 1100 }); }
     function cerrar() { if (pop) { pop.remove(); pop = null; } map.setFilter('pin-on', ['==', ['get', 'i'], -1]); }
     function abrir(f) {
-      cerrar(); var p = f.properties, e = d.createElement('div'), b = d.createElement('b'), s = d.createElement('span');
+      cerrar(); if (window.TS_MEDIR) TS_MEDIR('mapa_punto', { tribunal: f.properties.n, provincia: f.properties.p, proximamente: !!f.properties.x });
+      var p = f.properties, e = d.createElement('div'), b = d.createElement('b'), s = d.createElement('span');
       b.textContent = p.n; s.textContent = 'Poder Judicial' + (p.p === p.n ? '' : ' · ' + p.p); e.appendChild(b); e.appendChild(s);
       if (p.x) { var m = d.createElement('em'); m.textContent = 'Próximamente'; e.appendChild(m); }
       map.setFilter('pin-on', ['==', ['get', 'i'], p.i]);
@@ -159,6 +160,8 @@
     });
     ['pins', 'nombres'].forEach(function (l) { map.on('mouseenter', l, function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, function () { map.getCanvas().style.cursor = ''; }); });
     map.once('load', function () { caja.classList.add('listo'); calles(map, P); });
+    var acerco = false; map.on('zoomend', function (e) { if (e.originalEvent && !acerco) { acerco = true; if (window.TS_MEDIR) TS_MEDIR('mapa_zoom', { nivel: Math.round(map.getZoom()) }); } });
+    [].forEach.call(caja.querySelectorAll('.maplibregl-ctrl-zoom-in,.maplibregl-ctrl-zoom-out'), function (b) { b.addEventListener('click', function () { if (!acerco) { acerco = true; if (window.TS_MEDIR) TS_MEDIR('mapa_zoom', { nivel: Math.round(map.getZoom()) }); } }); });
     return { zona: zona, map: map };
   }
 
@@ -172,6 +175,7 @@
   function traer() { if (window.innerWidth <= 900) { var r = caja.getBoundingClientRect(); if (r.top < 40 || r.bottom > innerHeight + 60) window.scrollTo({ top: r.top + pageYOffset - 84, behavior: RM ? 'auto' : 'smooth' }); } }
   d.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-mapa-zonas] [data-z]'); if (!t) return;
+    if (window.TS_MEDIR) TS_MEDIR('mapa_zona', { zona: t.firstChild.textContent.trim() });
     traer(); conMapa(function (m) { m.zona(t.getAttribute('data-z')); });
   });
 })();

@@ -189,6 +189,7 @@
       if ($('.hp input', f) && $('.hp input', f).value) return;          // trampa para bots
       if (!f.checkValidity()) { f.reportValidity(); return; }
       if (!CFG.contactEndpoint) {
+        if (window.TS_MEDIR) TS_MEDIR('form_demostracion', { formulario: f._m });
         show('demo', 'Formulario de demostración: todavía no envía mensajes. Escribinos a servicios@totalsupport.com.ar.');
         return;
       }
@@ -197,8 +198,8 @@
       var data = {};
       new FormData(f).forEach(function (v, k) { if (k !== 'web') data[k] = v; });
       fetch(CFG.contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); show('ok', 'Recibimos tu consulta. Te escribimos a la brevedad.'); })
-        .catch(function () { show('err', 'No pudimos enviar el mensaje. Probá de nuevo o escribinos a servicios@totalsupport.com.ar.'); })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); if (window.TS_MEDIR) TS_MEDIR('generate_lead', { tipo_lead: f._m, metodo: 'formulario' }); show('ok', 'Recibimos tu consulta. Te escribimos a la brevedad.'); })
+        .catch(function () { if (window.TS_MEDIR) TS_MEDIR('form_fallo', { formulario: f._m }); show('err', 'No pudimos enviar el mensaje. Probá de nuevo o escribinos a servicios@totalsupport.com.ar.'); })
         .then(function () { btn.disabled = false; });
     });
   });
