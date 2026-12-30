@@ -50,6 +50,7 @@ compilación. Se sube la carpeta completa a la raíz del sitio y listo.
                              no envía ni guarda los datos que carga la persona
   assets/fonts/              Plus Jakarta Sans (autoalojada, sin Google Fonts)
   assets/js/mapa.js          Mapa interactivo de cobertura (home y cobertura.html)
+                             Vista de entrada en Cobertura: data-ini y data-ini-m del mapa
   assets/js/mapa-datos.js    Puntos de los tribunales y base de provincias
                              (se genera desde src/tribunales.py)
   assets/lib/maplibre/       Motor del mapa: MapLibre GL JS (código abierto, BSD-3)

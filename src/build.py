@@ -123,7 +123,7 @@ def ld(name, ctx):
 
 _ord = lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
 # provincias en orden alfabético: (nombre, [(tribunal, es_proximamente)])
-MAPA = {'zonas': [(z, n) for z, n, _ in ZONAS],
+MAPA = {'zonas': [(z, n, sum(len(PUNTOS.get(p, [])) + len(PROXIMAMENTE.get(p, [])) for p in l)) for z, n, l in ZONAS],
         'provs': [(p, [(t[0], 0) for t in PUNTOS.get(p, [])] + [(t[0], 1) for t in PROXIMAMENTE.get(p, [])]) for p in sorted(set(PUNTOS) | set(PROXIMAMENTE), key=_ord)]}
 
 def fechas(pub):

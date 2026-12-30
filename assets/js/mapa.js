@@ -9,7 +9,7 @@
   if (!cajas.length) return;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CALLES = 'https://tiles.openfreemap.org/planet';
-  var C = { agua: '#CFEAEF', vecino: '#EAF0F2', tierra: '#FBFDFD', borde: '#BFD0D8', tinta: '#0E1A22', gris: '#5E6E7A', pin: '#2CC7D8', prox: '#C97B36' };
+  var C = { agua: '#CFEAEF', vecino: '#EAF0F2', tierra: '#FBFDFD', borde: '#BFD0D8', tinta: '#0E1A22', gris: '#5E6E7A', pin: '#2CC7D8' };
   var FUENTE = ['TS Mapa Bold', 'Plus Jakarta Sans'];
   var ES = {
     'AttributionControl.ToggleAttribution': 'Ver créditos del mapa', 'Map.Title': 'Mapa de tribunales', 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Popup.Close': 'Cerrar',
@@ -54,6 +54,7 @@
 
   /* ---------- estilo base (sin terceros) ---------- */
   function estilo(P) {
+    var K = window.innerWidth < 600 ? .86 : 1; /* pines apenas más chicos en celular */
     var G = window.TS_MAPA.geo, fc = function (l) { return { type: 'geojson', data: { type: 'FeatureCollection', features: l } }; };
     return { version: 8, sources: { vec: fc(G.vec), prov: fc(G.prov), pts: { type: 'geojson', data: P } }, layers: [
       { id: 'fondo', type: 'background', paint: { 'background-color': C.agua } },
@@ -62,12 +63,12 @@
       { id: 'argentina', type: 'fill', source: 'prov', paint: { 'fill-color': C.tierra } },
       { id: 'provincias', type: 'line', source: 'prov', layout: { 'line-join': 'round' }, paint: { 'line-color': ['interpolate', ['linear'], ['zoom'], 5, C.borde, 6.5, '#A3B7C1'], 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.8] } },
       { id: 'nombres', type: 'symbol', source: 'pts', minzoom: 5.6, layout: {
-        'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': 1.2, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
+        'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': 1.3, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
         paint: { 'text-color': C.tinta, 'text-halo-color': '#fff', 'text-halo-width': 1.8 } },
       { id: 'pins', type: 'symbol', source: 'pts', layout: {
-        'icon-image': ['case', ['==', ['get', 'x'], 1], 'pin-prox', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true,
-        'icon-offset': [0, 8], 'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .5, 4, .74, 4.6, .92, 5.5, 1.04, 7, 1.2, 9, 1.4] } },
-      { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-offset': [0, 8], 'icon-allow-overlap': true, 'icon-size': 1.55 } }
+        'icon-image': 'pin', 'icon-anchor': 'bottom', 'icon-allow-overlap': true,
+        'icon-offset': [0, 8], 'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .5 * K, 4, .8 * K, 4.6, K, 5.2, 1.2 * K, 7, 1.36 * K, 9, 1.5 * K] } },
+      { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-offset': [0, 8], 'icon-allow-overlap': true, 'icon-size': 1.7 } }
     ] };
   }
 
@@ -111,12 +112,17 @@
   /* ---------- un mapa ---------- */
   function montar(caja) {
     var ML = window.maplibregl, P = puntos(), todos = limites(P.features), pop;
-    var margen = function () { var w = caja.clientWidth; return { top: w < 480 ? 40 : 56, bottom: w < 480 ? 22 : 30, left: w < 480 ? 18 : 34, right: w < 480 ? 74 : 60 }; };
-    var map = new ML.Map({ container: caja.querySelector('.mapa-gl'), style: estilo(P), bounds: todos, fitBoundsOptions: { padding: margen() }, minZoom: 2.6, maxZoom: 8.5, maxBounds: [[-91, -59], [-35, -9]],
+    var panel = caja.hasAttribute('data-panel') && caja.parentNode.querySelector('.cov-p');
+    var margen = function () { var w = caja.clientWidth;
+      if (panel) return w > 900 ? { top: 74, bottom: 44, left: panel.getBoundingClientRect().right - caja.getBoundingClientRect().left + 44, right: 84 } : { top: 62, bottom: 62, left: 18, right: 62 };
+      return { top: w < 480 ? 40 : 56, bottom: w < 480 ? 22 : 30, left: w < 480 ? 18 : 34, right: w < 480 ? 74 : 60 }; };
+    /* vista de entrada: data-ini (escritorio) y data-ini-m (celular); sin eso, el país entero */
+    var entrada = function () { var v = caja.getAttribute(caja.clientWidth > 900 ? 'data-ini' : 'data-ini-m'); if (!v) return todos; v = v.split(',').map(Number); return [[v[0], v[1]], [v[2], v[3]]]; };
+    var map = new ML.Map({ container: caja.querySelector('.mapa-gl'), style: estilo(P), bounds: entrada(), fitBoundsOptions: { padding: margen() }, minZoom: 2.6, maxZoom: 8.5, maxBounds: [[-125, -62], [-15, -5]],
       renderWorldCopies: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, attributionControl: false, locale: ES, fadeDuration: RM ? 0 : 200 });
     map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
     map.on('error', function () {}); /* sin conexión a las calles, queda la base propia */
-    [['pin', pin(C.pin, '#fff', '#fff', 1)], ['pin-prox', pin('#fff', C.prox, C.prox, 1.6)], ['pin-on', pin(C.tinta, '#2CD8A3', '#fff', 1)]].forEach(function (x) { map.addImage(x[0], x[1].data, x[1].o); });
+    [['pin', pin(C.pin, '#fff', '#fff', 1)], ['pin-on', pin(C.tinta, '#2CD8A3', '#fff', 1)]].forEach(function (x) { map.addImage(x[0], x[1].data, x[1].o); });
     map.addControl(new ML.NavigationControl({ showCompass: false }), 'top-right');
     map.addControl({ onAdd: function () {
       var g = d.createElement('div'); g.className = 'maplibregl-ctrl maplibregl-ctrl-group';
@@ -127,18 +133,17 @@
 
     function ir(b, max) { map.fitBounds(b, { padding: margen(), maxZoom: max || 9, duration: RM ? 0 : 1100 }); }
     function cerrar() { if (pop) { pop.remove(); pop = null; } map.setFilter('pin-on', ['==', ['get', 'i'], -1]); }
-    function abrir(f, zoom) {
+    function abrir(f) {
       cerrar(); var p = f.properties, e = d.createElement('div'), b = d.createElement('b'), s = d.createElement('span');
       b.textContent = p.n; s.textContent = 'Poder Judicial' + (p.p === p.n ? '' : ' · ' + p.p); e.appendChild(b); e.appendChild(s);
       if (p.x) { var m = d.createElement('em'); m.textContent = 'Próximamente'; e.appendChild(m); }
       map.setFilter('pin-on', ['==', ['get', 'i'], p.i]);
-      pop = new ML.Popup({ offset: 79, maxWidth: '260px', focusAfterOpen: false }).setLngLat(f.geometry.coordinates).setDOMContent(e).addTo(map);
-      pop.on('close', function () { map.setFilter('pin-on', ['==', ['get', 'i'], -1]); marcar(null); });
-      if (zoom) map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(Math.max(map.getZoom(), zoom), map.getMaxZoom() - 1), duration: RM ? 0 : 1200 });
-      marcar(p);
-    }
-    function marcar(p) {
-      [].forEach.call(d.querySelectorAll('[data-mapa-lista] [data-t]'), function (b) { if (p && b.getAttribute('data-t') === p.p + '|' + p.n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      pop = new ML.Popup({ offset: { bottom: [0, -87], 'bottom-left': [0, -87], 'bottom-right': [0, -87], top: [0, 12], 'top-left': [0, 12], 'top-right': [0, 12], left: [32, -48], right: [-32, -48], center: [0, 0] }, maxWidth: '260px', focusAfterOpen: false }).setLngLat(f.geometry.coordinates).setDOMContent(e).addTo(map);
+      pop.on('close', function () { map.setFilter('pin-on', ['==', ['get', 'i'], -1]); });
+      if (panel && caja.clientWidth > 900) { /* que la ficha no quede debajo del panel ni cortada */
+        var q = map.project(f.geometry.coordinates), izq = margen().left + 96, dx = q.x < izq ? q.x - izq : Math.max(0, q.x - (caja.clientWidth - 150)), dy = Math.min(0, q.y - 200);
+        if (dx || dy) map.panBy([dx, dy], { duration: RM ? 0 : 500 });
+      }
     }
     function atenuar(f) { ['pins'].forEach(function (l) { map.setPaintProperty(l, 'icon-opacity', f ? ['case', f, 1, .28] : 1); }); map.setPaintProperty('nombres', 'text-opacity', f ? ['case', f, 1, .35] : 1); }
     function zona(z) {
@@ -146,8 +151,6 @@
       atenuar(z ? ['==', ['get', 'z'], z] : null); ir(fs.length > 1 ? limites(fs) : todos);
       [].forEach.call(d.querySelectorAll('[data-mapa-zonas] [data-z]'), function (b) { var on = b.getAttribute('data-z') === z; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     }
-    function provincia(n) { var fs = P.features.filter(function (f) { return f.properties.p === n; }); if (!fs.length) return; zona0(); atenuar(['==', ['get', 'p'], n]); ir(limites(fs), 7.5); }
-    function zona0() { cerrar(); [].forEach.call(d.querySelectorAll('[data-mapa-zonas] [data-z]'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); }
 
     map.on('click', function (e) { /* área de toque generosa: el pin más cercano */
       var r = 12, l = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r + 30]], { layers: ['pins', 'nombres'] }); if (!l.length) return;
@@ -156,22 +159,19 @@
     });
     ['pins', 'nombres'].forEach(function (l) { map.on('mouseenter', l, function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, function () { map.getCanvas().style.cursor = ''; }); });
     map.once('load', function () { caja.classList.add('listo'); calles(map, P); });
-    return { zona: zona, provincia: provincia, ver: function (k) { var f = P.features.filter(function (x) { return x.properties.p + '|' + x.properties.n === k; })[0]; if (f) { zona0(); atenuar(null); abrir(f, 11.5); } }, map: map };
+    return { zona: zona, map: map };
   }
 
   /* ---------- arranque diferido ---------- */
   var caja = cajas[0], mapa;
   function listo() { return cargar().then(function () { if (!mapa) { mapa = montar(caja); caja.mapa = mapa; } return mapa; }); }
-  function silencioso(p) { p.catch(function () {}); } /* sin WebGL o sin conexión: queda la imagen fija y el listado */
+  function silencioso(p) { p.catch(function () {}); } /* sin WebGL o sin conexión: queda la imagen fija */
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); silencioso(listo()); } }, { rootMargin: '500px 0px' }); io.observe(caja); } else silencioso(listo());
 
   function conMapa(fn) { silencioso(listo().then(function (m) { if (m.map.loaded() || caja.classList.contains('listo')) fn(m); else m.map.once('load', function () { fn(m); }); })); }
-  function traer() { if (window.innerWidth <= 900) { var r = caja.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) caja.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); } }
+  function traer() { if (window.innerWidth <= 900) { var r = caja.getBoundingClientRect(); if (r.top < 40 || r.bottom > innerHeight + 60) window.scrollTo({ top: r.top + pageYOffset - 84, behavior: RM ? 'auto' : 'smooth' }); } }
   d.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-mapa-zonas] [data-z],[data-mapa-lista] [data-t]'); if (!t) return;
-    if (t.hasAttribute('data-z')) conMapa(function (m) { m.zona(t.getAttribute('data-z')); }); else { traer(); conMapa(function (m) { m.ver(t.getAttribute('data-t')); }); }
-  });
-  [].forEach.call(d.querySelectorAll('[data-mapa-lista] .prov'), function (p) {
-    p.addEventListener('toggle', function () { if (p.open) conMapa(function (m) { m.provincia(p.querySelector('[data-t]').getAttribute('data-t').split('|')[0]); }); });
+    var t = e.target.closest && e.target.closest('[data-mapa-zonas] [data-z]'); if (!t) return;
+    traer(); conMapa(function (m) { m.zona(t.getAttribute('data-z')); });
   });
 })();
