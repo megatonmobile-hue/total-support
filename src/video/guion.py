@@ -39,8 +39,8 @@ L=[
 ('l2','Si no se cobra, no se paga.',None,.35),
 ('l3','Y con unos pocos pagos más que hoy, Vektor ya se pagó solo.','Y con unos pocos pagos más que hoy, Véctor ya se pagó solo.',.8),
 ('m1','Sirve para mutuales, cooperativas, financieras, tarjetas regionales, colegios, consorcios y comercios.',None,.35),
-('m2','Con el respaldo de Total Support: más de veinticuatro años en cobranzas y un sistema de gestión de calidad certificado.','Con el respaldo de Tótal Sapórt: más de veinticuatro años en cobranzas y un sistema de gestión de calidad certificado.',.8),
+('m2','Con el respaldo de Total Support: más de veinticuatro años en cobranzas y un sistema de gestión de calidad certificado.','Con el respaldo de Total Supórt: más de veinticuatro años en cobranzas y un sistema de gestión de calidad certificado.',.8),
 ('n1','Más cobranza. Mejor cobranza.',None,.4),
-('n2','Vektor, de Total Support.','Véctor, de Tótal Sapórt.',.35),
+('n2','Vektor, de Total Support.','Véctor, de Total Supórt.',.35),
 ('n3','La inteligencia artificial que administra toda la cartera.',None,2.6),
 ]
