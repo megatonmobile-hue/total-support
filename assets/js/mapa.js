@@ -9,7 +9,7 @@
   if (!cajas.length) return;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CALLES = 'https://tiles.openfreemap.org/planet';
-  var C = { agua: '#CFEAEF', vecino: '#EAF0F2', tierra: '#FBFDFD', borde: '#BFD0D8', tinta: '#0E1A22', gris: '#5E6E7A', pin: '#107785', prox: '#F7B37A' };
+  var C = { agua: '#CFEAEF', vecino: '#EAF0F2', tierra: '#FBFDFD', borde: '#BFD0D8', tinta: '#0E1A22', gris: '#5E6E7A', pin: '#2CC7D8', prox: '#C97B36' };
   var FUENTE = ['TS Mapa Bold', 'Plus Jakarta Sans'];
   var ES = {
     'AttributionControl.ToggleAttribution': 'Ver créditos del mapa', 'Map.Title': 'Mapa de tribunales', 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'Popup.Close': 'Cerrar',
@@ -38,13 +38,17 @@
     return [[b[0], b[1]], [b[2], b[3]]];
   }
 
-  /* ---------- pin ---------- */
-  function pin(fondo, centro, borde) {
-    var k = 3, w = 34, h = 44, c = d.createElement('canvas'); c.width = w * k; c.height = h * k;
-    var x = c.getContext('2d'); x.scale(k, k);
-    x.beginPath(); x.moveTo(17, 41); x.bezierCurveTo(13, 34, 4, 27, 4, 16.5); x.arc(17, 16.5, 13, Math.PI, 0); x.bezierCurveTo(30, 27, 21, 34, 17, 41); x.closePath();
-    x.fillStyle = fondo; x.fill(); x.lineWidth = 2.4; x.strokeStyle = borde; x.stroke();
-    x.beginPath(); x.arc(17, 16.5, 5, 0, 7); x.fillStyle = centro; x.fill();
+  /* ---------- pin: gota con balanza y sombra (lienzo 48x60, la punta en y=52) ---------- */
+  function pin(fondo, dibujo, borde, grosor) {
+    var k = 3, c = d.createElement('canvas'); c.width = 48 * k; c.height = 60 * k;
+    var x = c.getContext('2d'); x.scale(k, k); x.lineJoin = x.lineCap = 'round';
+    x.fillStyle = 'rgba(14,26,34,.62)'; x.beginPath(); x.ellipse(24, 52.6, 9.5, 4, 0, 0, 7); x.fill();
+    x.beginPath(); x.arc(24, 21, 16, Math.PI * .86, Math.PI * .14); x.bezierCurveTo(35.5, 35.5, 28.5, 43, 24, 52); x.bezierCurveTo(19.5, 43, 12.5, 35.5, 9.4, 27.8); x.closePath();
+    x.fillStyle = fondo; x.fill(); x.lineWidth = grosor; x.strokeStyle = borde; x.stroke();
+    var t = 21 / 24; x.translate(24 - 12 * t, 21 - 12.4 * t); x.scale(t, t); x.fillStyle = x.strokeStyle = dibujo; x.lineWidth = 1.15;
+    x.fill(new Path2D('M12 2.6a1.5 1.5 0 0 1 1.45 1.9h6.35a.95.95 0 0 1 0 1.9H13v11.4c2.3.25 4.1 1.05 4.4 3.2H6.6c.3-2.15 2.1-2.95 4.4-3.2V6.4H4.2a.95.95 0 0 1 0-1.9h6.35A1.5 1.5 0 0 1 12 2.6Z'));
+    x.stroke(new Path2D('M5 6 1.9 13M5 6l3.1 7M19 6l-3.1 7M19 6l3.1 7'));
+    x.fill(new Path2D('M1 12.7h8a4 3.6 0 0 1-8 0ZM15 12.7h8a4 3.6 0 0 1-8 0Z'));
     return { data: x.getImageData(0, 0, c.width, c.height), o: { pixelRatio: k } };
   }
 
@@ -58,12 +62,12 @@
       { id: 'argentina', type: 'fill', source: 'prov', paint: { 'fill-color': C.tierra } },
       { id: 'provincias', type: 'line', source: 'prov', layout: { 'line-join': 'round' }, paint: { 'line-color': ['interpolate', ['linear'], ['zoom'], 5, C.borde, 6.5, '#A3B7C1'], 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.8] } },
       { id: 'nombres', type: 'symbol', source: 'pts', minzoom: 5.6, layout: {
-        'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': .45, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
+        'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': .85, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
         paint: { 'text-color': C.tinta, 'text-halo-color': '#fff', 'text-halo-width': 1.8 } },
       { id: 'pins', type: 'symbol', source: 'pts', layout: {
         'icon-image': ['case', ['==', ['get', 'x'], 1], 'pin-prox', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true,
-        'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .5, 5, .68, 8, .95] } },
-      { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 1.15 } }
+        'icon-offset': [0, 8], 'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .36, 5, .52, 7, .8, 9, 1] } },
+      { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-offset': [0, 8], 'icon-allow-overlap': true, 'icon-size': 1.15 } }
     ] };
   }
 
@@ -112,7 +116,7 @@
       renderWorldCopies: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, attributionControl: false, locale: ES, fadeDuration: RM ? 0 : 200 });
     map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
     map.on('error', function () {}); /* sin conexión a las calles, queda la base propia */
-    [['pin', pin(C.pin, '#fff', '#fff')], ['pin-prox', pin('#fff', C.prox, '#C97B36')], ['pin-on', pin(C.tinta, '#2CD8A3', '#fff')]].forEach(function (x) { map.addImage(x[0], x[1].data, x[1].o); });
+    [['pin', pin(C.pin, '#fff', '#fff', 1)], ['pin-prox', pin('#fff', C.prox, C.prox, 1.6)], ['pin-on', pin(C.tinta, '#2CD8A3', '#fff', 1)]].forEach(function (x) { map.addImage(x[0], x[1].data, x[1].o); });
     map.addControl(new ML.NavigationControl({ showCompass: false }), 'top-right');
     map.addControl({ onAdd: function () {
       var g = d.createElement('div'); g.className = 'maplibregl-ctrl maplibregl-ctrl-group';
@@ -128,7 +132,7 @@
       b.textContent = p.n; s.textContent = 'Poder Judicial' + (p.p === p.n ? '' : ' · ' + p.p); e.appendChild(b); e.appendChild(s);
       if (p.x) { var m = d.createElement('em'); m.textContent = 'Próximamente'; e.appendChild(m); }
       map.setFilter('pin-on', ['==', ['get', 'i'], p.i]);
-      pop = new ML.Popup({ offset: 50, maxWidth: '260px', focusAfterOpen: false }).setLngLat(f.geometry.coordinates).setDOMContent(e).addTo(map);
+      pop = new ML.Popup({ offset: 60, maxWidth: '260px', focusAfterOpen: false }).setLngLat(f.geometry.coordinates).setDOMContent(e).addTo(map);
       pop.on('close', function () { map.setFilter('pin-on', ['==', ['get', 'i'], -1]); marcar(null); });
       if (zoom) map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(Math.max(map.getZoom(), zoom), map.getMaxZoom() - 1), duration: RM ? 0 : 1200 });
       marcar(p);
@@ -146,8 +150,8 @@
     function zona0() { cerrar(); [].forEach.call(d.querySelectorAll('[data-mapa-zonas] [data-z]'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); }
 
     map.on('click', function (e) { /* área de toque generosa: el pin más cercano */
-      var r = 12, l = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r + 22]], { layers: ['pins', 'nombres'] }); if (!l.length) return;
-      var q = function (f) { var p = map.project(f.geometry.coordinates); return Math.pow(p.x - e.point.x, 2) + Math.pow(p.y - 14 - e.point.y, 2); };
+      var r = 12, l = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r + 26]], { layers: ['pins', 'nombres'] }); if (!l.length) return;
+      var q = function (f) { var p = map.project(f.geometry.coordinates); return Math.pow(p.x - e.point.x, 2) + Math.pow(p.y - 20 - e.point.y, 2); };
       l.sort(function (a, b) { return q(a) - q(b); }); abrir(P.features[l[0].properties.i]);
     });
     ['pins', 'nombres'].forEach(function (l) { map.on('mouseenter', l, function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, function () { map.getCanvas().style.cursor = ''; }); });

@@ -424,7 +424,7 @@ button.pill:hover{border-color:var(--ink)}
 .mapa.listo .mapa-gl{opacity:1}
 .mapa-w{position:relative}
 .mapa-ley{position:absolute;right:10px;bottom:46px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink-2);font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(14,26,34,.12);pointer-events:none}
-.mapa-ley::before{content:"";width:9px;height:9px;border-radius:50%;background:#F7B37A;box-shadow:0 0 0 2px #C97B36}
+.mapa-ley::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px #C97B36}
 .mapa .maplibregl-map{font:500 13px/1.4 var(--font);color:var(--ink)}
 .mapa .maplibregl-ctrl-group{border-radius:14px;box-shadow:0 6px 20px rgba(14,26,34,.16);overflow:hidden}
 .mapa .maplibregl-ctrl-group button{width:44px;height:44px}
