@@ -62,12 +62,12 @@
       { id: 'argentina', type: 'fill', source: 'prov', paint: { 'fill-color': C.tierra } },
       { id: 'provincias', type: 'line', source: 'prov', layout: { 'line-join': 'round' }, paint: { 'line-color': ['interpolate', ['linear'], ['zoom'], 5, C.borde, 6.5, '#A3B7C1'], 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.8] } },
       { id: 'nombres', type: 'symbol', source: 'pts', minzoom: 5.6, layout: {
-        'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': .85, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
+        'text-field': ['get', 'n'], 'text-font': FUENTE, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 15], 'text-variable-anchor': ['top', 'left', 'right'], 'text-radial-offset': 1.2, 'text-justify': 'auto', 'text-max-width': 9, 'text-padding': 1 },
         paint: { 'text-color': C.tinta, 'text-halo-color': '#fff', 'text-halo-width': 1.8 } },
       { id: 'pins', type: 'symbol', source: 'pts', layout: {
         'icon-image': ['case', ['==', ['get', 'x'], 1], 'pin-prox', 'pin'], 'icon-anchor': 'bottom', 'icon-allow-overlap': true,
-        'icon-offset': [0, 8], 'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .36, 5, .52, 7, .8, 9, 1] } },
-      { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-offset': [0, 8], 'icon-allow-overlap': true, 'icon-size': 1.15 } }
+        'icon-offset': [0, 8], 'icon-padding': 0, 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, .5, 4, .74, 4.6, .92, 5.5, 1.04, 7, 1.2, 9, 1.4] } },
+      { id: 'pin-on', type: 'symbol', source: 'pts', filter: ['==', ['get', 'i'], -1], layout: { 'icon-image': 'pin-on', 'icon-anchor': 'bottom', 'icon-offset': [0, 8], 'icon-allow-overlap': true, 'icon-size': 1.55 } }
     ] };
   }
 
@@ -132,7 +132,7 @@
       b.textContent = p.n; s.textContent = 'Poder Judicial' + (p.p === p.n ? '' : ' · ' + p.p); e.appendChild(b); e.appendChild(s);
       if (p.x) { var m = d.createElement('em'); m.textContent = 'Próximamente'; e.appendChild(m); }
       map.setFilter('pin-on', ['==', ['get', 'i'], p.i]);
-      pop = new ML.Popup({ offset: 60, maxWidth: '260px', focusAfterOpen: false }).setLngLat(f.geometry.coordinates).setDOMContent(e).addTo(map);
+      pop = new ML.Popup({ offset: 79, maxWidth: '260px', focusAfterOpen: false }).setLngLat(f.geometry.coordinates).setDOMContent(e).addTo(map);
       pop.on('close', function () { map.setFilter('pin-on', ['==', ['get', 'i'], -1]); marcar(null); });
       if (zoom) map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(Math.max(map.getZoom(), zoom), map.getMaxZoom() - 1), duration: RM ? 0 : 1200 });
       marcar(p);
@@ -150,8 +150,8 @@
     function zona0() { cerrar(); [].forEach.call(d.querySelectorAll('[data-mapa-zonas] [data-z]'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); }
 
     map.on('click', function (e) { /* área de toque generosa: el pin más cercano */
-      var r = 12, l = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r + 26]], { layers: ['pins', 'nombres'] }); if (!l.length) return;
-      var q = function (f) { var p = map.project(f.geometry.coordinates); return Math.pow(p.x - e.point.x, 2) + Math.pow(p.y - 20 - e.point.y, 2); };
+      var r = 12, l = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r + 30]], { layers: ['pins', 'nombres'] }); if (!l.length) return;
+      var q = function (f) { var p = map.project(f.geometry.coordinates); return Math.pow(p.x - e.point.x, 2) + Math.pow(p.y - 26 - e.point.y, 2); };
       l.sort(function (a, b) { return q(a) - q(b); }); abrir(P.features[l[0].properties.i]);
     });
     ['pins', 'nombres'].forEach(function (l) { map.on('mouseenter', l, function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, function () { map.getCanvas().style.cursor = ''; }); });
